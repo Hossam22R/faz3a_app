@@ -7,13 +7,13 @@ const MT = require('./mtheme');
 const M = require('./mlib');
 const { eq, svg, face, scatter, tenFrame, dots, bond } = M;
 
-function makeKit(LV, GOALS) {
+function makeKit(LV, GOALS, SERIES = 'سلسلة أحسب بثقة') {
   let n = 0;
   const toSami = h => h.replace(/<div style="font-size:1(?:2|1\.5)pt">(.*?)<\/div>/g, (_, t) => MT.sami(t))
     .replace(/<div class="sec" style="font-size:12\.5pt;line-height:1\.8(?:5)?">(.*?)<\/div>/g, (_, t) => MT.sami(t));
   const K = {};
   K.reset = () => (n = 0);
-  K.P = inner => page(toSami(inner), { n: ++n, level: LV, series: 'سلسلة أحسب بثقة' });
+  K.P = inner => page(toSami(inner), { n: ++n, level: LV, series: SERIES });
   K.H = (t, tag) => {
     const m = /^U(\d+)\|S(\d+)$/.exec(tag);
     if (m) return MT.mheader(t, { unit: +m[1], stage: +m[2], goal: GOALS[+m[1] - 1] });

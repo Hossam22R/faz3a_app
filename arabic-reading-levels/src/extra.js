@@ -2,6 +2,8 @@
 const { hd, shuffle, header, sec, inkSVG } = require('./common');
 const { pic } = require('./pics');
 const Q = require('quran-json/dist/quran.json');
+// خطّ Amiri Quran لا يحتوي U+065E، والمصدر يستعمله لتنوين الضمّ المفتوح، فنستبدله بالرمز القياسيّ U+08F1
+for (const c of Q) for (const v of c.verses) v.text = v.text.replace(/\u065E/g, '\u08F1');
 
 const NK = (t, pt, extra = '') => `<span class="nk" style="font-size:${pt}pt;${extra}">${t}</span>`;
 const lineBox = (h = 13) => `<div style="border-bottom:.5mm solid #111;height:${h}mm"></div>`;
@@ -145,4 +147,4 @@ function successChart(P, level, items, cols = 4) {
     <span style="font-size:10pt;font-weight:700;line-height:1.3;padding:0 1mm">${t}</span></div>`).join('')}</div>`);
 }
 
-module.exports = { NK, lineBox, quranWordsPage, quranSurahPage, surahFrame, dictationPage, appendixPages, tracingPage, coloringPage, mergePage, parentPages, successChart, DICT, surah };
+module.exports = { quranWords, NK, lineBox, quranWordsPage, quranSurahPage, surahFrame, dictationPage, appendixPages, tracingPage, coloringPage, mergePage, parentPages, successChart, DICT, surah };
