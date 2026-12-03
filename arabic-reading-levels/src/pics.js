@@ -78,6 +78,7 @@ function artImg(id) {
   return artCache[id];
 }
 function pic(id, cls = 'pic', color = false) {
+  if (process.env.PICLOG && color) fs.appendFileSync(process.env.PICLOG, id + '\n');
   if (color && artImg(id)) return `<img class="${cls}" src="${artImg(id)}" style="width:100%;height:100%;object-fit:contain;display:block">`;
   if (id === 'sami') id = 'monkey';
   setMode(color ? 'color' : 'line');
