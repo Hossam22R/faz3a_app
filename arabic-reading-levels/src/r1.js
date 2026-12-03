@@ -178,6 +178,101 @@ function colourByHaraka(f, k) {
   <div style="flex:1;min-height:0">${M.svg(`-4 -4 ${W * s + 8} ${Hh * t + 8}`, o)}</div>`);
 }
 
+
+// ===================== الفجوة ١: الوعي الصوتيّ الشفهيّ (قبل الحروف) =====================
+const PA_SYL = [['lion', 'أَسَدٌ', 3], ['duck', 'بَطَّةٌ', 3], ['bear', 'دُبٌّ', 2], ['sun', 'شَمْسٌ', 2], ['elephant', 'فِيلٌ', 2], ['giraffe', 'زَرَافَةٌ', 4], ['monkey', 'قِرْدٌ', 2], ['fish', 'سَمَكَةٌ', 4], ['apple', 'تُفَّاحَةٌ', 4], ['whale', 'حُوتٌ', 2], ['cat', 'قِطَّةٌ', 3], ['moon', 'قَمَرٌ', 3]];
+function paClap() {
+  return P(`${H('أصفّقُ مقاطع الكلمة', 'U0|S0')}
+  ${MT.sami('أقول اسم الصورة ببطء، وأصفّق مع كلّ مقطع: أَ – سَ – دٌ ← ثلاث صفقات! ثمّ ألوّن دائرة لكلّ صفقة.')}
+  ${grid(3, PA_SYL.map(([img, w, n]) => `<div style="width:100%;height:24mm">${pic(img, 'pic', true)}</div><div style="display:flex;gap:1.5mm;justify-content:center">${[1, 2, 3, 4].map(() => '<span style="width:7mm;height:7mm;border-radius:50%;border:.5mm solid #7C3AED;background:#fff"></span>').join('')}</div>`), 'fill')}
+  ${K.parent('صفّقوا مع طفلكم أسماء أفراد الأسرة والأشياء: «مُ – حَمْ – مَدْ» ثلاث صفقات. هذا يقوّي السمع قبل القراءة.')}`);
+}
+const PA_RHYME = [['بَابٌ', 'نَابٌ', 'قَلَمٌ'], ['نُورٌ', 'شَمْسٌ', 'سُورٌ'], ['فِيلٌ', 'كَلْبٌ', 'نِيلٌ'], ['دَارٌ', 'نَارٌ', 'بَحْرٌ'], ['تُوتٌ', 'حُوتٌ', 'وَرْدٌ'], ['عَيْنٌ', 'جَمَلٌ', 'زَيْنٌ'], ['قَمَرٌ', 'شَجَرٌ', 'بَطٌّ'], ['سَمَكٌ', 'كِتَابٌ', 'حَسَكٌ']];
+const PA_FIRST = [['duck', 'cow', 'fish'], ['elephant', 'butterfly', 'dog'], ['monkey', 'cat', 'sun'], ['fish', 'turtle', 'bee'], ['giraffe', 'flower', 'camel'], ['whale', 'snail', 'book'], ['sun', 'tree', 'lion'], ['dog', 'book', 'bear']];
+function paRhyme() {
+  return P(`${H('أسمعُ القافية', 'U0|S0')}
+  ${MT.sami('يقرأ المعلّم الكلمات الثلاث، وأضع دائرة حول الكلمتين اللتين لهما النهاية نفسها: بَابٌ – نَابٌ.')}
+  ${grid(2, PA_RHYME.map((r, i) => `<div style="display:flex;align-items:center;gap:2mm;width:100%"><b style="font-size:12pt">${hd(i + 1)}</b>${shuffle(r, i).map(w => `<div class="cell" style="flex:1;height:18mm;background:#F5F3FF">${NK(w, 22)}</div>`).join('')}</div>`), 'fill')}
+  ${K.parent('العبوا «كلمة وقافيتها»: تقولون «باب» ويقول الطفل كلمة تنتهي مثلها: ناب، غاب.')}`);
+}
+function paFirst() {
+  return P(`${H('أسمعُ الصوت الأوّل', 'U0|S0')}
+  ${MT.sami('أقول اسم كلّ صورة، وأضع دائرة حول الصورتين اللتين تبدآن بالصوت نفسه: بَطّة – بَقَرة.')}
+  ${grid(1, PA_FIRST.map((r, i) => `<b style="font-size:12pt">${hd(i + 1)}</b>${r.map(k => `<div style="flex:1;height:100%">${pic(k, 'pic', true)}</div>`).join('<span style="width:4mm"></span>')}`).map(x => `<div style="display:flex;align-items:center;gap:3mm;width:100%;height:100%">${x}</div>`), 'fill', 2.2)}`);
+}
+function paPlay() {
+  const T = (a, b) => `<div class="cell" style="height:20mm;gap:4mm">${NK(a, 24)}<b style="font-size:18pt;color:#7C3AED">←</b>${NK(b, 24)}</div>`;
+  return P(`${H('ألعبُ بالأصوات', 'U0|S0')}
+  ${MT.sami('ألعاب شفهيّة يقودها المعلّم: نحذف صوتاً، أو نبدّل صوتاً، فتصير كلمة جديدة!')}
+  ${sec(1, 'أبدّلُ الصوت الأوّل (المعلّم يقول، والتلميذ يجيب)', grid(2, [['بَابٌ', 'نَابٌ'], ['دَارٌ', 'نَارٌ'], ['قَلْبٌ', 'كَلْبٌ'], ['تُوتٌ', 'حُوتٌ'], ['سُورٌ', 'نُورٌ'], ['جَمَلٌ', 'عَمَلٌ']].map(([a, b]) => T(a, b).replace('<div class="cell" style="height:20mm;gap:4mm">', '').replace(/<\/div>$/, '')), 20))}
+  ${sec(2, 'أعدّ الأصوات وألوّن الدوائر', grid(3, [['شَمْسٌ', 'sun'], ['قِطٌّ', 'cat'], ['بَيْتٌ', 'house'], ['دُبٌّ', 'bear'], ['حُوتٌ', 'whale'], ['فِيلٌ', 'elephant']].map(([w, img]) => `<div style="width:100%;height:18mm">${pic(img, 'pic', true)}</div><div style="display:flex;gap:1.2mm;justify-content:center">${[1, 2, 3, 4, 5].map(() => '<span style="width:5.5mm;height:5.5mm;border-radius:50%;border:.5mm solid #7C3AED;background:#fff"></span>').join('')}</div>`), 34), 'grow')}
+  <div class="parent" style="font-size:11pt"><b>للمعلّم:</b><span>عند العدّ: «شَمْسٌ» = ش – ـَ – م – س. نقبل العدّ التقريبيّ في البداية؛ الهدف أن ينتبه الطفل إلى أنّ الكلمة مكوّنة من أصوات.</span></div>`);
+}
+
+// ===================== الفجوة ٢: دمج المقاطع في كلمة =====================
+const BLEND = [
+  [['أَ', 'بَ'], ['بَ', 'تَ'], ['نَ', 'بَ'], ['ثَ', 'بَ', 'تَ', 'ثَبَتَ'], ['نَ', 'بَ', 'تَ', 'نَبَتَ'], ['تَ', 'بَ', 'نَ']],
+  [['نَ', 'جَ', 'حَ', 'نَجَحَ'], ['بَ', 'حَ', 'ثَ', 'بَحَثَ'], ['حَ', 'جَ', 'بَ', 'حَجَبَ'], ['خَ', 'بَ', 'تَ', 'خَبَتَ'], ['جَ', 'بَ', 'نَ'], ['حَ', 'ثَ', 'تَ']],
+  [['خَ', 'رَ', 'جَ', 'خَرَجَ'], ['بَ', 'رَ', 'دَ', 'بَرَدَ'], ['رَ', 'بِ', 'حَ', 'رَبِحَ'], ['بَ', 'ذَ', 'رَ', 'بَذَرَ'], ['نَ', 'زَ', 'حَ', 'نَزَحَ'], ['دَ', 'رَ', 'جَ', 'دَرَجَ']],
+  [['سَ', 'بَ', 'حَ', 'سَبَحَ'], ['شَ', 'رِ', 'بَ', 'شَرِبَ'], ['حَ', 'ضَ', 'رَ', 'حَضَرَ'], ['دَ', 'رَ', 'سَ', 'دَرَسَ'], ['صَ', 'بَ', 'رَ', 'صَبَرَ'], ['حَ', 'رَ', 'سَ', 'حَرَسَ']],
+  [['طَ', 'بَ', 'خَ', 'طَبَخَ'], ['نَ', 'ظَ', 'رَ', 'نَظَرَ'], ['زَ', 'رَ', 'عَ', 'زَرَعَ'], ['سَ', 'طَ', 'عَ', 'سَطَعَ'], ['غَ', 'رَ', 'سَ', 'غَرَسَ'], ['عَ', 'طِ', 'شَ', 'عَطِشَ']],
+  [['كَ', 'تَ', 'بَ', 'كَتَبَ'], ['لَ', 'عِ', 'بَ', 'لَعِبَ'], ['فَ', 'تَ', 'حَ', 'فَتَحَ'], ['وَ', 'قَ', 'فَ', 'وَقَفَ'], ['ذَ', 'هَ', 'بَ', 'ذَهَبَ'], ['سَ', 'مِ', 'عَ', 'سَمِعَ']],
+];
+function blendPage(f, k) {
+  const items = BLEND[k];
+  const card = s => { const h = /ُ/.test(s) ? 'damma' : /ِ/.test(s) ? 'kasra' : 'fatha'; return `<span style="border:.6mm solid ${HC[h][0]};background:${HC[h][1]};border-radius:2.5mm;padding:0 2.5mm;display:inline-flex">${NK(s, 26, `color:${HC[h][0]}`)}</span>`; };
+  return P(`${H('أدمجُ المقاطع وأقرأ الكلمة', famTag(f, 2))}
+  ${MT.sami('أقرأ كلّ بطاقة، ثمّ أمرّر إصبعي على السهم وأقرؤها معاً بسرعة فتصير كلمة!')}
+  ${rows(items.map(it => { const syl3 = it.length === 4 ? it.slice(0, 3) : it, word = it.length === 4 ? it[3] : syl3.join(''); return `<span style="display:flex;gap:2mm;align-items:center">${syl3.map(card).join('<b style="font-size:16pt">+</b>')}</span><span style="flex:1;height:2mm;background:linear-gradient(90deg,#1E3A8A,#93c5fd);border-radius:2mm;position:relative"></span><b style="font-size:18pt;color:#1E3A8A">◀</b><span style="min-width:30mm;text-align:center">${it.length === 4 ? NK(word, 30) : '<span style="display:inline-block;width:30mm;height:12mm;border-bottom:.6mm dashed #111"></span>'}</span><span style="font-size:11pt;font-weight:700">☐☐☐</span>`; }))}
+  ${K.parent('أشيروا إلى البطاقات بسرعة متزايدة: بَ… لَ… حَ… ثمّ «بَلَحَ»! الدمج السريع هو مفتاح القراءة.')}`);
+}
+
+// ===================== الفجوة ٣: مخارج الحروف بالرسم =====================
+const PTS = { teeth: [52, 104, 'بين الأسنان'], tip: [64, 99, 'طرف اللسان'], side: [80, 108, 'حافّة اللسان مع الأضراس'], velum: [116, 86, 'أقصى اللسان مع سقف الحلق'], uvula: [128, 98, 'أقصى اللسان مع اللهاة'], mid: [137, 140, 'وسط الحلق'], deep: [137, 176, 'أقصى الحلق'] };
+const ART = { 'س': ['tip', 0], 'ص': ['tip', 1], 'ت': ['tip', 0], 'ط': ['tip', 1], 'د': ['tip', 0], 'ض': ['side', 1], 'ذ': ['teeth', 0], 'ز': ['tip', 0], 'ظ': ['teeth', 1], 'ح': ['mid', 0], 'ه': ['deep', 0], 'ك': ['velum', 0], 'ق': ['uvula', 1], 'أ': ['deep', 0], 'ع': ['mid', 0], 'ث': ['teeth', 0] };
+function profile(ch) {
+  const [pt, heavy] = ART[ch], [x, y] = PTS[pt];
+  const tongue = heavy ? 'M58 118 Q78 116 98 100 Q114 86 128 100 Q132 116 124 130 L70 132Z' : 'M58 118 Q90 108 118 112 Q130 118 124 132 L70 132Z';
+  return M.svg('0 0 190 200', `<path d="M150 14 Q70 6 52 64 L40 86 L50 92 Q46 98 48 104 L44 108 Q44 116 50 118 L46 128 Q52 146 92 146 L102 196 H176 L172 126 Q190 80 174 36 Q166 20 150 14Z" fill="#FFE8D6" stroke="#111" stroke-width="3"/>
+    <path d="M50 96 Q84 74 128 92" fill="none" stroke="#B45309" stroke-width="3"/><path d="M126 92 L132 112" stroke="#B45309" stroke-width="4" stroke-linecap="round"/>
+    <path d="${tongue}" fill="${heavy ? '#F87171' : '#FCA5A5'}" stroke="#111" stroke-width="2.5"/>
+    <path d="M128 110 L128 196 M146 110 L146 196" stroke="#94a3b8" stroke-width="3"/>
+    <rect x="48" y="100" width="7" height="6" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="48" y="112" width="7" height="6" fill="#fff" stroke="#111" stroke-width="1.5"/>
+    <circle cx="${x}" cy="${y}" r="9" fill="#2563EB" stroke="#fff" stroke-width="3"/>${heavy ? '<path d="M100 70 l6 -12 l6 12" fill="none" stroke="#DC2626" stroke-width="3"/>' : ''}`);
+}
+function articulation(part) {
+  const pairs = part ? SOUNDPAIRS.slice(5) : SOUNDPAIRS.slice(0, 5);
+  return P(`${H(part ? 'مخارجُ الحروف ٢' : 'مخارجُ الحروف المتقاربة', 'تمييز')}
+  ${part ? '' : MT.sami('أنظر إلى النقطة الزرقاء: من هنا يخرج الصوت. اللسان الأحمر المرتفع إلى الخلف يعني صوتاً «فخماً» ثقيلاً.')}
+  ${rows(pairs.map(([a, b, w1, w2]) => [a, b].map((c, i) => `<div style="flex:1;display:flex;align-items:center;gap:2mm"><div style="width:36mm;height:36mm;flex:none">${profile(c)}</div><div style="display:flex;flex-direction:column;align-items:center;gap:.5mm">${NK(c, 34, `color:${i ? '#DC2626' : '#2563EB'}`)}<span style="font-size:9pt;font-weight:800;text-align:center;line-height:1.3">${PTS[ART[c][0]][2]}${ART[c][1] ? '<br><span style="color:#DC2626">فخم</span>' : ''}</span>${NK(i ? w2 : w1, 20)}</div></div>`).join('<span style="width:.6mm;align-self:stretch;background:#cbd5e1"></span>')))}`);
+}
+
+// ===================== الفجوة ٤: معايير الإتقان =====================
+function mastery() {
+  return P(`${H('معاييرُ الإتقان: متى ينتقل التلميذ؟', 'للمعلّم')}
+  <div class="sec" style="font-size:12pt;line-height:1.8">هذه <b>معايير مقترحة</b> مبنيّة على مبدأ «الإتقان قبل الانتقال»، وليست أرقاماً معياريّة منشورة للطفل العراقيّ. يعدّلها المعلّم حسب صفّه، والأهمّ هو <b>تقدّم التلميذ مقارنةً بنفسه</b>.</div>
+  <table style="font-size:12pt"><thead><tr style="height:12mm"><th>العائلة</th><th>دقّة قراءة المقاطع</th><th>عدّاد القراءة (مقطع/دقيقة)</th><th>التمييز</th><th>الدمج</th></tr></thead>
+  <tbody>${FAM.map((f, i) => `<tr style="height:15mm"><td style="font-weight:800">${f.join(' ')}</td><td>٩٠٪ فأكثر</td><td>${hd(15 + i * 5)} فأكثر</td><td>٤ من ٥</td><td>${hd(5)} من ${hd(6)} كلمات</td></tr>`).join('')}</tbody></table>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3mm">${[['#16A34A', 'أتقن ✓', 'ينتقل إلى العائلة التالية، مع مراجعة أسبوعيّة قصيرة.'], ['#F59E0B', 'قريب من الإتقان', 'يعيد صفحة التدرّب والعدّاد، ثمّ يُختبر بعد يومين.'], ['#DC2626', 'يحتاج دعماً', 'يعود إلى الوعي الصوتيّ وصفحة «أتعرّف»، بجلسات فرديّة قصيرة.']].map(([c, t, d]) => `<div class="sec" style="border-color:${c};padding:3mm 4mm"><b style="color:${c};font-size:14pt">${t}</b><div style="font-size:11pt;line-height:1.7;margin-top:1mm">${d}</div></div>`).join('')}</div>
+  ${sec(1, 'علامات تستدعي تحويل التلميذ إلى مختصّ', `<div style="font-size:11.5pt;line-height:1.9">● لا يتقدّم في العدّاد بعد ستّة أسابيع من الدعم المنتظم. ● يقلب الحروف ويخلط اتّجاهها باستمرار. ● ضعف واضح في السمع أو النطق. ● صعوبة شديدة في الوعي الصوتيّ (القافية والتصفيق).</div>`, 'grow')}`);
+}
+
+// ===================== تنويع: ألعاب =====================
+function bingo() {
+  const L1 = L.map(l => l.ch);
+  const card = k => `<div style="display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:1.5mm;height:100%">${shuffle(L1, k * 5 + 1).slice(0, 16).map((c, i) => `<div class="cell" style="background:${HC[HS[i % 3]][1]}">${NK(syl(c, HS[(i + k) % 3]), 26, `color:${HC[HS[(i + k) % 3]][0]}`)}</div>`).join('')}</div>`;
+  return P(`${H('لعبة «بنغو المقاطع»', 'لعبة')}
+  ${MT.sami('يقول المعلّم مقطعاً، ومن يجده في بطاقته يضع عليه غطاءً. أوّل من يكمل صفّاً يقول «بنغو!» ويقرأ مقاطعه.')}
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:5mm;flex:1;min-height:0">${[0, 1, 2, 3].map(k => `<div class="sec" style="display:flex;flex-direction:column"><div class="t"><i>${hd(k + 1)}</i><span>بطاقة اللاعب ${hd(k + 1)}</span></div><div style="flex:1">${card(k)}</div></div>`).join('')}</div>`);
+}
+function memory() {
+  const pairs = ['أ', 'ب', 'ج', 'د', 'س', 'ف', 'ق', 'ن', 'و', 'ح'].map(c => byCh(c));
+  const cells = shuffle([...pairs.map(l => ['l', l]), ...pairs.map(l => ['p', l])], 9);
+  return P(`${H('لعبة «الذاكرة»: الحرف وصورته', 'لعبة')}
+  ${MT.sami('نقصّ البطاقات ونقلبها. يقلب اللاعب بطاقتين: إذا كانت الصورة تبدأ بالحرف أخذهما وقال الكلمة!')}
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(5,minmax(0,1fr));flex:1;min-height:0;border:.5mm dashed #111">${cells.map(([t, l]) => `<div style="border:.5mm dashed #111;display:flex;align-items:center;justify-content:center;padding:2mm;min-height:0;overflow:hidden;background:${t === 'l' ? '#EEF2FB' : '#fff'}">${t === 'l' ? NK(l.ch, 44, 'color:#1E3A8A') : `<div style="width:80%;height:100%;max-height:30mm">${pic(l.img, 'pic', true)}</div>`}</div>`).join('')}</div>`);
+}
+
 // ---------- الصفحات العامّة ----------
 function diag(title, t) {
   const cells = shuffle(L.map((l, i) => [l.ch, HS[(i + 1) % 3]]), title.length);
@@ -193,27 +288,29 @@ function diag(title, t) {
 function front() {
   return [K.title('المستوى الأول', 'أتعرّف الحروف وأقرؤها<br>بالحركات القصيرة', `<div style="display:flex;gap:3mm;height:100%">${HS.map(h => `<div style="flex:1">${hcell('ب', h, 40, 30)}</div>`).join('')}</div>`).replace(/أحسب بثقة/g, 'أقرأ بثقة').replace('سلسلة علاج الضعف في الرياضيات', 'سلسلة علاج الضعف القرائي'),
     ...K.parentPages('الحروف العربيّة الثمانية والعشرين وقراءتها بالفتحة والضمّة والكسرة، مع التلوين وتوسيع الجملة والكلام بالفصحى والتعبير من الخيال', ['لعبة «أكبّر جملتي»: قطّ ← قطّ صغير ← قطّ صغير ينام.', 'سؤال يوميّ بالفصحى عن صورة في كتاب.', 'عدّ المقاطع في دقيقة وتلوين اللوحة.', '«تخيّل لو…»: قصّة قصيرة قبل النوم.'], ['أقرأ ١٠ دقائق', 'ركن الأهل', 'أتكلّم بالفصحى', 'سورة قصيرة']).map(p => p.replace(/أحسب بثقة/g, 'أقرأ بثقة')),
-    K.guide('يعالج هذا المستوى ضعف ربط الحرف بصوته وحركته. أضفنا إليه ستّة عناصر: <b>التلوين</b>، و<b>توسيع الجملة</b>، و<b>عدّاد القراءة</b> لقياس الطلاقة، و<b>التفريق بين الحروف المتشابهة</b> شكلاً وصوتاً، و<b>التعبير من الخيال</b>، و<b>الكلام بالفصحى</b>. المرجع المنهجيّ: تسلسل «القاعدة النورانيّة» مع التعلّم متعدّد الحواس، وتوصيات أبحاث الطلاقة والوعي الصوتيّ.',
-      [['ألوان الحركات', 'الفتحة حمراء، والضمّة خضراء، والكسرة زرقاء في كلّ الكتاب، فيرى الطفل الحركة قبل أن يقرأها.'], ['ثلاث صفحات لكلّ حرف', 'أتعرّف ← أقرأ وأكتب ← ألوّن وأتكلّم (توسيع الجملة والفصحى).'], ['صفحات العائلة', 'التمييز، عدّاد القراءة، الإملاء، كلمات قرآنيّة، الخيال، المراجعة.'], ['عدّاد القراءة', 'دقيقة واحدة، ونقارن التلميذ بنفسه فقط، ويلوّن لوحته.'], ['الفصحى', 'يقول التلميذ جملة كاملة بالفصحى قبل أن يكتب، ونصحّح بلطف.'], ['الخيال', 'نسأل ونستمع قبل أن نطلب الرسم والكتابة.']],
+    K.guide('يعالج هذا المستوى ضعف ربط الحرف بصوته وحركته. يبدأ بـ<b>الوعي الصوتيّ الشفهيّ</b> (التصفيق والقافية والصوت الأوّل)، ثمّ الحروف، مع <b>دمج المقاطع</b> في كلمات، و<b>رسوم مخارج الحروف</b>، و<b>معايير إتقان</b> واضحة. وفيه أيضاً: <b>التلوين</b>، و<b>توسيع الجملة</b>، و<b>عدّاد القراءة</b> لقياس الطلاقة، و<b>التفريق بين الحروف المتشابهة</b> شكلاً وصوتاً، و<b>التعبير من الخيال</b>، و<b>الكلام بالفصحى</b>. المرجع المنهجيّ: تسلسل «القاعدة النورانيّة» مع التعلّم متعدّد الحواس، وتوصيات أبحاث الطلاقة والوعي الصوتيّ.',
+      [['ألوان الحركات', 'الفتحة حمراء، والضمّة خضراء، والكسرة زرقاء في كلّ الكتاب، فيرى الطفل الحركة قبل أن يقرأها.'], ['ثلاث صفحات لكلّ حرف', 'أتعرّف ← أقرأ وأكتب ← ألوّن وأتكلّم (توسيع الجملة والفصحى).'], ['صفحات العائلة', 'التمييز، دمج المقاطع، عدّاد القراءة، الإملاء، كلمات قرآنيّة، الخيال، المراجعة.'], ['عدّاد القراءة', 'دقيقة واحدة، ونقارن التلميذ بنفسه فقط، ويلوّن لوحته.'], ['الفصحى', 'يقول التلميذ جملة كاملة بالفصحى قبل أن يكتب، ونصحّح بلطف.'], ['ابدأ بالأذن', 'صفحات الوعي الصوتيّ الأربع شفهيّة، وتُعاد مع كلّ تلميذ ضعيف قبل الحروف.']],
       'ألوان خشبيّة (أحمر وأخضر وأزرق للحركات)، ساعة توقيت للعدّاد، بطاقات حروف.').replace('تُكتب الجمل العدديّة وخطّ الأعداد من اليمين إلى اليسار كما في كتابتنا العربيّة.', 'الفتحة حمراء، والضمّة خضراء، والكسرة زرقاء في كلّ صفحات الكتاب.'),
     ...diag('الاختبار القبلي', 'قبل البدء'),
     K.tracker(FAMILIES.map(f => (f.length === 1 ? 'الألف' : f.join(' ')))).replace('<th>محسوس</th><th>مصوّر</th><th>مجرّد</th><th>الطلاقة (صحيحة/دقيقة)</th>', '<th>يقرأ بالحركات</th><th>يميّز المتشابه</th><th>يتكلّم بالفصحى</th><th>عدّاد القراءة</th>'),
     K.adventureMap(FAMILIES.map(f => (f.length === 1 ? 'الألف' : f.join(' ')))),
-    counterChart()];
+    mastery(), counterChart()];
 }
 
 async function build(out) {
   K.reset();
-  const pages = front();
+  const pages = [...front(), paClap(), paRhyme(), paFirst(), paPlay()];
   const learned = [];
   let idx = 0, pic3 = 0;
   FAMILIES.forEach((f, fi) => {
     for (const c of f) { const l = byCh(c); idx++; pages.push(meet(l), practice(l, idx, learned), colourSpeak(l)); learned.push(c); }
     if (f.length > 1) {
       const k = FAM.indexOf(f);
-      pages.push(similar(f), counter(f, k + 1), dictation(f, k), quranWords(f, k), imagination(f, k), review(f, k + 1));
+      pages.push(similar(f), blendPage(f, k), counter(f, k + 1), dictation(f, k), quranWords(f, k), imagination(f, k), review(f, k + 1));
       if (k % 2 === 1 && pic3 < 3) pages.push(colourByHaraka(f, pic3++));
-      if (k === 3) pages.push(...soundPairs());
+      if (k === 2) pages.push(bingo());
+      if (k === 4) pages.push(memory());
+      if (k === 3) pages.push(articulation(0), articulation(1), ...soundPairs());
     }
   });
   pages.push(K.P(`${H('القرآن الكريم: سورة الفاتحة', 'القرآن')}${X.surahFrame(1, null, null, 26)}${sec(1, 'أقرأ مع المعلّم ثلاث مرّات، وألوّن ثلاثة حروف أعرفها', `<div class="row" style="font-size:13pt;font-weight:800">${[1, 2, 3].map(t => `<div class="cell" style="height:13mm">القراءة ${hd(t)} ☐</div>`).join('')}</div>`, 'grow')}`));
