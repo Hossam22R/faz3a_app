@@ -77,9 +77,11 @@ function artImg(id) {
   if (!(id in artCache)) { const f = pathM.join(ART, id + '.png'); artCache[id] = fs.existsSync(f) ? 'data:image/png;base64,' + fs.readFileSync(f).toString('base64') : null; }
   return artCache[id];
 }
+const USED = new Set();
+const artCSS = () => [...USED].map(id => `.art-${id}{background-image:url(${artImg(id)})}`).join('');
 function pic(id, cls = 'pic', color = false) {
   if (process.env.PICLOG && color) fs.appendFileSync(process.env.PICLOG, id + '\n');
-  if (color && artImg(id)) return `<img class="${cls}" src="${artImg(id)}" style="width:100%;height:100%;object-fit:contain;display:block">`;
+  if (color && artImg(id)) { USED.add(id); return `<div class="${cls} art-${id}" style="width:100%;height:100%;background-position:center;background-size:contain;background-repeat:no-repeat"></div>`; }
   if (id === 'sami') id = 'monkey';
   setMode(color ? 'color' : 'line');
   const root = inner => `<g fill="none" stroke="${INK}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">${inner}</g>`;
@@ -93,4 +95,4 @@ function pic(id, cls = 'pic', color = false) {
   return `<svg class="${cls}" xmlns="http://www.w3.org/2000/svg" data-fit="1" viewBox="-130 -130 260 260" preserveAspectRatio="xMidYMid meet">${root(OBJ[id]())}</svg>`;
 }
 
-module.exports = { pic, OBJ, ANIMALS, BG };
+module.exports = { artCSS, pic, OBJ, ANIMALS, BG };

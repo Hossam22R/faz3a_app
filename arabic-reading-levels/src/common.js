@@ -111,7 +111,7 @@ for (const s of document.querySelectorAll('svg[data-fit]')) {
 
 async function renderPDF(pagesHTML, file, { browser, css = '' } = {}) {
   const { chromium } = require('playwright');
-  const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>${CSS}${css}</style></head><body>${pagesHTML.join('')}</body></html>`;
+  const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>${CSS}${css}${require('./pics').artCSS()}</style></head><body>${pagesHTML.join('')}</body></html>`;
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file.replace(/\.pdf$/, '.html'), html);
   const own = !browser;
