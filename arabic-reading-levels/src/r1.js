@@ -233,13 +233,13 @@ const ART = { 'س': ['tip', 0], 'ص': ['tip', 1], 'ت': ['tip', 0], 'ط': ['tip'
 const profile = ch => mouth(...[ART[ch][0], ART[ch][1]]);
 function articulation(part) {
   const pairs = [SOUNDPAIRS.slice(0, 3), SOUNDPAIRS.slice(3, 6), SOUNDPAIRS.slice(6, 9)][part];
-  const card = (c, w, i) => `<div style="flex:1;display:flex;align-items:center;gap:3mm;background:${i ? '#FFF1F2' : '#EFF6FF'};border-radius:4mm;padding:1.5mm 3mm;min-width:0">
+  const card = (c, w, i0) => { const i = ART[c][1]; return `<div style="flex:1;display:flex;align-items:center;gap:3mm;background:${i ? '#FFF1F2' : '#EFF6FF'};border-radius:4mm;padding:1.5mm 3mm;min-width:0">
     <div style="width:52mm;height:100%;max-height:62mm;flex:none">${profile(c)}</div>
     <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:1mm">${NK(c, 48, `color:${i ? '#DC2626' : '#2563EB'}`)}
       <span style="font-size:10.5pt;font-weight:800;background:#fff;border-radius:3mm;padding:0 2.5mm;border:.4mm solid ${i ? '#FCA5A5' : '#93C5FD'}">${PTS[ART[c][0]][2]}</span>
-      ${ART[c][1] ? '<span style="font-size:9.5pt;font-weight:900;color:#DC2626">صوت فخم ▲</span>' : '<span style="font-size:9.5pt;font-weight:800;color:#2563EB">صوت مرقّق</span>'}${NK(w, 22)}</div></div>`;
+      ${ART[c][1] ? '<span style="font-size:9.5pt;font-weight:900;color:#DC2626">صوت فخم ▲</span>' : '<span style="font-size:9.5pt;font-weight:800;color:#2563EB">صوت مرقّق</span>'}${NK(w, 22)}</div></div>`; };
   return P(`${H(part ? `مخارجُ الحروف المتقاربة ${hd(part + 1)}` : 'مخارجُ الحروف المتقاربة', 'تمييز')}
-  ${part ? MT.sami('أقول الحرفين وأنا أضع يدي على حلقي: أين أحسّ بالصوت؟') : MT.sami('النقطة الزرقاء تبيّن من أين يخرج الصوت. والسهم الأحمر يعني أنّ اللسان يرتفع إلى الخلف فيصير الصوت فخماً ثقيلاً.')}
+  ${part ? MT.sami('أقول الحرفين وأنا أضع يدي على حلقي: أين أحسّ بالصوت؟') : MT.sami('النقطة الزرقاء تبيّن من أين يخرج الصوت. وفي الحرف الفخم يرتفع اللسان كلّه إلى الأعلى ويصير أحمر غامقاً، فيخرج الصوت ثقيلاً.')}
   <div style="display:flex;flex-direction:column;gap:3mm;flex:1;min-height:0">${pairs.map(([a, b, w1, w2]) => `<div class="sec" style="flex:1;display:flex;gap:3mm;padding:2mm;min-height:0">${card(a, w1, 0)}${card(b, w2, 1)}</div>`).join('')}</div>`);
 }
 
