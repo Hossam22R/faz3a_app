@@ -83,7 +83,7 @@ function similar(f) {
   const listen = Array.from({ length: 5 }, (_, i) => shuffle(f, i + 3).slice(0, Math.min(4, f.length)));
   return P(`${H(`أفرّقُ بين: ${f.join(' ')}`, famTag(f, 1))}
   <div style="font-size:12pt">${f.length >= 4 && f.includes('ب') ? 'هذه الحروف لها الشكل نفسه، والنقاط تفرّق بينها: أعدّ النقاط وأنظر: فوق أم تحت؟' : 'هذه الحروف متشابهة في الشكل: أنتبه إلى النقطة والذيل والرأس.'}</div>
-  <div class="row">${show.map((c, i) => `<div class="cell" style="flex-direction:column;height:30mm;border-color:${PAL[i]};border-width:.8mm">${NK(c, 40, `color:${PAL[i]}`)}<span style="font-size:10pt;font-weight:800;color:${PAL[i]}">${PALN[i]}</span></div>`).join('')}</div>
+  <div class="row">${show.map((c, i) => `<div class="cell" style="flex-direction:column;height:30mm;border-color:${PAL[i]};border-width:.8mm">${NK(c, 48, `color:${PAL[i]}`)}<span style="font-size:10pt;font-weight:800;color:${PAL[i]}">${PALN[i]}</span></div>`).join('')}</div>
   ${sec(1, 'ألوّنُ كلَّ حرف بلونه', `<div style="display:grid;grid-template-columns:repeat(10,1fr);gap:2mm">${letters.map(c => `<div style="aspect-ratio:1;border:.5mm solid #475569;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff">${NK(c, 24)}</div>`).join('')}</div>`)}
   ${sec(2, 'أسمعُ وأضع دائرةً حول الحرف الذي يقوله المعلّم', `<div style="display:flex;flex-direction:column;gap:2mm">${listen.map((r, i) => `<div class="row" style="gap:2mm"><b style="align-self:center;font-size:12pt">${hd(i + 1)}</b>${r.map(c => `<div class="cell" style="height:14mm">${NK(c, 26)}</div>`).join('')}</div>`).join('')}</div>`, 'grow')}`);
 }
@@ -228,23 +228,19 @@ function blendPage(f, k) {
 }
 
 // ===================== الفجوة ٣: مخارج الحروف بالرسم =====================
-const PTS = { teeth: [52, 104, 'بين الأسنان'], tip: [64, 99, 'طرف اللسان'], side: [80, 108, 'حافّة اللسان مع الأضراس'], velum: [116, 86, 'أقصى اللسان مع سقف الحلق'], uvula: [128, 98, 'أقصى اللسان مع اللهاة'], mid: [137, 140, 'وسط الحلق'], deep: [137, 176, 'أقصى الحلق'] };
+const { mouth, PTS } = require('./mouth');
 const ART = { 'س': ['tip', 0], 'ص': ['tip', 1], 'ت': ['tip', 0], 'ط': ['tip', 1], 'د': ['tip', 0], 'ض': ['side', 1], 'ذ': ['teeth', 0], 'ز': ['tip', 0], 'ظ': ['teeth', 1], 'ح': ['mid', 0], 'ه': ['deep', 0], 'ك': ['velum', 0], 'ق': ['uvula', 1], 'أ': ['deep', 0], 'ع': ['mid', 0], 'ث': ['teeth', 0] };
-function profile(ch) {
-  const [pt, heavy] = ART[ch], [x, y] = PTS[pt];
-  const tongue = heavy ? 'M58 118 Q78 116 98 100 Q114 86 128 100 Q132 116 124 130 L70 132Z' : 'M58 118 Q90 108 118 112 Q130 118 124 132 L70 132Z';
-  return M.svg('0 0 190 200', `<path d="M150 14 Q70 6 52 64 L40 86 L50 92 Q46 98 48 104 L44 108 Q44 116 50 118 L46 128 Q52 146 92 146 L102 196 H176 L172 126 Q190 80 174 36 Q166 20 150 14Z" fill="#FFE8D6" stroke="#111" stroke-width="3"/>
-    <path d="M50 96 Q84 74 128 92" fill="none" stroke="#B45309" stroke-width="3"/><path d="M126 92 L132 112" stroke="#B45309" stroke-width="4" stroke-linecap="round"/>
-    <path d="${tongue}" fill="${heavy ? '#F87171' : '#FCA5A5'}" stroke="#111" stroke-width="2.5"/>
-    <path d="M128 110 L128 196 M146 110 L146 196" stroke="#94a3b8" stroke-width="3"/>
-    <rect x="48" y="100" width="7" height="6" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="48" y="112" width="7" height="6" fill="#fff" stroke="#111" stroke-width="1.5"/>
-    <circle cx="${x}" cy="${y}" r="9" fill="#2563EB" stroke="#fff" stroke-width="3"/>${heavy ? '<path d="M100 70 l6 -12 l6 12" fill="none" stroke="#DC2626" stroke-width="3"/>' : ''}`);
-}
+const profile = ch => mouth(...[ART[ch][0], ART[ch][1]]);
 function articulation(part) {
-  const pairs = part ? SOUNDPAIRS.slice(5) : SOUNDPAIRS.slice(0, 5);
-  return P(`${H(part ? 'مخارجُ الحروف ٢' : 'مخارجُ الحروف المتقاربة', 'تمييز')}
-  ${part ? '' : MT.sami('أنظر إلى النقطة الزرقاء: من هنا يخرج الصوت. اللسان الأحمر المرتفع إلى الخلف يعني صوتاً «فخماً» ثقيلاً.')}
-  ${rows(pairs.map(([a, b, w1, w2]) => [a, b].map((c, i) => `<div style="flex:1;display:flex;align-items:center;gap:2mm"><div style="width:36mm;height:36mm;flex:none">${profile(c)}</div><div style="display:flex;flex-direction:column;align-items:center;gap:.5mm">${NK(c, 34, `color:${i ? '#DC2626' : '#2563EB'}`)}<span style="font-size:9pt;font-weight:800;text-align:center;line-height:1.3">${PTS[ART[c][0]][2]}${ART[c][1] ? '<br><span style="color:#DC2626">فخم</span>' : ''}</span>${NK(i ? w2 : w1, 20)}</div></div>`).join('<span style="width:.6mm;align-self:stretch;background:#cbd5e1"></span>')))}`);
+  const pairs = [SOUNDPAIRS.slice(0, 3), SOUNDPAIRS.slice(3, 6), SOUNDPAIRS.slice(6, 9)][part];
+  const card = (c, w, i) => `<div style="flex:1;display:flex;align-items:center;gap:3mm;background:${i ? '#FFF1F2' : '#EFF6FF'};border-radius:4mm;padding:1.5mm 3mm;min-width:0">
+    <div style="width:52mm;height:100%;max-height:62mm;flex:none">${profile(c)}</div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:1mm">${NK(c, 48, `color:${i ? '#DC2626' : '#2563EB'}`)}
+      <span style="font-size:10.5pt;font-weight:800;background:#fff;border-radius:3mm;padding:0 2.5mm;border:.4mm solid ${i ? '#FCA5A5' : '#93C5FD'}">${PTS[ART[c][0]][2]}</span>
+      ${ART[c][1] ? '<span style="font-size:9.5pt;font-weight:900;color:#DC2626">صوت فخم ▲</span>' : '<span style="font-size:9.5pt;font-weight:800;color:#2563EB">صوت مرقّق</span>'}${NK(w, 22)}</div></div>`;
+  return P(`${H(part ? `مخارجُ الحروف المتقاربة ${hd(part + 1)}` : 'مخارجُ الحروف المتقاربة', 'تمييز')}
+  ${part ? MT.sami('أقول الحرفين وأنا أضع يدي على حلقي: أين أحسّ بالصوت؟') : MT.sami('النقطة الزرقاء تبيّن من أين يخرج الصوت. والسهم الأحمر يعني أنّ اللسان يرتفع إلى الخلف فيصير الصوت فخماً ثقيلاً.')}
+  <div style="display:flex;flex-direction:column;gap:3mm;flex:1;min-height:0">${pairs.map(([a, b, w1, w2]) => `<div class="sec" style="flex:1;display:flex;gap:3mm;padding:2mm;min-height:0">${card(a, w1, 0)}${card(b, w2, 1)}</div>`).join('')}</div>`);
 }
 
 // ===================== الفجوة ٤: معايير الإتقان =====================
@@ -310,7 +306,7 @@ async function build(out) {
       if (k % 2 === 1 && pic3 < 3) pages.push(colourByHaraka(f, pic3++));
       if (k === 2) pages.push(bingo());
       if (k === 4) pages.push(memory());
-      if (k === 3) pages.push(articulation(0), articulation(1), ...soundPairs());
+      if (k === 3) pages.push(articulation(0), articulation(1), articulation(2), ...soundPairs());
     }
   });
   pages.push(K.P(`${H('القرآن الكريم: سورة الفاتحة', 'القرآن')}${X.surahFrame(1, null, null, 26)}${sec(1, 'أقرأ مع المعلّم ثلاث مرّات، وألوّن ثلاثة حروف أعرفها', `<div class="row" style="font-size:13pt;font-weight:800">${[1, 2, 3].map(t => `<div class="cell" style="height:13mm">القراءة ${hd(t)} ☐</div>`).join('')}</div>`, 'grow')}`));
