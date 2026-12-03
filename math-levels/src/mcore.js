@@ -121,7 +121,7 @@ function makeKit(LV, GOALS, SERIES = 'سلسلة أحسب بثقة') {
     <div style="font-size:66pt;font-weight:900;line-height:1.15;color:#0f172a">أحسب بثقة</div>
     <div style="font-size:22pt;font-weight:900;background:#1E3A8A;color:#fff;border-radius:6mm;padding:2mm 10mm">${lvName}</div>
     <div style="font-size:18pt;font-weight:700;line-height:1.5">${sub}</div>
-    <div style="width:56mm;height:46mm">${pic('monkey', 'pic', true)}</div>
+    <div style="width:56mm;height:46mm">${pic('sami', 'pic', true)}</div>
     <div style="width:150mm;height:36mm">${visual}</div>
     <div style="margin-top:auto;width:100%;font-size:15pt;line-height:2.4;text-align:right">اسم التلميذ: ............................................................<br>الصف والشعبة: ......................... المدرسة: ..................................</div></div>`);
 

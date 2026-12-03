@@ -68,7 +68,18 @@ const OBJ = {
 };
 
 // SVG مستقل لصورة: data-fit يجعل السكربت يقصّه على حدود الرسم
+// رسوم كانفا الملوّنة (art/canva/*.png) تحلّ محلّ الرسوم البرمجيّة في الوضع الملوّن متى وُجدت
+const fs = require('fs');
+const pathM = require('path');
+const ART = pathM.join(__dirname, '../art/canva');
+const artCache = {};
+function artImg(id) {
+  if (!(id in artCache)) { const f = pathM.join(ART, id + '.png'); artCache[id] = fs.existsSync(f) ? 'data:image/png;base64,' + fs.readFileSync(f).toString('base64') : null; }
+  return artCache[id];
+}
 function pic(id, cls = 'pic', color = false) {
+  if (color && artImg(id)) return `<img class="${cls}" src="${artImg(id)}" style="width:100%;height:100%;object-fit:contain;display:block">`;
+  if (id === 'sami') id = 'monkey';
   setMode(color ? 'color' : 'line');
   const root = inner => `<g fill="none" stroke="${INK}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">${inner}</g>`;
   if (ANIMALS[id]) {

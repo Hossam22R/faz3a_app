@@ -50,7 +50,7 @@ const stageCSS = STAGES.map((s, k) => `.page:has(.mh[data-st="${k}"]){--st:${s.c
 
 let SAMI = null;
 const sami = text => {
-  SAMI = SAMI || pic('monkey', 'pic', true);
+  SAMI = SAMI || pic('sami', 'pic', true);
   return `<div class="sami"><div class="m">${SAMI}</div><div class="b">${text}</div></div>`;
 };
 

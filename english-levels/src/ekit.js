@@ -51,7 +51,7 @@ function makeKit(LV, GOALS) {
   };
   K.T = (en, ar) => `${en}<span class="ar-i">${ar}</span>`;
   let SAMI = null;
-  K.sami = (en, ar) => { SAMI = SAMI || pic('monkey', 'pic', true); return `<div class="sami"><div class="m">${SAMI}</div><div class="b"><span style="font-family:Fredoka;font-weight:500;font-size:12.5pt">${en}</span><span class="ar">${ar}</span></div></div>`; };
+  K.sami = (en, ar) => { SAMI = SAMI || pic('sami', 'pic', true); return `<div class="sami"><div class="m">${SAMI}</div><div class="b"><span style="font-family:Fredoka;font-weight:500;font-size:12.5pt">${en}</span><span class="ar">${ar}</span></div></div>`; };
   K.box = (w = 13, h = 12) => `<span style="display:inline-block;width:${w}mm;height:${h}mm;border:.5mm solid #111;border-radius:2mm;flex:none;background:#fff"></span>`;
   // كلمة ملوّنة: الحركات حمراء والصوامت زرقاء
   K.cw = (w, pt = 28, hl = null) => `<span class="en" style="font-weight:700;font-size:${pt}pt;line-height:1">${[...w].map((c, i) => `<span style="color:${hl !== null && i !== hl ? '#94a3b8' : VOW.includes(c) ? VC : CC}">${c}</span>`).join('')}</span>`;
