@@ -231,5 +231,5 @@ async function build(out) {
   await renderPDF(pages, out);
   return pages.length;
 }
-module.exports = { build, T };
+module.exports = { build, T, S1, S2, S3, S4, S5, S6, PRE, POST, QS };
 if (require.main === module) build(path.join(ROOT, 'output/level3-interior.pdf')).then(c => console.log('pages', c));

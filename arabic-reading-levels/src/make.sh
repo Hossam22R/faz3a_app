@@ -1,8 +1,8 @@
 #!/bin/sh
-# بناء السلسلة كاملة: الكتب الثلاثة + الأغلفة + ضبط المقاسات
+# بناء السلسلة كاملة: الكتب الأربعة + الأغلفة + ضبط المقاسات
 set -e
 cd "$(dirname "$0")/.."
-node src/r1.js && node src/level2.js && node src/level3.js && node src/level4.js && node src/cover.js
+node src/r1.js && node src/r2.js && node src/r3.js && node src/r4.js && node src/cover.js
 for i in 1 2 3 4; do
   python3 src/fixbox.py output/level$i-interior.pdf 210 297
   python3 src/fixbox.py output/level$i-cover.pdf 216 303

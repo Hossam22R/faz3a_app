@@ -307,5 +307,5 @@ async function build(out) {
   await renderPDF(pages, out);
   return pages.length;
 }
-module.exports = { build, U };
+module.exports = { build, U, QMAP, READ };
 if (require.main === module) build(path.join(ROOT, 'output/level2-interior.pdf')).then(c => console.log('pages', c));

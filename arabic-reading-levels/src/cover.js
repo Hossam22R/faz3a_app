@@ -17,18 +17,18 @@ const LEVELS = [
     land: 'ziggurat', hero: 'LION', heroAt: [1080, 1530, 0.95],
   },
   {
-    n: 2, thumbs: [9, 13, 11], blurb: 'ينتقل طفلك من الحرف إلى الكلمة والجملة: المدود والسكون والتنوين والشدّة والتاء المربوطة واللام القمريّة والشمسيّة، مع سورة قصيرة في كلّ وحدة.', tiles: ['١٢ وحدة متدرّجة', '١٢ سورة قصيرة', 'إملاء لكلّ وحدة', 'تخطيط وخطّ', 'قراءات قصصيّة', 'تلوين وبطاقات للقصّ', 'قياس الطلاقة', 'لوحة نجاح وشهادة'], pages: 104, name: 'المستوى الثاني', sub: 'أقرأ المدود والسكون والتنوين والشدّة', sky: ['#062f33', '#0f6f6a', '#36c19a', '#f3e9a6'], sun: '#fffbe0',
+    n: 2, thumbs: [11, 13, 15], blurb: 'ينتقل طفلك من الحرف إلى الكلمة والجملة: المدود والسكون والتنوين والشدّة والتاء المربوطة واللام القمريّة والشمسيّة، بالحركات الملوّنة، مع عدّاد القراءة وتوسيع الجملة والكلام بالفصحى والتعبير من الخيال وسورة قصيرة في كلّ وحدة.', tiles: ['١٢ وحدة بالحركات الملوّنة', 'دمج المقاطع', 'التمييز بالسمع', 'عدّاد القراءة ولوحته', 'توسيع الجملة والفصحى', 'التعبير من الخيال', 'إملاء وقصص و١٢ سورة', 'معايير إتقان وشهادة'], pages: 104, name: 'المستوى الثاني', sub: 'أقرأ المدود والسكون والتنوين والشدّة', sky: ['#062f33', '#0f6f6a', '#36c19a', '#f3e9a6'], sun: '#fffbe0',
     accent: '#2fe0a0', panel: '#0b2a26', glyphs: [['بَا', 660, 820, 240], ['بُو', 1080, 700, 280], ['بِي', 1500, 820, 240], ['دُبٌّ', 640, 1120, 170], ['شَمْسٌ', 1520, 1120, 160]],
     land: 'malwiya', hero: 'ELEPHANT', heroAt: [1080, 1540, 0.82],
   },
   {
-    n: 3, thumbs: [27, 26, 28], blurb: 'يقرأ طفلك الجمل والنصوص القصيرة بطلاقة ويفهمها: عشرون نصّاً من بيئته وقيمه، وعشر سور قصيرة، مع أسئلة فهم وإملاء وخطّ وتلوين.', tiles: ['٢٠ نصّاً مشكولاً', '١٠ سور قصيرة', 'أسئلة فهم متدرّجة', 'إملاء الجمل', 'خطّ ونسخ', 'تلوين وقاموس مصوّر', 'قياس الطلاقة', 'لوحة نجاح وشهادة'], pages: 96, name: 'المستوى الثالث', sub: 'أقرأ الجمل والنصوص بطلاقة وفهم', sky: ['#120f3d', '#3b2a8f', '#9b5de5', '#ffc2d9'], sun: '#fff0f7',
+    n: 3, thumbs: [11, 22, 23], blurb: 'يقرأ طفلك الجمل والنصوص القصيرة بطلاقة ويفهمها: ستّ مهارات للجملة وعلامات الترقيم، وعشرون نصّاً من بيئته وقيمه بعدّاد طلاقة، مع أسئلة فهم وتوسيع الجملة والكلام بالفصحى والتعبير من الخيال وعشر سور.', tiles: ['٦ مهارات للجملة', '٢٠ نصّاً ملوّن الحركات', 'كلمات جديدة قبل النصّ', 'عدّاد الطلاقة', 'أسئلة فهم متنوّعة', 'توسيع الجملة والفصحى', 'التعبير من الخيال', 'إملاء و١٠ سور وشهادة'], pages: 96, name: 'المستوى الثالث', sub: 'أقرأ الجمل والنصوص بطلاقة وفهم', sky: ['#120f3d', '#3b2a8f', '#9b5de5', '#ffc2d9'], sun: '#fff0f7',
     accent: '#c08cff', panel: '#17123a', glyphs: [['أَقْرَأُ', 1500, 900, 200], ['قِصَّةً', 1080, 720, 230], ['جَمِيلَةً', 660, 900, 200]],
-    land: 'taq', hero: 'OWL', heroAt: [1080, 1520, 0.85], night: true,
+    land: 'taq', hero: 'CAMEL', heroAt: [1080, 1520, 0.85], night: true,
   },
   {
-    n: 4, thumbs: [8, 12, 13], blurb: 'يتقن طفلك الكتابة الصحيحة: الهمزات بأنواعها، والتاء المربوطة والمفتوحة، والألف الليّنة، والحروف المتقاربة، ويقرأ نصوصاً أطول بطلاقة وفهم.', tiles: ['١٠ دروس إملائيّة', 'قاعدة وأمثلة مصنّفة', '١٠ نصوص للطلاقة', '١٠ سور من جزء عمّ', 'إملاء لكلّ درس', 'أختار الكتابة الصحيحة', 'مقياس السرعة', 'لوحة نجاح وشهادة'],
-    pages: 92, name: 'المستوى الرابع', sub: 'أقرأ وأكتب بلا أخطاء', sky: ['#3b0a1e', '#9c2a4a', '#ff8a5c', '#ffe0a3'], sun: '#fff3d6',
+    n: 4, thumbs: [10, 14, 17], blurb: 'يتقن طفلك الكتابة الصحيحة: الهمزات بأنواعها، والتاء المربوطة والمفتوحة، والألف الليّنة، والحروف المتقاربة، ويقرأ نصوصاً أطول بطلاقة وفهم، مع توسيع الجملة والكلام بالفصحى والتعبير من الخيال.', tiles: ['١٠ دروس إملائيّة', 'قاعدة بأمثلة ملوّنة', 'تصنيف واختيار الصحيح', 'إملاء لكلّ درس', '١٠ نصوص بعدّاد الطلاقة', 'فهم وكلام بالفصحى', 'توسيع الجملة والخيال', '١٠ سور ومعايير وشهادة'],
+    pages: 96, name: 'المستوى الرابع', sub: 'أقرأ وأكتب بلا أخطاء', sky: ['#3b0a1e', '#9c2a4a', '#ff8a5c', '#ffe0a3'], sun: '#fff3d6',
     accent: '#ff5d73', panel: '#2a0d18', glyphs: [['ء', 1080, 700, 300], ['أ', 680, 820, 260], ['ؤ', 1480, 820, 260], ['ئـ', 820, 1130, 200], ['ة', 1340, 1130, 200]],
     land: 'ishtar', hero: 'GIRAFFE', heroAt: [1120, 1500, 0.92],
   },
@@ -128,9 +128,17 @@ function art(L, back = false) {
     `<text x="${x}" y="${y}" text-anchor="middle" font-family="Naskh" font-weight="700" font-size="${sz}" fill="#000" opacity=".25" transform="translate(10 16)">${t}</text>
      <text x="${x}" y="${y}" text-anchor="middle" font-family="Naskh" font-weight="700" font-size="${sz}" fill="url(#gl)" stroke="#fff" stroke-width="5" filter="url(#glow)">${t}</text>`).join('');
   setMode('color');
-  const a = byName(L.hero);
   const [hx, hy, hs] = L.heroAt;
-  const hero = `<g transform="translate(${hx} ${hy}) scale(${hs}) translate(-425 -610)"><g fill="none" stroke="${INK}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">${a.main()}</g></g>`;
+  const artFile = path.join(ROOT, 'art/canva', `${L.heroArt || L.hero.toLowerCase()}.png`);
+  let hero;
+  if (fs.existsSync(artFile)) {
+    const hw = L.heroW || 900;
+    hero = `<ellipse cx="${hx}" cy="1915" rx="${hw * 0.4}" ry="46" fill="#000" opacity=".35" filter="url(#haze)"/>
+    <image href="data:image/png;base64,${fs.readFileSync(artFile).toString('base64')}" x="${hx - hw / 2}" y="${1930 - hw}" width="${hw}" height="${hw}" preserveAspectRatio="xMidYMax meet" filter="url(#heroGlow)"/>`;
+  } else {
+    const a = byName(L.hero);
+    hero = `<g transform="translate(${hx} ${hy}) scale(${hs}) translate(-425 -610)"><g fill="none" stroke="${INK}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">${a.main()}</g></g>`;
+  }
   const moon = L.night ? `<circle cx="1640" cy="330" r="110" fill="#fff6d8"/><circle cx="1690" cy="300" r="100" fill="${s0}"/>` : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Hh}" width="100%" height="100%" preserveAspectRatio="none">
   <defs>
@@ -145,6 +153,7 @@ function art(L, back = false) {
     <linearGradient id="river" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfeaff"/><stop offset="1" stop-color="#2b7fb8"/></linearGradient>
     <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     <filter id="haze"><feGaussianBlur stdDeviation="30"/></filter>
+    <filter id="heroGlow" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="9" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feGaussianBlur in="SourceAlpha" stdDeviation="16" result="sh"/><feOffset in="sh" dy="14" result="so"/><feComponentTransfer in="so" result="s2"><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode in="s2"/><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>
   <rect width="${W}" height="${Hh}" fill="url(#sky)"/>
   ${stars}${moon}
@@ -191,7 +200,7 @@ function coverHTML(L, artSrc) {
   <div style="position:absolute;top:29mm;left:18mm;width:30mm;height:30mm;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7c2,#ffd54a 55%,${L.accent});border:1mm solid #fff;box-shadow:0 1.5mm 4mm rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-10deg);color:#111;line-height:1.05">
     <b style="font-size:21pt;font-weight:900">${hd(L.pages)}</b><span style="font-size:9.5pt;font-weight:800">صفحة تعليميّة</span></div>
   <div style="position:absolute;top:28mm;right:16mm;width:50mm;padding:2.4mm 2mm 2.8mm;border-radius:6mm;background:#fff;border:1.1mm solid ${L.accent};box-shadow:0 1.5mm 4mm rgba(0,0,0,.45);transform:rotate(5deg);color:#111;line-height:1.3;text-align:center">
-    ${(() => { const bd = L.badge || ['منهج مجرّب', 'التسلسل النورانيّ', 'متعدّد الحواس', 'أرى · أسمع · أنطق · أكتب · ألوّن']; return `<div style="font-size:9pt;font-weight:800;color:#555">${bd[0]}</div>
+    ${(() => { const bd = L.badge || ['منهج قائم على البحث', 'التسلسل النورانيّ', 'متعدّد الحواس', 'أرى · أسمع · أنطق · أكتب · ألوّن']; return `<div style="font-size:9pt;font-weight:800;color:#555">${bd[0]}</div>
     <div style="font-size:13.5pt;font-weight:900">${bd[1]}</div>
     <div style="font-size:11pt;font-weight:900;background:${L.accent};border-radius:3mm;margin:1mm 3mm">${bd[2]}</div>
     <div style="font-size:8.5pt;font-weight:800">${bd[3]}</div>`; })()}</div>
