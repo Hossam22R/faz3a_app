@@ -15,9 +15,10 @@ function makeKit(LV, GOALS, SERIES = 'سلسلة أحسب بثقة') {
   K.reset = () => (n = 0);
   K.P = inner => page(toSami(inner), { n: ++n, level: LV, series: SERIES });
   // في كتب القراءة: لا مراحل رياضيّة (محسوس/مصوّر/مجرّد) في رأس الصفحة
-  const READING = /أقرأ/.test(SERIES || '');
-  const RL = { 'محسوس': 'ألاحظ', 'مصوّر': 'أتعرّف', 'مجرّد': 'أكتب' };
-  const fixR = h => (READING ? h.replace(/<div class="cra">[\s\S]*?<\/div>/, '').replace(/(<\/div>)(محسوس|مصوّر|مجرّد)(<\/div>)/, (_, a, n, b) => a + RL[n] + b) : h);
+  // وفي كتب الخطّ: مراحل الكتابة (بإصبعي، أتتبّع، وحدي، ألعب، أبدع)
+  const RL = /أقرأ/.test(SERIES || '') ? { 'محسوس': 'ألاحظ', 'مصوّر': 'أتعرّف', 'مجرّد': 'أكتب' }
+    : /أكتب/.test(SERIES || '') ? { 'محسوس': 'بإصبعي', 'مصوّر': 'أتتبّع', 'مجرّد': 'وحدي', 'طلاقة': 'أتقن', 'تطبيق': 'ألعب', 'تفكير': 'أبدع' } : null;
+  const fixR = h => (RL ? h.replace(/<div class="cra">[\s\S]*?<\/div>/, '').replace(/(<\/div>)(محسوس|مصوّر|مجرّد|طلاقة|تطبيق|تفكير)(<\/div>)/, (_, a, n, b) => a + (RL[n] || n) + b) : h);
   K.H = (t, tag) => {
     const m = /^U(\d+)\|S(\d+)$/.exec(tag);
     if (m) return fixR(MT.mheader(t, { unit: +m[1], stage: +m[2], goal: GOALS[+m[1] - 1] }));
