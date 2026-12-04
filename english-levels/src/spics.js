@@ -230,8 +230,9 @@ const VB = '0 0 200 200';
 const fsM = require('fs'), pM = require('path');
 const ART = pM.join(__dirname, '../art/s1');
 const artOf = id => { const f = pM.join(ART, id + '.png'); return fsM.existsSync(f) ? `<img class="pic" style="width:100%;height:100%;object-fit:contain" src="data:image/png;base64,${fsM.readFileSync(f).toString('base64')}">` : null; };
+const ALIAS = { boy: 'adam', kid: 'adam', hello: 'adam', stand: 'adam', girl: 'noor', goodbye: 'noor' };
 function spic(id) {
-  const a = artOf(id); if (a) return a;
+  const a = artOf(id) || (ALIAS[id] && artOf(ALIAS[id])); if (a) return a;
   if (PEOPLE[id]) return PEOPLE[id]();
   if (COLORS[id]) return svg(VB, crayon(COLORS[id]));
   if (/^n\d+$/.test(id)) return svg(VB, numCard(+id.slice(1)));
@@ -241,6 +242,7 @@ function spic(id) {
 }
 // صورة رأس للحوار (بلا قصّ تلقائيّ)
 function avatar(who) {
+  const h = artOf('head-' + who); if (h) return h.replace('object-fit:contain', 'object-fit:cover');
   if (who === 'class') return PEOPLE.class();
   const m = { adam: 'boy', noor: 'girl', teacher: 'teacher', mum: 'woman', dad: 'man' }[who] || who;
   const kid = !!LOOK[m].kid;
