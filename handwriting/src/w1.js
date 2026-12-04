@@ -5,15 +5,17 @@ const { makeW, SHAPES, FLOWS, bez, quad } = require('./wkit');
 const { renderPDF } = require('../../arabic-reading-levels/src/common');
 
 const C = ['#EF4444', '#F97316', '#F59E0B', '#84CC16', '#10B981', '#14B8A6', '#06B6D4', '#3B82F6', '#8B5CF6', '#EC4899'];
+// ترتيب الوحدات وفق تسلسل نموّ الطفل في نسخ الأشكال (تسلسل Beery التقريبيّ):
+// عموديّ ← أفقيّ ← دائرة ← إشارة + ومربّع ← مائل و× ومثلّث، ثمّ الأنماط المتّصلة والنقاط وأشكال الحروف
 const U = [
-  { t: 'الخطوط الأفقيّة', g: 'أرسم خطّاً أفقيّاً من اليمين إلى اليسار', tip: 'في العربيّة نكتب من اليمين إلى اليسار، فنبدأ دائماً من النقطة الخضراء.' },
   { t: 'الخطوط العموديّة', g: 'أرسم خطّاً عموديّاً من الأعلى إلى الأسفل', tip: 'الخطّ العموديّ ينزل من الأعلى إلى الأسفل مثل المطر، وهو شكل حرف الألف.' },
-  { t: 'الخطوط المائلة', g: 'أرسم خطّاً مائلاً من الأعلى إلى الأسفل', tip: 'الخطّ المائل ينزل مثل الزحليقة، أبدأ من الأعلى وأنزل بهدوء.' },
+  { t: 'الخطوط الأفقيّة', g: 'أرسم خطّاً أفقيّاً من اليمين إلى اليسار', tip: 'في العربيّة نكتب من اليمين إلى اليسار، فنبدأ دائماً من النقطة الخضراء.' },
+  { t: 'الدوائر', g: 'أرسم دائرة مغلقة تبدأ من الأعلى', tip: 'أبدأ من الأعلى وأدور إلى اليسار حتّى أعود إلى النقطة نفسها.' },
+  { t: 'الإشارة + والمربّع', g: 'أرسم إشارة + ومربّعاً مغلقاً', tip: 'الإشارة +: أنزلُ من الأعلى أوّلاً، ثمّ أرسم الخطّ الأفقيّ من اليمين. المربّع: أبدأ من الزاوية العليا اليمنى وأدور إلى اليسار.' },
+  { t: 'المائل والمثلّث', g: 'أرسم الخطّ المائل وعلامة × والمثلّث', tip: 'الخطّ المائل ينزل مثل الزحليقة. علامة × خطّان مائلان، والمثلّث يبدأ من رأسه وينزل إلى اليسار.' },
   { t: 'الخطوط المتعرّجة', g: 'أرسم خطّاً متعرّجاً دون أن أرفع قلمي', tip: 'أصعد وأنزل مثل الجبال، ولا أرفع القلم حتّى أصل إلى النهاية.' },
   { t: 'الأقواس والمنحنيات', g: 'أرسم الأقواس من اليمين إلى اليسار', tip: 'القوس مثل الوعاء أو مثل قفزة الضفدع، وهو أساس حروف كثيرة مثل ب ن ر.' },
-  { t: 'الدوائر', g: 'أرسم دائرة مغلقة تبدأ من الأعلى', tip: 'أبدأ من الأعلى وأدور إلى اليسار حتّى أعود إلى النقطة نفسها.' },
-  { t: 'الأمواج والأسنان', g: 'أرسم الأمواج والأسنان بانتظام', tip: 'الأمواج تشبه البحر، والأسنان الصغيرة تشبه أسنان حرف السين.' },
-  { t: 'الحلقات والحلزون', g: 'أرسم حلقات متّصلة وحلزوناً', tip: 'الحلقة تدور ثمّ تكمل الطريق، والحلزون يدور ويكبر مثل بيت الحلزون.' },
+  { t: 'الأمواج والحلقات', g: 'أرسم الأمواج والأسنان والحلقات بانتظام', tip: 'الأمواج تشبه البحر، والأسنان الصغيرة تشبه أسنان حرف السين، والحلقة تدور ثمّ تكمل الطريق.' },
   { t: 'النقاط', g: 'أضع النقاط في مكانها بدقّة', tip: 'النقاط مهمّة جدّاً في العربيّة: نقطة واحدة أو نقطتان أو ثلاث نقاط.' },
   { t: 'أشكال تشبه الحروف', g: 'أرسم أشكالاً تمهّد للحروف', tip: 'اجتمعت الخطوط كلّها في أشكال تشبه الحروف: ا ب ر د ن و.' },
 ];
@@ -47,18 +49,19 @@ function unitPages(i, cfg) {
   pages.push(P(`${H(`${u.t}: أتتبّع`, tag(n, 1))}
     ${legend}
     ${cfg.trace.map(([tt, k, o]) => drill(tt, k, { ...o, H: Math.min(o.H || 20, 21) }, c)).join('')}`));
-  // ٣) أتقن: أصغر وأدقّ
+  // ٣) أتقن: أصغر وأدقّ + ممرّ ضيّق للتحكّم
   pages.push(P(`${H(`${u.t}: أتقن`, tag(n, 3))}
-    ${sami('الآن أصغر قليلاً! أكتبُ بهدوء وأبقى بين الخطّين.')}
-    ${cfg.small.map(([tt, k, o]) => drill(tt, k, o, c, ['model', 'trace', 'trace', 'trace', 'alone'])).join('')}`));
+    ${sami('الآن أصغر قليلاً! أكتبُ بهدوء وأبقى بين الخطّين، ثمّ أمشي في الممرّ دون أن ألمس جدرانه.')}
+    ${cfg.small.map(([tt, k, o]) => drill(tt, k, o, c, ['model', 'trace', 'fade'])).join('')}
+    ${box('الممرّ الضيّق: أرسمُ خطّاً في وسط الممرّ من النقطة الخضراء', `<div style="display:flex;justify-content:center">${corridor(cfg.maze(), c)}</div>`, c, 'flex:1;display:flex;flex-direction:column;justify-content:space-between')}`));
   // ٤) ألعب
   pages.push(P(`${H(`${u.t}: ألعب`, tag(n, 4))}
     ${sami(cfg.playTip)}
     <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">${cfg.play()}</div>`));
   // ٥) وحدي
   pages.push(P(`${H(`${u.t}: وحدي`, tag(n, 2))}
-    <div style="font-size:12pt;font-weight:600">أنظرُ إلى الشكل الأوّل، ثمّ أكملُ الصفّ وحدي وأبدأ من النقاط الخضراء.</div>
-    ${box('أكتبُ وحدي', `<div style="display:flex;flex-direction:column;gap:2.2mm">${cfg.alone.map(([k, o]) => row(k, { ...o, mode: k in FLOWS ? 'dots' : 'alone', color: c })).join('')}</div>`, c, 'flex:1')}
+    <div style="font-size:12pt;font-weight:600">أنظرُ إلى الشكل الباهت، وأمرّ على المنقّط، ثمّ أكملُ الصفّ وحدي من النقاط الخضراء.</div>
+    ${box('أكتبُ وحدي', `<div style="display:flex;flex-direction:column;gap:2.2mm">${cfg.alone.map(([k, o]) => row(k, { ...o, mode: 'fade', color: c })).join('')}</div>`, c, 'flex:1')}
     ${stars()}`));
   return pages;
 }
@@ -72,7 +75,10 @@ const T = (segs) => tracePath(segs);
 const sc = (items, paths, H = 200) => scene(184, H, items, paths);
 const numDot = (x, y, k) => `<circle cx="${x}" cy="${y}" r="1.8" fill="#1E293B"/><text x="${x + 4}" y="${y - 2.4}" font-family="Cairo" font-weight="800" font-size="5.2" fill="#DC2626" text-anchor="middle">${hd(k)}</text>`;
 
-const CFG = [
+// ممرّ ضيّق (عرض ٩ مم): الطفل يرسم في وسطه دون لمس الجدران
+const corridor = (list, c) => road(list.map(pts => ({ pts })), { H: 56, width: 9, color: c, fill: '#fff', mid: false });
+const sq = (x, y, d) => [[x, y], [x - d, y], [x - d, y + d], [x, y + d], [x, y]];
+const CFG_OLD = [
   { // ١ أفقيّ
     finger: () => [['rabbit', 'carrot'], ['van', 'house'], ['bee', 'rose']].map(([a, z]) => road([{ pts: [[150, 26], [34, 26]], a, z }], { H: 52 })).join(''),
     trace: [['خطوط أفقيّة قصيرة', 'h', { uw: 24, gap: 8 }], ['خطّ أفقيّ طويل', 'line', {}]],
@@ -189,6 +195,44 @@ const CFG = [
   },
 ];
 
+// متاهات الممرّ لكلّ وحدة (بالترتيب الجديد)
+const MAZE = [
+  () => [26, 59, 92, 125, 158].map(x => [[x, 6], [x, 50]]),
+  () => [[[174, 15], [10, 15]], [[174, 41], [10, 41]]],
+  () => [150, 92, 34].map(x => circ(x, 28, 21)),
+  () => [sq(176, 6, 44), [[92, 6], [92, 50]], [[116, 28], [68, 28]], sq(52, 6, 44)],
+  () => [[[92, 5], [54, 51], [130, 51], [92, 5]], [[176, 5], [146, 51]], [[38, 5], [8, 51]]],
+  () => [zz(176, 8, 8, 48, 21)],
+  () => [[172, 128, 84, 40].flatMap((x, k) => bez([x, 50], [x, 2], [x - 44, 2], [x - 44, 50], 20).slice(k ? 1 : 0))],
+  () => [sine(176, 8, 28, 19, 28)],
+  () => [FLOWS.loops(176, 8, 8, 48, 36)[0]],
+  () => [SHAPES.nun(180, 52, 6, 36)[0], SHAPES.ba(122, 64, 16, 40)[0], SHAPES.waw(52, 48, 8, 34)[0]],
+];
+const CROSS = {
+  finger: () => road([{ pts: [[92, 8], [92, 96]] }, { pts: [[138, 52], [46, 52]] }], { H: 102, width: 13, extra: [['star', 160, 24, 22], ['star', 24, 80, 22]] }) +
+    road([{ pts: sq(138, 8, 88) }], { H: 102, width: 13, extra: [['house', 92, 52, 44], ['bear', 166, 70, 30]] }),
+  trace: [['إشارة +: أنزلُ ثمّ من اليمين', 'cross', { uw: 16, gap: 10, H: 24 }], ['مربّع: أبدأ من الزاوية العليا اليمنى', 'square', { uw: 16, gap: 10, H: 24 }]],
+  small: [['إشارة + صغيرة', 'cross', { uw: 10, gap: 8, H: 16 }], ['مربّع صغير', 'square', { uw: 10, gap: 8, H: 16 }]],
+  alone: [['cross', { uw: 16, gap: 10, H: 24 }], ['square', { uw: 16, gap: 10, H: 24 }], ['cross', { uw: 12, gap: 9, H: 20 }], ['square', { uw: 12, gap: 9, H: 20 }], ['square', { uw: 16, gap: 10, H: 24 }]],
+  playTip: 'أرسمُ صناديق الهدايا مربّعات، ثمّ أرسمُ الشريط إشارة + فوق كلّ صندوق.',
+  play: () => sc([['bear', 160, 26, 34], ['rabbit', 26, 26, 30]],
+    [[150, 66], [92, 66], [34, 66], [150, 136], [92, 136], [34, 136]].map(([x, y], k) => { const d = k < 3 ? 40 : 34; return T([sq(x + d / 2, y, d)]) + tracePath([[[x, y], [x, y + d]], [[x + d / 2, y + d / 2], [x - d / 2, y + d / 2]]], 'tr', 1.5).replace(/ sub/g, ''); }).join('') +
+    `<text x="92" y="198" font-family="Cairo" font-weight="800" font-size="6.5" text-anchor="middle" fill="#334155">المربّع أوّلاً، ثمّ الخطّ النازل، ثمّ الخطّ الأفقيّ من اليمين</text>`),
+};
+// ترتيب جديد: عموديّ، أفقيّ، دوائر، + ومربّع، مائل ومثلّث، متعرّج، أقواس، أمواج وحلقات، نقاط، حروف
+const CFG = [CFG_OLD[1], CFG_OLD[0], CFG_OLD[5], CROSS, CFG_OLD[2], CFG_OLD[3], CFG_OLD[4], CFG_OLD[6], CFG_OLD[8], CFG_OLD[9]].map((c, i) => ({ ...c, maze: MAZE[i] }));
+// المائل: يضمّ × والمثلّث
+Object.assign(CFG[4], {
+  trace: [['مائل من أعلى اليمين', 'dl', { uw: 14, gap: 8, H: 24, band: [0.1, 0.9] }], ['علامة ×: الخطّ ١ ثمّ الخطّ ٢', 'x', { uw: 16, gap: 10, H: 24, band: [0.1, 0.9] }]],
+  small: [['مائل من أعلى اليسار', 'dr', { uw: 9, gap: 6, H: 16 }], ['مثلّث: أبدأ من الرأس', 'tri', { uw: 14, gap: 8, H: 17 }]],
+  alone: [['dl', { uw: 14, gap: 8, H: 24, band: [0.1, 0.9] }], ['dr', { uw: 14, gap: 8, H: 24, band: [0.1, 0.9] }], ['x', { uw: 16, gap: 10, H: 24, band: [0.1, 0.9] }], ['tri', { uw: 18, gap: 9, H: 24, band: [0.1, 0.9] }], ['tri', { uw: 14, gap: 8, H: 20 }]],
+});
+// الأمواج: تضمّ الحلقات
+Object.assign(CFG[7], {
+  small: [['أمواج صغيرة', 'wave', { H: 15, s: 9 }], ['حلقات متّصلة', 'loops', { H: 16, s: 8 }]],
+  alone: [['wave', { H: 24, s: 14 }], ['teeth', { H: 22, s: 9 }], ['loops', { H: 22, s: 11 }], ['wave', { H: 18, s: 10 }], ['loops', { H: 18, s: 8 }]],
+});
+
 // ===== الصفحات الأماميّة والخلفيّة
 const BIG = (t, pt, c = '#1E3A8A') => `<div style="font-weight:900;font-size:${pt}pt;color:${c};line-height:1.2">${t}</div>`;
 function front() {
@@ -202,9 +246,9 @@ function front() {
     <div style="display:flex;gap:6mm;height:42mm">${['monkey', 'pen', 'rabbit'].map(id => `<div style="width:42mm">${pic(id, 'pic', true)}</div>`).join('')}</div>
     <div style="width:150mm;display:flex;flex-direction:column;gap:5mm;font-size:13pt;font-weight:700;margin-top:4mm">${['اسم التلميذ:', 'الصفّ والشعبة:', 'المدرسة:'].map(t => `<div style="display:flex;gap:3mm"><span>${t}</span><span style="flex:1;border-bottom:.5mm dotted #111"></span></div>`).join('')}</div></div>`));
   pages.push(P(`${H('دليل المعلّم والأهل', 'للكبار')}
-    ${box('لماذا هذا الكتاب؟', `<div style="font-size:12pt;line-height:1.85">الخطّ الجميل يبدأ قبل الحروف: بقوّة الأصابع، ومسكة القلم الصحيحة، والتحكّم في الخطوط الأساسيّة. هذا الكتاب يدرّب طفلكم على عشرة أنواع من الخطوط والأشكال التي تُبنى منها الحروف العربيّة، وكلّها <b>من اليمين إلى اليسار</b> كما نكتب.</div>`)}
-    ${box('كيف نستعمله؟ (عشر دقائق يوميّاً)', `<div style="display:grid;grid-template-columns:1fr 1fr;gap:2.4mm">${[['بإصبعي', 'يمرّر إصبعه على الطريق ثلاث مرّات، ثمّ يلوّنه.', 0], ['أتتبّع', 'يمرّ بالقلم فوق النقاط من النقطة الخضراء وباتّجاه السهم.', 1], ['أتقن', 'الشكل نفسه بحجم أصغر لتدريب الدقّة.', 3], ['ألعب', 'مشهد ممتع يطبّق فيه الخطّ نفسه.', 4], ['وحدي', 'يكتب دون نقاط، ثمّ يقيّم خطّه بالنجوم.', 2]].map(([t, d, s]) => `<div style="border:.5mm solid ${MT.STAGES[s].c};background:${MT.STAGES[s].l};border-radius:3mm;padding:2mm 3mm;font-size:11pt;line-height:1.6"><b style="color:${MT.STAGES[s].c};font-size:12.5pt">${t}</b><br>${d}</div>`).join('')}<div style="border:.5mm dashed #94A3B8;border-radius:3mm;padding:2mm 3mm;font-size:11pt;line-height:1.6"><b style="font-size:12.5pt">صفحة لكلّ يوم</b><br>لا نُكمل أكثر من صفحتين في اليوم، والمدح قبل التصحيح.</div></div>`)}
-    ${box('نصائح مهمّة', `<div style="font-size:11.5pt;line-height:1.85">• نستعمل قلم رصاص قصيراً وسميكاً، فالقلم القصير يجبر الأصابع على المسكة الصحيحة.<br>• نراقب نقطة البداية واتّجاه القلم أكثر من جمال الشكل في الأسبوع الأوّل.<br>• <b>الطفل الأعسر:</b> نميل الورقة قليلاً إلى اليمين، ونجلسه في طرف الطاولة كي لا يصطدم مرفقه بزميله.<br>• التعب علامة توقّف: نحرّك اليدين ونهزّ الأصابع ثمّ نكمل.</div>`, '#16A34A', 'flex:1')}`));
+    ${box('لماذا هذا الكتاب؟', `<div style="font-size:12pt;line-height:1.85">الخطّ الجميل يبدأ قبل الحروف: بقوّة الأصابع، ومسكة القلم الصحيحة، والتحكّم في الخطوط الأساسيّة. هذا الكتاب يدرّب طفلكم على عشرة أنواع من الخطوط والأشكال التي تُبنى منها الحروف العربيّة، وكلّها <b>من اليمين إلى اليسار</b> كما نكتب. رتّبنا الوحدات <b>وفق تسلسل نموّ الطفل</b> في نسخ الأشكال: العموديّ، فالأفقيّ، فالدائرة، فالإشارة + والمربّع، فالمائل والمثلّث.</div>`)}
+    ${box('كيف نستعمله؟ (عشر دقائق يوميّاً)', `<div style="display:grid;grid-template-columns:1fr 1fr;gap:2.4mm">${[['بإصبعي', 'يمرّر إصبعه على الطريق ثلاث مرّات، ثمّ يلوّنه.', 0], ['أتتبّع', 'يمرّ بالقلم فوق النقاط من النقطة الخضراء وباتّجاه السهم.', 1], ['أتقن', 'الشكل بحجم أصغر، ثمّ ممرّ ضيّق يمشي فيه دون لمس الجدران.', 3], ['ألعب', 'مشهد ممتع يطبّق فيه الخطّ نفسه.', 4], ['وحدي', 'نموذج باهت ثمّ منقّط ثمّ يكمل وحده، ويقيّم خطّه بالنجوم.', 2]].map(([t, d, s]) => `<div style="border:.5mm solid ${MT.STAGES[s].c};background:${MT.STAGES[s].l};border-radius:3mm;padding:2mm 3mm;font-size:11pt;line-height:1.6"><b style="color:${MT.STAGES[s].c};font-size:12.5pt">${t}</b><br>${d}</div>`).join('')}<div style="border:.5mm dashed #94A3B8;border-radius:3mm;padding:2mm 3mm;font-size:11pt;line-height:1.6"><b style="font-size:12.5pt">صفحة لكلّ يوم</b><br>لا نُكمل أكثر من صفحتين في اليوم، والمدح قبل التصحيح.</div></div>`)}
+    ${box('نصائح مهمّة', `<div style="font-size:11.5pt;line-height:1.85">• نستعمل قلم رصاص قصيراً وسميكاً، فالقلم القصير يجبر الأصابع على المسكة الصحيحة.<br>• نراقب نقطة البداية واتّجاه القلم أكثر من جمال الشكل في الأسبوع الأوّل.<br>• <b>الطفل الأعسر:</b> نميل الورقة قليلاً إلى اليمين، ونجلسه في طرف الطاولة كي لا يصطدم مرفقه بزميله.<br>• الأشكال ذات الخطّين (+ و ×) عليها رقم لكلّ خطّ: نتبع الترتيب ١ ثمّ ٢.<br>• في صفحات المراجعة جدول تقييم للمعلّم: نعيد تدريب المهارة التي «تحتاج دعماً».<br>• التعب علامة توقّف: نحرّك اليدين ونهزّ الأصابع ثمّ نكمل.</div>`, '#16A34A', 'flex:1')}`));
   pages.push(P(`${H('جلستي الصحيحة ومسكة قلمي', 'قبل البدء')}
     ${sami('قبل أن أكتب: أجلسُ جلسة صحيحة، وأمسكُ القلم بثلاثة أصابع.')}
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:3mm">${[['ظهري مستقيم', 'أسند ظهري إلى الكرسيّ.'], ['قدماي على الأرض', 'لا أرجّح قدميّ.'], ['الورقة مائلة قليلاً', 'ويدي الأخرى تثبّت الورقة.'], ['عيناي بعيدتان', 'بُعد شبر عن الورقة.']].map(([t, d], k) => `<div class="sec" style="padding:3mm 4mm;display:flex;gap:3mm;align-items:center"><b style="flex:none;width:10mm;height:10mm;border-radius:50%;background:${C[k * 2]};color:#fff;font-size:15pt;display:flex;align-items:center;justify-content:center">${hd(k + 1)}</b><div><b style="font-size:13pt">${t}</b><div style="font-size:11pt">${d}</div></div></div>`).join('')}</div>
@@ -225,8 +269,8 @@ function beforeAfter(which) {
   return P(`${H(k ? 'خطّي قبل أن أبدأ' : 'خطّي بعد أن أنهيت', k ? 'قبل' : 'بعد')}
     ${sami(k ? 'أرسمُ وحدي كما أستطيع اليوم، ونقارن في آخر الكتاب!' : 'أرسمُ الخطوط نفسها الآن، ثمّ أقارن مع صفحة «قبل» في أوّل الكتاب. كم تحسّنت!')}
     <div style="display:flex;gap:3mm;font-size:12.5pt;font-weight:700"><span>التاريخ:</span><span style="flex:1;border-bottom:.5mm dotted #111"></span><span>اسمي:</span><span style="flex:2;border-bottom:.5mm dotted #111"></span></div>
-    ${box('أنسخُ كلّ شكل في صفّه', `<div style="display:flex;flex-direction:column;gap:2.4mm">${[['h', { uw: 20, gap: 8 }], ['v', { uw: 6, gap: 10, band: [0.1, 0.9] }], ['dl', { uw: 12, gap: 8 }], ['zig', { s: 10 }], ['circle', { uw: 16, gap: 8 }], ['wave', { s: 13 }], ['loops', { s: 11 }], ['cup', { uw: 16, gap: 8 }]].map(([kd, o]) => row(kd, { ...o, H: 19, mode: kd in FLOWS ? 'dots' : 'alone', count: kd in FLOWS ? undefined : 1 })).join('')}</div>`, k ? '#F97316' : '#16A34A', 'flex:1')}
-    ${k ? '' : `<div style="display:flex;justify-content:center;gap:6mm;font-size:13pt;font-weight:800">رأيُ المعلّم: <span>ممتاز ☐</span><span>جيّد جدّاً ☐</span><span>يحتاج تدريباً ☐</span></div>`}`);
+    ${k ? '' : `<div style="display:flex;justify-content:center;gap:6mm;font-size:12pt;font-weight:800">رأيُ المعلّم: <span>ممتاز ☐</span><span>جيّد جدّاً ☐</span><span>يحتاج تدريباً ☐</span></div>`}
+    ${box('أنظرُ إلى الشكل الأزرق، وأرسمُ مثله ثلاث مرّات في المساحة الفارغة', `<div style="display:flex;flex-direction:column;gap:1.4mm">${[['v', { uw: 8, band: [0.08, 0.92] }], ['h', { uw: 18 }], ['circle', { uw: 16 }], ['cross', { uw: 16 }], ['dl', { uw: 14, band: [0.08, 0.92] }], ['square', { uw: 16 }], ['x', { uw: 16, band: [0.08, 0.92] }], ['tri', { uw: 18, band: [0.08, 0.92] }], ['zig', { s: 8 }], ['wave', { s: 10 }]].map(([kd, o]) => row(kd, { ...o, H: 15.5, mode: 'copy', color: k ? '#F97316' : '#16A34A' })).join('')}</div>`, k ? '#F97316' : '#16A34A', 'flex:1')}`);
 }
 function back() {
   const pages = [beforeAfter('بعد')];
@@ -242,18 +286,41 @@ function back() {
     <div style="display:flex;gap:30mm;font-size:13pt;font-weight:700;margin-top:6mm"><span>المعلّم/ة: ..............</span><span>التاريخ: ..../..../٢٠٢..</span></div></div>`));
   return pages;
 }
+// شبكة نقاط: نموذج (يمين) وشبكة فارغة (يسار) للنسخ
+function dotGrid(lines, { n = 5, cell = 8, color = '#2563EB', axis = false, model = true } = {}) {
+  const m = 3, S = (n - 1) * cell + 2 * m, X = c => m + c * cell, Y = r => m + r * cell;
+  let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) d += `<circle cx="${X(c)}" cy="${Y(r)}" r=".9" fill="#475569"/>`;
+  const ax = axis ? `<line x1="${X((n - 1) / 2)}" x2="${X((n - 1) / 2)}" y1="0" y2="${S}" stroke="#DC2626" stroke-width=".6" stroke-dasharray="1.6 1.2"/>` : '';
+  const ln = model ? lines.map(l => `<path d="M${l.map(([c, r]) => `${X(c)} ${Y(r)}`).join(' L')}" stroke="${color}" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join('') : '';
+  return `<svg viewBox="0 0 ${S} ${S}" style="width:${S}mm;height:${S}mm;flex:none">${ax}${d}${ln}</svg>`;
+}
+const pair = (lines, c) => `<div style="display:flex;align-items:center;gap:2mm;border:.4mm solid #E2E8F0;border-radius:3mm;padding:1.4mm 2mm">${dotGrid(lines, { color: c, cell: 6.5 })}<svg viewBox="0 0 10 6" style="width:7mm;height:4mm"><path d="M9 3 H2 M4.5 .6 L1.6 3 L4.5 5.4" stroke="#94A3B8" stroke-width="1" fill="none" stroke-linecap="round"/></svg>${dotGrid(lines, { model: false, cell: 6.5 })}</div>`;
+const GRID = {
+  1: [[[[3, 1], [1, 1], [1, 3], [3, 3], [3, 1]]], [[[2, 0], [0, 4], [4, 4], [2, 0]]], [[[2, 0], [2, 4]], [[4, 2], [0, 2]]], [[[4, 4], [3, 0], [2, 4], [1, 0], [0, 4]]]],
+  2: [[[[4, 4], [4, 2], [2, 0], [0, 2], [0, 4], [4, 4]]], [[[4, 4], [4, 3], [3, 3], [3, 2], [2, 2], [2, 1], [1, 1], [1, 0], [0, 0]]], [[[0, 0], [4, 0], [4, 4], [0, 4], [0, 0]], [[4, 0], [2, 2], [0, 0]]], [[[4, 1], [4, 3], [0, 3], [0, 1]]]],
+};
+const SYM = {
+  1: [[[[3, 0], [6, 3], [4, 3], [4, 6], [3, 6]]], [[[3, 1], [5, 0], [6, 2], [4, 3], [6, 5], [5, 6], [3, 5]]]],
+  2: [[[[3, 0], [6, 3], [5, 3], [5, 6], [3, 6]], [[3, 6], [3, 4], [4, 4], [4, 6]]], [[[3, 0], [5, 0], [4, 2], [6, 4], [5, 6], [3, 6]]]],
+};
+const RUBRIC = ['يبدأ من النقطة الصحيحة', 'يتّبع الاتّجاه: من اليمين ومن الأعلى', 'يبقى بين الخطّين', 'يُغلق الشكل ويحافظ على حجمه', 'يمسك القلم مسكة صحيحة'];
+const rubric = c => box('تقييم المعلّم (يضع ✓)', `<table style="width:100%;border-collapse:collapse;font-size:11pt;text-align:center">
+  <tr style="font-weight:800;background:#F1F5F9"><td style="text-align:right;padding:1mm 2mm;border:.3mm solid #CBD5E1">المهارة</td>${['يُتقن', 'يقترب', 'يحتاج دعماً'].map(t => `<td style="width:24mm;border:.3mm solid #CBD5E1">${t}</td>`).join('')}</tr>
+  ${RUBRIC.map(r => `<tr><td style="text-align:right;padding:.9mm 2mm;border:.3mm solid #CBD5E1;font-weight:600">${r}</td>${'<td style="border:.3mm solid #CBD5E1"></td>'.repeat(3)}</tr>`).join('')}</table>`, c);
 function review(k, units) {
   const c = k === 1 ? '#B45309' : '#7C3AED';
   const kinds = units.flatMap(i => CFG[i].trace.slice(0, 1).map(([t, kd, o]) => [t, kd, o, C[i]]));
   return [
     P(`${H(`مراجعة ${hd(k)}: أتتبّع`, `مراجعة ${hd(k)}`)}${legend}
       ${box('أتتبّعُ كلّ صفّ ثمّ أكمله وحدي', `<div style="display:flex;flex-direction:column;gap:2mm">${kinds.map(([t, kd, o, cc]) => row(kd, { ...o, H: 17, mode: 'trace', color: cc }) + row(kd, { ...o, H: 17, mode: kd in FLOWS ? 'dots' : 'alone', color: cc })).join('')}</div>`, c, 'flex:1')}`),
-    P(`${H(`مراجعة ${hd(k)}: ألوّن داخل الحدود`, `مراجعة ${hd(k)}`)}
-      ${sami('ألوّنُ بهدوء ولا أخرج عن الخطّ: هذا يقوّي أصابعي ويجعل خطّي أجمل.')}
-      <div style="display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:4mm;flex:1;min-height:0">${(k === 1 ? ['lion', 'fish', 'apple', 'house'] : ['elephant', 'butterfly', 'tree', 'duck']).map(id => `<div class="sec" style="padding:3mm;min-height:0;overflow:hidden">${pic(id, 'pic', false)}</div>`).join('')}</div>`),
+    P(`${H(`مراجعة ${hd(k)}: أنسخ وأكمل`, `مراجعة ${hd(k)}`)}
+      ${sami('أنظرُ إلى الشكل على النقاط، ثمّ أرسمه مثله تماماً على الشبكة الفارغة.')}
+      ${box('أنسخُ الشكل على شبكة النقاط', `<div style="display:grid;grid-template-columns:1fr 1fr;gap:3mm;justify-items:center">${GRID[k].map(l => pair(l, c)).join('')}</div>`, c)}
+      ${box('أكملُ النصف الآخر (مثل المرآة)', `<div style="font-size:11pt;font-weight:600;margin-bottom:1.6mm">الخطّ الأحمر مرآة: أرسمُ في اليسار ما أراه في اليمين.</div><div style="display:flex;justify-content:space-around">${SYM[k].map(l => dotGrid(l, { n: 7, cell: 9.5, color: c, axis: true })).join('')}</div>`, c, 'flex:1')}`),
     P(`${H(`مراجعة ${hd(k)}: وحدي`, `مراجعة ${hd(k)}`)}
-      ${box('أكتبُ الأشكال وحدي', `<div style="display:flex;flex-direction:column;gap:2.4mm">${kinds.map(([t, kd, o, cc]) => row(kd, { ...o, H: Math.min(o.H || 20, 24), mode: kd in FLOWS ? 'dots' : 'alone', color: cc })).join('')}</div>`, c, 'flex:1')}
-      ${stars()}`),
+      ${box('أكتبُ الأشكال وحدي', `<div style="display:flex;flex-direction:column;gap:2.4mm">${kinds.map(([t, kd, o, cc]) => row(kd, { ...o, H: Math.min(o.H || 20, 24), mode: 'fade', color: cc })).join('')}</div>`, c, 'flex:1')}
+      ${rubric(c)}`),
   ];
 }
 

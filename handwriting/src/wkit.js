@@ -34,6 +34,12 @@ const SHAPES = {
   dot: (x, w, t, b) => SHAPES.circle(x - w / 2 + 2.2, 4.4, b - 4.4, b),
   dot2: (x, w, t, b) => [...SHAPES.circle(x - w / 2 + 6, 4.4, b - 4.4, b), ...SHAPES.circle(x - w / 2 - 1.6, 4.4, b - 4.4, b)],
   dot3: (x, w, t, b) => [...SHAPES.circle(x - w / 2 + 2.2, 4.4, b - 10, b - 5.6), ...SHAPES.circle(x - w / 2 + 6, 4.4, b - 4.4, b), ...SHAPES.circle(x - w / 2 - 1.6, 4.4, b - 4.4, b)],
+  // أشكال من أكثر من حركة (لكلّ حركة نقطة بداية ورقم): العموديّ أوّلاً ثمّ الأفقيّ، ومن اليمين دائماً
+  cross: (x, w, t, b) => { const c = x - w / 2, m = (t + b) / 2; return [[[c, t], [c, b]], [[x, m], [x - w, m]]]; },
+  x: (x, w, t, b) => [[[x, t], [x - w, b]], [[x - w, t], [x, b]]],
+  // أشكال بحركة واحدة عكس عقارب الساعة (مثل الدائرة): من الزاوية العليا اليمنى
+  square: (x, w, t, b) => { const d = Math.min(w, b - t), r = x - (w - d) / 2, l = r - d, tt = (t + b) / 2 - d / 2, bb = tt + d; return [[[r, tt], [l, tt], [l, bb], [r, bb], [r, tt]]]; },
+  tri: (x, w, t, b) => { const c = x - w / 2; return [[[c, t], [x - w, b], [x, b], [c, t]]]; },
   // أشكال تمهيديّة تشبه الحروف (حجم الخانة كاملاً، السطر b)
   alif: (x, w, t, b) => [[[x - w / 2, t], [x - w / 2, b]]],
   ba: (x, w, t, b) => { const h = b - t; return [[...bez([x - w * 0.14, b - h * 0.42], [x - w * 0.1, b - h * 0.02], [x - w * 0.22, b], [x - w * 0.36, b], 16), ...bez([x - w * 0.36, b], [x - w * 0.6, b], [x - w * 0.84, b + h * 0.02], [x - w * 0.86, b - h * 0.34], 24).slice(1)], ...SHAPES.circle(x - w / 2 + h * 0.07, h * 0.14, b + h * 0.12, b + h * 0.26)]; },
@@ -65,32 +71,37 @@ const FLOWS = {
 
 // ===== الرسم
 const COL = { model: '#2563EB', trace: '#94A3B8' };
-const pathEl = (segs, cls, color) => segs.map((s, i) => `<path class="${cls}${i ? ' sub' : ''}" d="${path(s)}" ${cls === 'md' ? `stroke="${color}" stroke-width="1.5"` : cls === 'tr' ? `stroke="${COL.trace}" stroke-width="1.15" stroke-dasharray="0.05 2.1"` : 'stroke="none"'} fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+const pathEl = (segs, cls, color, strokes) => segs.map((s, i) => `<path class="${cls}${i && !strokes ? ' sub' : ''}"${strokes && segs.length > 1 ? ` data-n="${i + 1}"` : ''} d="${path(s)}" ${cls === 'md fd' ? `stroke="${color}" stroke-width="1.5" stroke-opacity=".3"` : cls === 'md' ? `stroke="${color}" stroke-width="1.5"` : cls === 'tr' ? `stroke="${COL.trace}" stroke-width="1.15" stroke-dasharray="0.05 2.1"` : 'stroke="none"'} fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
 
 // صفّ واحد على سطر: kind (شكل مفرد يتكرّر) أو flow (نمط متّصل)
 // mode: model | trace | alone (أوّل خانة منقّطة والباقي نقاط بداية فقط) | dots (نقاط بداية فقط)
+//       fade (نموذج باهت ← منقّط ← نقاط بداية) | copy (نموذج واحد في اليمين ومساحة فارغة للنسخ)
 function row(kind, { W = 172, H = 20, uw = 16, gap = 6, mode = 'trace', color = '#2563EB', band = [0.18, 0.82], s = 12, count } = {}) {
   const t = H * band[0], b = H * band[1], R = W - 3, L = 3;
   let body = '';
   const cls = mode === 'model' ? 'md' : 'tr';
   if (FLOWS[kind]) {
     const segs = FLOWS[kind](R, L, t, b, s);
-    body = mode === 'alone' || mode === 'dots' ? pathEl(FLOWS[kind](R, R - s * 2, t, b, s), mode === 'dots' ? 'dt' : 'tr', color) : pathEl(segs, cls, color);
+    body = mode === 'fade' ? pathEl(FLOWS[kind](R, R - s * 2, t, b, s), 'md fd', color) + pathEl(FLOWS[kind](R - s * 2, R - s * 4, t, b, s), 'tr', color)
+      : mode === 'copy' ? pathEl(FLOWS[kind](R, R - s * 3, t, b, s), 'md', color)
+      : mode === 'alone' || mode === 'dots' ? pathEl(FLOWS[kind](R, R - s * 2, t, b, s), mode === 'dots' ? 'dt' : 'tr', color) : pathEl(segs, cls, color);
   } else {
-    const n = count || Math.max(1, Math.floor((W - 6 + gap) / (uw + gap)));
-    const span = n * uw + (n - 1) * gap, x0 = R - (W - 6 - span) / 2;
+    const n = mode === 'copy' ? 1 : count || Math.max(1, Math.floor((W - 6 + gap) / (uw + gap)));
+    const span = n * uw + (n - 1) * gap, x0 = mode === 'copy' ? R - 1 : R - (W - 6 - span) / 2;
+    const st = ['cross', 'x'].includes(kind);
     for (let i = 0; i < n; i++) {
       const segs = SHAPES[kind](x0 - i * (uw + gap), uw, t, b);
-      const c = mode === 'model' ? 'md' : mode === 'trace' ? 'tr' : (mode === 'alone' && i === 0) ? 'tr' : 'dt';
-      body += pathEl(segs, c, color);
+      const c = mode === 'model' || mode === 'copy' ? 'md' : mode === 'trace' ? 'tr' : mode === 'fade' ? (i === 0 ? 'md fd' : i === 1 ? 'tr' : 'dt') : (mode === 'alone' && i === 0) ? 'tr' : 'dt';
+      body += pathEl(segs, c, color, st);
     }
   }
-  const guide = `<line x1="1" x2="${W - 1}" y1="${f(b)}" y2="${f(b)}" stroke="#CBD5E1" stroke-width=".35"/><line x1="1" x2="${W - 1}" y1="${f(t)}" y2="${f(t)}" stroke="#E2E8F0" stroke-width=".3" stroke-dasharray="1.5 1.5"/>`;
+  const sep = mode === 'copy' ? `<line x1="${f(FLOWS[kind] ? R - s * 3 - 4 : R - 1 - uw - 4)}" x2="${f(FLOWS[kind] ? R - s * 3 - 4 : R - 1 - uw - 4)}" y1="0" y2="${H}" stroke="#94A3B8" stroke-width=".4" stroke-dasharray="1 1"/>` : '';
+  const guide = sep + `<line x1="1" x2="${W - 1}" y1="${f(b)}" y2="${f(b)}" stroke="#CBD5E1" stroke-width=".35"/><line x1="1" x2="${W - 1}" y1="${f(t)}" y2="${f(t)}" stroke="#E2E8F0" stroke-width=".3" stroke-dasharray="1.5 1.5"/>`;
   return `<svg class="wr" viewBox="0 0 ${W} ${H}" style="width:100%;height:${H}mm;display:block;overflow:visible" preserveAspectRatio="xMidYMid meet">${guide}${body}</svg>`;
 }
 
 // طرق كبيرة للإصبع في مربّع واحد: list = [{ pts, a, z }] + صور إضافيّة extra = [[id, x, y, size]]
-function road(list, { W = 184, H = 100, color = '#F59E0B', fill = '#FEF3C7', art = 18, extra = [], width = 15 } = {}) {
+function road(list, { W = 184, H = 100, color = '#F59E0B', fill = '#FEF3C7', art = 18, extra = [], width = 15, mid = true } = {}) {
   const im = (id, x, y, s = art) => id ? `<div style="position:absolute;left:${f((x - s / 2) / W * 100)}%;top:${f((y - s / 2) / H * 100)}%;width:${s}mm;height:${s}mm">${pic(id, 'pic', true)}</div>` : '';
   const u = (p, q) => { const dx = p[0] - q[0], dy = p[1] - q[1], n = Math.hypot(dx, dy) || 1; return [dx / n, dy / n]; };
   let sv = '', ims = '';
@@ -98,7 +109,7 @@ function road(list, { W = 184, H = 100, color = '#F59E0B', fill = '#FEF3C7', art
     const d = path(pts);
     sv += `<path d="${d}" stroke="${color}" stroke-width="${width}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="${d}" stroke="${fill}" stroke-width="${width - 2.6}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <path class="md" d="${d}" stroke="${color}" stroke-width=".9" stroke-dasharray="2.4 2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+      ${mid ? `<path class="md" d="${d}" stroke="${color}" stroke-width=".9" stroke-dasharray="2.4 2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` : `<circle cx="${f(pts[0][0])}" cy="${f(pts[0][1])}" r="${f(width * 0.24)}" fill="#16A34A"/>`}`;
     const [ax, ay] = u(pts[0], pts[Math.min(3, pts.length - 1)]), [zx, zy] = u(pts.at(-1), pts[Math.max(0, pts.length - 4)]), o = art * 0.62;
     ims += im(a, pts[0][0] + ax * o, pts[0][1] + ay * o) + im(z, pts.at(-1)[0] + zx * o, pts.at(-1)[1] + zy * o);
   }
@@ -129,6 +140,10 @@ const ARROW_JS = `<script>(function(){
       const ang=Math.atan2(a.y-q.y,a.x-q.x)*180/Math.PI, k=big?3.4:1.9;
       const t=document.createElementNS(NS,'path'); t.setAttribute('d','M'+k+' 0 L'+(-k)+' '+(-k*0.8)+' L'+(-k*0.45)+' 0 L'+(-k)+' '+(k*0.8)+'Z');
       t.setAttribute('fill','#DC2626'); t.setAttribute('transform','translate('+a.x+' '+a.y+') rotate('+ang+')'); g.appendChild(t);
+    }
+    if(p.dataset.n&&p.classList.contains('md')&&!p.classList.contains('fd')){
+      const n=document.createElementNS(NS,'text'); n.textContent='١٢٣'[p.dataset.n-1]; n.setAttribute('x',s.x+(p.dataset.n==='1'?1.6:0.6)); n.setAttribute('y',s.y-1.3);
+      n.setAttribute('font-family','Cairo');n.setAttribute('font-weight','900');n.setAttribute('font-size',big?5:3.4);n.setAttribute('fill','#DC2626');n.setAttribute('text-anchor','start'); g.appendChild(n);
     }
   });
 })();</script>`;
