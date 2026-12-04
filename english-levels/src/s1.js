@@ -5,7 +5,7 @@ const K = require('./s1kit');
 const { P, H, HG, ins, insReset, img, sb, hw, spic, spicLine, avatar, hd, D } = K;
 const { shuffle } = require('../../arabic-reading-levels/src/common');
 const X = require('./s1extra');
-const S2 = K.ST === 2 ? require('./s2days') : null;
+const S2 = K.ST >= 2 ? require('./s2days') : null;
 const { U, NAMES } = D;
 const ROOT = path.resolve(__dirname, '..');
 

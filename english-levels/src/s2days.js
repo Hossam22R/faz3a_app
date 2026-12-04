@@ -11,6 +11,7 @@ const tick = '<span style="width:7mm;height:7mm;border:.5mm solid #94A3B8;border
 const OO_LONG = ['soon', 'boot', 'pool', 'cool', 'moon', 'zoo', 'food', 'room', 'spoon'];
 function sortCols(Uu) {
   const L = Uu.ph.l;
+  if (Uu.ph.col) return { cols: L, of: w => Uu.ph.col[w] };
   if (L.length === 1 && L[0] === 'oo') return { cols: ['oo (moon)', 'oo (book)'], of: w => (OO_LONG.includes(w) ? 0 : 1) };
   if (L.some(l => l.includes('_e'))) { const v = L.map(l => l[0]); return { cols: [`short ${v.join(' / ')}`, L.join(' / ')], of: w => (/[aeiou][^aeiou]e$/.test(w) ? 1 : 0) }; }
   if (L[0] === 'a' && L.length === 5) return { cols: L, of: w => L.findIndex(v => w[1] === v) };

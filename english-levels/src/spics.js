@@ -247,6 +247,22 @@ const clock = h => { const a = (h % 12) * 30 * Math.PI / 180; return c(100, 100,
 // بطاقة يوم: ورقة تقويم
 const DAYN = { sun: ['Sun', '#E74C3C'], mon: ['Mon', '#E67E22'], tue: ['Tue', '#F1C40F'], wed: ['Wed', '#27AE60'], thu: ['Thu', '#2980B9'], fri: ['Fri', '#8E44AD'], sat: ['Sat', '#16A085'] };
 const dayCard = k => { const [t, col] = DAYN[k]; return r(30, 30, 140, 150, 18, '#fff', 5) + `<path d="M30 48 Q30 30 48 30 H152 Q170 30 170 48 V78 H30Z" fill="${col}" stroke="#2B2D42" stroke-width="5"/>` + c(65, 30, 7, '#fff', 4) + c(135, 30, 7, '#fff', 4) + `<text x="100" y="70" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="30" fill="#fff">${t}</text><text x="100" y="150" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="58" fill="${col}">${Object.keys(DAYN).indexOf(k) + 1}</text>`; };
+// بطاقة شهر: ورقة تقويم باسم الشهر المختصر ورمز فصله
+const MON = { jan: ['Jan', '#3498DB', '❄'], feb: ['Feb', '#5DADE2', '❄'], mar: ['Mar', '#27AE60', '✿'], apr: ['Apr', '#2ECC71', '✿'], may: ['May', '#E91E63', '✿'], jun: ['Jun', '#F39C12', '☀'], jul: ['Jul', '#E67E22', '☀'], aug: ['Aug', '#E74C3C', '☀'], sep: ['Sep', '#D35400', '❧'], oct: ['Oct', '#A04000', '❧'], nov: ['Nov', '#7F8C8D', '❧'], dec: ['Dec', '#2C3E50', '❄'] };
+const monCard = k => { const [t, col, ic] = MON[k]; return r(30, 30, 140, 150, 18, '#fff', 5) + `<path d="M30 48 Q30 30 48 30 H152 Q170 30 170 48 V78 H30Z" fill="${col}" stroke="#2B2D42" stroke-width="5"/>` + c(65, 30, 7, '#fff', 4) + c(135, 30, 7, '#fff', 4) + `<text x="100" y="70" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="30" fill="#fff">${t}</text><text x="100" y="152" text-anchor="middle" font-size="58" fill="${col}">${ic}</text>`; };
+// عدد ترتيبيّ: 1st 2nd 3rd 10th على وسام
+const ordCard = n => { const suf = n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th', col = ['#F1C40F', '#BDC3C7', '#CD7F32'][n - 1] || '#3498DB';
+  return `<path d="M70 20 L90 80 L110 80 L130 20Z" fill="#E74C3C" stroke="#2B2D42" stroke-width="4"/>` + c(100, 120, 62, col, 5) + `<text x="100" y="140" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="50" fill="#2B2D42">${n}<tspan font-size="26" dy="-20">${suf}</tspan></text>`; };
+// اتّجاهات: أسهم، ومقابل، وبين
+const arrowPath = d => `<path d="${d}" fill="#27AE60" stroke="#2B2D42" stroke-width="5" stroke-linejoin="round"/>`;
+const house = (x, y, col) => `<path d="M${x} ${y + 30} L${x + 30} ${y} L${x + 60} ${y + 30} V${y + 75} H${x}Z" fill="${col}" stroke="#2B2D42" stroke-width="4" stroke-linejoin="round"/>` + `<rect x="${x + 22}" y="${y + 45}" width="16" height="30" fill="#8B5A2B" stroke="#2B2D42" stroke-width="3"/>`;
+const dirCard = k => ({
+  left: arrowPath('M30 100 L90 45 V75 H170 V125 H90 V155Z'),
+  right: arrowPath('M170 100 L110 45 V75 H30 V125 H110 V155Z'),
+  up: arrowPath('M100 25 L155 85 H125 V175 H75 V85 H45Z'),
+  opp: `<rect x="10" y="88" width="180" height="26" fill="#7F8C8D"/><path d="M20 101 H180" stroke="#fff" stroke-width="4" stroke-dasharray="14 10"/>` + house(30, 8, '#F5B7B1') + house(110, 118, '#AED6F1') + `<path d="M60 92 V128 M140 110 V74" stroke="#E74C3C" stroke-width="5" stroke-linecap="round"/>`,
+  btw: house(8, 70, '#AED6F1') + house(132, 70, '#AED6F1') + house(70, 62, '#F9E79F') + `<path d="M100 20 V52 M88 40 L100 54 L112 40" fill="none" stroke="#E74C3C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`,
+}[k]);
 // مشاهد حروف المكان: كرة وصندوق
 const PREP = { in: 'left:34%;top:30%;width:32%;height:32%', on: 'left:33%;top:0;width:34%;height:34%', under: 'left:34%;bottom:0;width:32%;height:30%', next: 'right:0;bottom:0;width:30%;height:30%', behind: 'left:52%;top:12%;width:34%;height:34%;z-index:0', front: 'left:30%;bottom:-4%;width:40%;height:40%;z-index:2' };
 const prepScene = k => { const ball = artOf('ball') || svg(VB, OBJ.ball ? OBJ.ball() : ''), box = artOf(k === 'under' ? 'table' : 'box');
@@ -262,6 +278,9 @@ function spic(id) {
   if (id.startsWith('day-')) return svg(VB, dayCard(id.slice(4)));
   if (id.startsWith('p-')) return prepScene(id.slice(2));
   if (id === 'calendar') return svg(VB, dayCard('sun'));
+  if (id.startsWith('mon-')) return svg(VB, monCard(id.slice(4)));
+  if (id.startsWith('ord-')) return svg(VB, ordCard(+id.slice(4)));
+  if (id.startsWith('dir-')) return svg(VB, dirCard(id.slice(4)));
   if (id.startsWith('splat-')) return svg(VB, splat(COLORS[id.slice(6)]));
   if (OBJ[id]) return svg(VB, OBJ[id]());
   try { return basePic(id, 'pic', true); } catch (e) { return missingPic(id); }

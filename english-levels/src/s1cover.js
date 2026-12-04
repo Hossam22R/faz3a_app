@@ -9,7 +9,7 @@ const K = require('./s1kit');
 const ST = K.ST, M = K.D.META;
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'output'), TMP = path.join(ROOT, 'build');
-const HUE = { 1: 188, 2: 220 }[ST], DARK = '2,33,43';
+const HUE = { 1: 188, 2: 220, 3: 145 }[ST], DARK = '2,33,43';
 const GOLD = '#E9C46A', CREAM = '#F5EBD0';
 const FONT = K.CSS.match(/@font-face[^}]+}/g).join('');
 const img = f => 'data:image/jpeg;base64,' + fs.readFileSync(f).toString('base64');
@@ -26,6 +26,10 @@ const BOOKS2 = {
     tiles: ['١٦ وحدة · ٨٠ حصّة', '١٣٠ كلمة جديدة', 'حوار يوميّ مصوّر', 'أنماط صوتيّة', 'نصّ قراءة أسبوعيّ', 'جمل وفقرات', 'تقييم ذاتيّ أسبوعيّ', '٤ اختبارات وشهادة'] },
   guide: { blurb: 'دليل مكتوب للمعلّم المتخصّص وغير المتخصّص: لكلّ حصّة من الحصص الثمانين صفحة كاملة فيها الهدف والمواد وخطوات الأربعين دقيقة، والجمل الإنكليزيّة التي يقولها المعلّم حرفيّاً، وطريقة تعليم القراءة والنصّ، ومفاتيح الإجابة والأخطاء الشائعة عند التلميذ العراقيّ.',
     tiles: ['٨٠ خطّة حصّة', 'الحصّة الثابتة ٤٠ د', 'لغة الصفّ', 'دليل اللفظ', 'دليل الأنماط', 'بنك الألعاب', 'اختبارات ومفاتيح', 'سجلّ الصفّ'] },
+};
+const BOOKS3 = {
+  student: { blurb: 'المحطّة الثالثة تنقل التلميذ من الجملة إلى الفقرة: ٨٠ حصّة في ١٦ وحدة عن بيته ومدينته وبلده العراق ومشاعره وخططه، يستعمل فيها المضارع والماضي والمستقبل، ويقرأ كلمات بحروف صامتة ولواحق وبوادئ، ويقرأ نصّاً كلّ أسبوع ويفهمه، ويكتب فقرة قصيرة عن نفسه.' },
+  guide: {},
 };
 const BOOKS = [
   { key: 'student', file: `station${ST}-student`, kind: 'كتاب التلميذ والتمارين', kindEn: "Pupil's Book & Workbook", pages: 88, thumbs: [6, 7, 8],
@@ -71,7 +75,7 @@ function back(B, thumbs) {
   </div></body></html>`;
 }
 
-if (ST === 2) BOOKS.forEach(B => Object.assign(B, BOOKS2[B.key]));
+if (ST >= 2) BOOKS.forEach(B => Object.assign(B, BOOKS2[B.key], ST === 3 ? BOOKS3[B.key] : {}));
 (async () => {
   fs.mkdirSync(TMP, { recursive: true });
   for (const side of ['front', 'back']) execSync(`python3 ${AR}/src/recolor.py ${AR}/art/covers/level1-formal-${side}.jpg ${TMP}/s${ST}-${side}.jpg ${HUE} 1.0`);
