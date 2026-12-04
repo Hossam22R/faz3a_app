@@ -228,23 +228,43 @@ function faceCard(m) { return svg('0 0 200 200', c(100, 104, 80, SK.a, 4) + p('M
 const VB = '0 0 200 200';
 // إن وُجدت صورة عالية الدقّة في art/s1/<id>.png تحلّ محلّ الرسم البرمجيّ
 const fsM = require('fs'), pM = require('path');
-const ART = pM.join(__dirname, '../art/s1');
-const artOf = id => { const w = pM.join(ART, id + '.webp'), f = pM.join(ART, id + '.png'); const [src, t] = fsM.existsSync(w) ? [w, 'webp'] : fsM.existsSync(f) ? [f, 'png'] : []; return src ? `<img class="pic" style="width:100%;height:100%;object-fit:contain" src="data:image/${t};base64,${fsM.readFileSync(src).toString('base64')}">` : null; };
+const ARTS = ['s1', 's2'].map(d => pM.join(__dirname, '../art', d));
+const artFile = id => { for (const A of ARTS) for (const t of ['webp', 'png']) { const f = pM.join(A, id + '.' + t); if (fsM.existsSync(f)) return [f, t]; } return []; };
+const artOf = id => { const [src, t] = artFile(id); return src ? `<img class="pic" style="width:100%;height:100%;object-fit:contain" src="data:image/${t};base64,${fsM.readFileSync(src).toString('base64')}">` : null; };
 function spicVec(id) {
   if (PEOPLE[id]) return PEOPLE[id]();
   if (COLORS[id]) return svg(VB, crayon(COLORS[id]));
   if (OBJ[id]) return svg(VB, OBJ[id]());
-  return basePic(id, 'pic', false);
+  try { return basePic(id, 'pic', false); } catch (e) { return missingPic(id); }
 }
-const ALIAS = { boy: 'adam', kid: 'adam', stand: 'adam', girl: 'noor', goodbye: 'noor-wave', head: 'happy' };
+// صور ناقصة: مربّع منقّط يحمل اسم الصورة (يُستبدل عند وصول الصورة)، وتُجمع أسماؤها
+const MISSING = new Set();
+const missingPic = id => { MISSING.add(id); return `<div class="pic" style="width:100%;height:100%;min-height:8mm;border:.5mm dashed #F59E0B;border-radius:2mm;background:#FFFBEB;display:flex;align-items:center;justify-content:center;font:700 8pt Fredoka;color:#B45309;text-align:center">🖼 ${id}</div>`; };
+// بطاقة عدد كبير (١١–٢٠): الرقم كبيراً
+const bigNum = n => r(16, 16, 168, 168, 26, '#FEF9E7', 4) + `<text x="100" y="128" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="92" fill="${['#E74C3C', '#3498DB', '#27AE60', '#F39C12', '#8E44AD'][n % 5]}">${n}</text>`;
+// ساعة: tN = الساعة N تماماً
+const clock = h => { const a = (h % 12) * 30 * Math.PI / 180; return c(100, 100, 82, '#fff', 6) + [...Array(12)].map((_, i) => { const t = i * 30 * Math.PI / 180; return `<text x="${100 + 64 * Math.sin(t)}" y="${100 - 64 * Math.cos(t) + 8}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="20" fill="#2B2D42">${i || 12}</text>`; }).join('') + `<line x1="100" y1="100" x2="${100 + 38 * Math.sin(a)}" y2="${100 - 38 * Math.cos(a)}" stroke="#E74C3C" stroke-width="9" stroke-linecap="round"/><line x1="100" y1="100" x2="100" y2="34" stroke="#2B2D42" stroke-width="6" stroke-linecap="round"/>` + c(100, 100, 7, '#2B2D42', 0); };
+// بطاقة يوم: ورقة تقويم
+const DAYN = { sun: ['Sun', '#E74C3C'], mon: ['Mon', '#E67E22'], tue: ['Tue', '#F1C40F'], wed: ['Wed', '#27AE60'], thu: ['Thu', '#2980B9'], fri: ['Fri', '#8E44AD'], sat: ['Sat', '#16A085'] };
+const dayCard = k => { const [t, col] = DAYN[k]; return r(30, 30, 140, 150, 18, '#fff', 5) + `<path d="M30 48 Q30 30 48 30 H152 Q170 30 170 48 V78 H30Z" fill="${col}" stroke="#2B2D42" stroke-width="5"/>` + c(65, 30, 7, '#fff', 4) + c(135, 30, 7, '#fff', 4) + `<text x="100" y="70" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="30" fill="#fff">${t}</text><text x="100" y="150" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="58" fill="${col}">${Object.keys(DAYN).indexOf(k) + 1}</text>`; };
+// مشاهد حروف المكان: كرة وصندوق
+const PREP = { in: 'left:34%;top:30%;width:32%;height:32%', on: 'left:33%;top:0;width:34%;height:34%', under: 'left:34%;bottom:0;width:32%;height:30%', next: 'right:0;bottom:0;width:30%;height:30%', behind: 'left:52%;top:12%;width:34%;height:34%;z-index:0', front: 'left:30%;bottom:-4%;width:40%;height:40%;z-index:2' };
+const prepScene = k => { const ball = artOf('ball') || svg(VB, OBJ.ball ? OBJ.ball() : ''), box = artOf(k === 'under' ? 'table' : 'box');
+  const boxAt = { on: 'left:10%;top:28%;width:80%;height:72%', under: 'left:5%;top:0;width:90%;height:78%', next: 'left:0;bottom:0;width:66%;height:70%' }[k] || 'left:15%;top:20%;width:70%;height:78%';
+  return `<div class="pic" style="position:relative;width:100%;height:100%"><div style="position:absolute;${boxAt};z-index:1">${box}</div><div style="position:absolute;${PREP[k]};z-index:${k === 'behind' ? 0 : 2}">${ball}</div></div>`; };
+const ALIAS = { big: 'elephant', small: 'mouse', tall: 'giraffe', short: 'penguin', fast: 'cheetah', slow: 'turtle', long: 'snake', boy: 'adam', kid: 'adam', stand: 'adam', girl: 'noor', goodbye: 'noor-wave', head: 'happy' };
 function spic(id) {
   const a = artOf(id) || (ALIAS[id] && artOf(ALIAS[id])); if (a) return a;
   if (PEOPLE[id]) return PEOPLE[id]();
   if (COLORS[id]) return svg(VB, crayon(COLORS[id]));
-  if (/^n\d+$/.test(id)) return svg(VB, numCard(+id.slice(1)));
+  if (/^n\d+$/.test(id)) return svg(VB, +id.slice(1) > 10 ? bigNum(+id.slice(1)) : numCard(+id.slice(1)));
+  if (/^t\d+$/.test(id)) return svg(VB, clock(+id.slice(1)));
+  if (id.startsWith('day-')) return svg(VB, dayCard(id.slice(4)));
+  if (id.startsWith('p-')) return prepScene(id.slice(2));
+  if (id === 'calendar') return svg(VB, dayCard('sun'));
   if (id.startsWith('splat-')) return svg(VB, splat(COLORS[id.slice(6)]));
   if (OBJ[id]) return svg(VB, OBJ[id]());
-  return basePic(id, 'pic', true);
+  try { return basePic(id, 'pic', true); } catch (e) { return missingPic(id); }
 }
 // صورة رأس للحوار (بلا قصّ تلقائيّ)
 function avatar(who) {
@@ -256,4 +276,4 @@ function avatar(who) {
 }
 // نسخة للتلوين: كلّ التعبئات بيضاء
 const spicLine = id => spicVec(id).replace(/fill="#(?!fff\b|FFF\b|2B2D42)[0-9A-Fa-f]{3,6}"/g, 'fill="#fff"');
-module.exports = { avatar, spicLine, spic, person, face, COLORS, INK, svg };
+module.exports = { MISSING, avatar, spicLine, spic, person, face, COLORS, INK, svg };

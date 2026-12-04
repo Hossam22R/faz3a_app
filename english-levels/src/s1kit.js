@@ -2,7 +2,8 @@
 const { makeKit, hd } = require('./ekit');
 const { page, renderPDF } = require('../../arabic-reading-levels/src/common');
 const { spic, spicLine, avatar } = require('./spics');
-const D = require('./s1data');
+const ST = +process.env.ST || 1;
+const D = require(`./s${ST}data`);
 
 const SERIES = 'English Stations · محطّات الإنكليزيّة';
 const AUTHOR = 'إعداد: حسام الجنابي';
@@ -45,7 +46,7 @@ const CSS = base.CSS + `
 const LIGHT = c => c + '1A';
 function P(inner, { u = null, cls = 'en' } = {}) {
   const col = u ? D.U[u - 1].col : '#1E3A8A';
-  return page(`<div class="s-side">${AUTHOR}</div>${inner}`, { n: ++P.n, series: `${SERIES} · المحطّة ${hd(1)}` })
+  return page(`<div class="s-side">${AUTHOR}</div>${inner}`, { n: ++P.n, series: `${SERIES} · المحطّة ${hd(ST)}` })
     .replace('<section class="page">', `<section class="page ${cls}" style="--uc:${col};--ul:${LIGHT(col)}">`);
 }
 P.n = 0;
@@ -81,4 +82,4 @@ const sb = (w, pt = 26) => `<span style="display:inline-flex;gap:1.2mm;align-ite
 // يُصغَّر الخطّ تلقائيّاً حتّى يتّسع النصّ للسطر
 const hw = (text = '', o = {}) => { const n = text.length || 1; let fs = o.fs || 112, ls = o.ls ?? (n > 14 ? 6 : 26); while (fs > 50 && n * (fs * 0.56 + ls) > 950) fs -= 4; return base.hw(text, { fs, ls }); };
 
-module.exports = { CSS, P, H, HG, ins, insReset, img, sb, hw, graphemes, spic, spicLine, avatar, hd, D, SERIES, AUTHOR, VC, CC, render: (pages, out) => renderPDF(pages, out, { css: CSS }) };
+module.exports = { ST, CSS, P, H, HG, ins, insReset, img, sb, hw, graphemes, spic, spicLine, avatar, hd, D, SERIES, AUTHOR, VC, CC, render: (pages, out) => renderPDF(pages, out, { css: CSS }) };

@@ -2,7 +2,7 @@
 const K = require('./s1kit');
 const { ins, img, spic, spicLine, avatar, hd, D, sb, hw } = K;
 const { shuffle } = require('../../arabic-reading-levels/src/common');
-const { U } = D;
+const { U, META: M } = D;
 
 const grid = (cols, items, { gap = 2.6, rows = '1fr', flex = 1 } = {}) => `<div style="display:grid;grid-template-columns:repeat(${cols},minmax(0,1fr));grid-auto-rows:${rows};gap:${gap}mm;${flex ? 'flex:1;' : 'flex:none;'}min-height:0">${items.join('')}</div>`;
 const card = (id, w, { line = false, pt = 15, extra = '' } = {}) => `<div class="card">${extra}<div class="im">${line ? spicLine(id) : spic(id)}</div>${w ? `<div class="w" style="font-size:${pt}pt">${w}</div>` : ''}</div>`;
@@ -26,7 +26,7 @@ function boardGame(u) {
     ${grid(5, [...Array(15)].map((_, c) => box(c)))}`;
 }
 function missing(u) {
-  const ws = W(u);
+  const ws = W(u).slice(0, 6);
   const rounds = [[0, 3], [1, 5]].map(([seed, miss]) => { const a = shuffle(ws, seed + u); const b = shuffle(a.filter((_, i) => i !== miss), seed + 9); return { a, b, miss: a[miss][0] }; });
   return `${ins("What's missing? Look, say and draw.", 'ما الناقص؟ أنظر وأقول وأرسم الشيء الناقص')}
     ${rounds.map((r, k) => `<div class="bx" style="flex:1;gap:1.6mm"><div style="font-family:Fredoka;font-weight:700;font-size:12pt;color:var(--uc)">Round ${k + 1}</div>
@@ -41,7 +41,7 @@ function colourIt(u) {
       ${ins('Colour and say: "It\'s red!"', 'ألوّن الصورة بما أحبّ وأقول لونها')}
       ${grid(4, ['apple', 'fish', 'car', 'bag'].map(id => card(id, '', { line: true })), { flex: 0, rows: '34mm' })}`;
   }
-  const cs = ['red', 'blue', 'green', 'yellow', 'orange', 'pink'];
+  const cs = ['red', 'blue', 'green', 'yellow', 'orange', 'pink', 'purple', 'brown'];
   return `${ins('Read and colour.', 'أقرأ وألوّن كلّ شيء باللون المكتوب')}
     ${grid(3, W(u).map(([w, id], i) => card(id, `<span style="color:#64748B">${cs[i]}</span> ${w}`, { line: true, pt: 14 })))}`;
 }
@@ -63,7 +63,7 @@ function labelBody(u) {
     <div class="bx" style="flex:none;font-family:Fredoka;font-weight:600;font-size:13pt;line-height:1.6">Simon says: <b>Touch your nose!</b> → ✓ I touch my nose.<br><b>Touch your nose!</b> (no "Simon says") → ✗ I don't move!</div>`;
 }
 function matchIt(u) {
-  const ws = W(u), right = shuffle(ws, u + 3);
+  const ws = W(u).slice(0, 6), right = shuffle(ws, u + 3);
   return `${ins('Read and match.', 'أقرأ وأصل الكلمة بصورتها')}
     <div class="bx" style="flex:1;flex-direction:row;justify-content:space-between;align-items:stretch">
       <div style="display:flex;flex-direction:column;justify-content:space-around">${ws.map(([w]) => `<div style="display:flex;align-items:center;gap:3mm"><span style="font-family:Andika;font-weight:700;font-size:19pt;min-width:34mm">${w}</span><span style="width:4mm;height:4mm;border-radius:50%;background:var(--uc)"></span></div>`).join('')}</div>
@@ -104,10 +104,10 @@ function checkData(u) {
 function progressCheck(u, { P, H, insReset }) {
   insReset();
   const c = checkData(u), n = u / 4;
-  const title = u === 16 ? 'Station 1 Final Check' : `Progress Check ${n}`;
+  const title = u === 16 ? `Station ${M.n} Final Check` : `Progress Check ${n}`;
   const score = t => `<span style="margin-left:auto;font-family:Fredoka;font-weight:700;font-size:11pt;border:.5mm solid var(--uc);border-radius:2mm;padding:0 2mm;color:var(--uc)">___ / ${t}</span>`;
   const art = s => `<span style="display:inline-flex;align-items:center;gap:2mm;width:100%">${s}</span>`;
-  return P(`${H(u, 5, title, u === 16 ? 'الاختبار النهائيّ للمحطّة الأولى' : 'اختبار التقدّم')}
+  return P(`${H(u, 5, title, u === 16 ? `الاختبار النهائيّ للمحطّة ${M.ord}` : 'اختبار التقدّم')}
     ${art(ins('Listen and tick ✓.', 'أستمع إلى المعلّم وأضع ✓ تحت الصورة') + score(4))}
     ${grid(2, c.listen.map((L, i) => `<div class="bx" style="flex-direction:row;gap:1.6mm;padding:1.4mm 2mm"><b style="font-family:Fredoka;color:var(--uc)">${i + 1}</b>${L.row.map(w => `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:.6mm;min-width:0"><div style="width:100%;height:12.5mm">${spic(w[1])}</div><span style="width:5.5mm;height:5.5mm;border:.5mm solid #94A3B8;border-radius:1.4mm"></span></div>`).join('')}</div>`), { flex: 0, rows: '20mm' })}
     ${art(ins('Read and match.', 'أقرأ وأصل') + score(4))}
@@ -141,8 +141,8 @@ function front({ P, HG }) {
     <div style="font-family:Fredoka;font-weight:700;font-size:56pt;line-height:1;color:#1E3A8A">English Stations</div>
     <div class="ar-i" style="font-size:18pt;font-weight:800;color:#334155">محطّات الإنكليزيّة · دورة الانغماس</div>
     <div style="width:150mm;height:60mm">${train()}</div>
-    <div style="background:#E74C3C;color:#fff;border-radius:5mm;padding:1mm 12mm;font-family:Fredoka;font-weight:700;font-size:26pt">Station 1 · Hello, English!</div>
-    <div class="ar-i" style="font-size:14pt;font-weight:700;color:#475569">المحطّة الأولى · كتاب التلميذ والتمارين · ٨٠ حصّة</div>
+    <div style="background:${M.col};color:#fff;border-radius:5mm;padding:1mm 12mm;font-family:Fredoka;font-weight:700;font-size:26pt">Station ${M.n} · ${M.title}</div>
+    <div class="ar-i" style="font-size:14pt;font-weight:700;color:#475569">المحطّة ${M.ord} · كتاب التلميذ والتمارين · ٨٠ حصّة</div>
     <div style="width:150mm;display:flex;flex-direction:column;gap:5mm;font-family:Fredoka;font-weight:600;font-size:14pt;margin-top:6mm">${['My name:', 'My class:', 'My teacher:'].map(t => `<div style="display:flex;gap:3mm"><span>${t}</span><span style="flex:1;border-bottom:.5mm dotted #111"></span></div>`).join('')}</div></div>`));
   // الإهداء
   out.push(P(`<div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;direction:rtl;font-family:Cairo;padding:0 8mm">
@@ -178,13 +178,13 @@ function front({ P, HG }) {
         <div style="display:flex;width:100%;justify-content:space-between;align-items:center"><span style="background:${x.col};color:#fff;border-radius:50%;width:9mm;height:9mm;display:inline-flex;align-items:center;justify-content:center;font-family:Fredoka;font-weight:700;font-size:13pt">${i + 1}</span><span style="font-size:13pt;color:${x.col}">${'☆'.repeat(1)}</span></div>
         <div class="im">${spic(x.words[0][1])}</div><div class="w" style="font-size:13pt;text-align:center">${x.t}</div><div class="ar-i" style="font-size:9.5pt;color:#475569;font-weight:700">${x.ar}</div></div>`;
     }).join('')}</div>
-    <div style="display:flex;align-items:center;gap:4mm;flex:none"><div style="width:52mm;height:21mm">${train()}</div><div style="font-family:Fredoka;font-weight:600;font-size:13pt">16 stations · 80 lessons · then… <b>Station 2!</b><br><span class="ar-i" style="font-size:10pt;color:#475569">١٦ محطّة صغيرة، ٨٠ حصّة، ثمّ أنطلق إلى المحطّة الثانية</span></div></div>`));
+    <div style="display:flex;align-items:center;gap:4mm;flex:none"><div style="width:52mm;height:21mm">${train()}</div><div style="font-family:Fredoka;font-weight:600;font-size:13pt">16 stations · 80 lessons · then… <b>Station ${M.n + 1}!</b><br><span class="ar-i" style="font-size:10pt;color:#475569">١٦ محطّة صغيرة، ٨٠ حصّة، ثمّ أنطلق إلى المحطّة ${M.next}</span></div></div>`));
   return out;
 }
 
 // ---------- الصفحات الأخيرة ----------
 function back({ P, HG }) {
-  const all = U.flatMap(x => x.words.filter(w => !(x === U[15])));
+  const all = U.flatMap(x => x.words.filter(w => !(M.n === 1 && x === U[15])));
   const seen = new Set(); const words = all.filter(w => (seen.has(w[0]) ? false : seen.add(w[0])));
   const half = Math.ceil(words.length / 2);
   const dict = (list, k) => P(`${HG(`Picture Dictionary ${k}`, 'قاموسي المصوّر', '#0891B2')}
@@ -193,8 +193,8 @@ function back({ P, HG }) {
     <div style="font-family:Cairo;font-weight:900;font-size:14pt;color:#B45309">مدارس براعم كربلاء الأهليّة</div>
     <div style="width:80mm;height:34mm">${train()}</div>
     <div style="font-family:Fredoka;font-weight:700;font-size:40pt;color:#B45309;line-height:1">Certificate</div>
-    <div class="ar-i" style="font-size:16pt;font-weight:800;color:#92400E">شهادة إتمام المحطّة الأولى</div>
-    <div style="font-family:Fredoka;font-weight:600;font-size:16pt;line-height:1.8">This is to certify that<br><span style="display:inline-block;width:120mm;border-bottom:.6mm dotted #111"></span><br>has completed <b>Station 1 · Hello, English!</b><br>and is ready for <b>Station 2</b>. Well done!</div>
+    <div class="ar-i" style="font-size:16pt;font-weight:800;color:#92400E">شهادة إتمام المحطّة ${M.ord}</div>
+    <div style="font-family:Fredoka;font-weight:600;font-size:16pt;line-height:1.8">This is to certify that<br><span style="display:inline-block;width:120mm;border-bottom:.6mm dotted #111"></span><br>has completed <b>Station ${M.n} · ${M.title}</b><br>and is ready for <b>Station ${M.n + 1}</b>. Well done!</div>
     <div style="display:flex;gap:8mm;font-size:20pt">⭐⭐⭐</div>
     <div style="display:flex;gap:24mm;font-family:Cairo;font-size:12.5pt;font-weight:700;margin-top:4mm"><span>معلّم/ة المادّة: ..............</span><span>مدير المدرسة: حسام الجنابي</span></div>
     <div style="font-family:Cairo;font-size:11pt;color:#64748B">التاريخ: ..../..../٢٠٢..</div></div>`);

@@ -6,11 +6,12 @@ const { hd, D, spic } = K;
 const { shuffle, page } = require('../../arabic-reading-levels/src/common');
 const X = require('./s1extra');
 const { firstSound } = require('./s1');
-const { U, NAMES } = D;
+const { U, NAMES, META: M } = D;
+const ST = K.ST;
 const ROOT = path.resolve(__dirname, '..');
 
 let n = 0;
-const GP = (inner, col = '#1E3A8A') => page(`<div class="s-side">${K.AUTHOR}</div>${inner}`, { n: ++n, series: `دليل المعلّم · ${K.SERIES} · المحطّة ${hd(1)}` })
+const GP = (inner, col = '#1E3A8A') => page(`<div class="s-side">${K.AUTHOR}</div>${inner}`, { n: ++n, series: `دليل المعلّم · ${K.SERIES} · المحطّة ${hd(ST)}` })
   .replace('<section class="page">', `<section class="page gd" style="--uc:${col};--ul:${col}1A">`);
 const E = (t, sz = 11.5) => `<span dir="ltr" style="font-family:Fredoka;font-weight:600;font-size:${sz}pt;unicode-bidi:isolate;color:#0f172a">${t}</span>`;
 const CSS = K.CSS + `
@@ -62,6 +63,7 @@ const warm = (u, d) => [5, 'التحيّة والأنشودة', `حيِّ الت
   ['Good morning, class!', 'How are you today?', "Let's sing! Stand up, please.", U[u - 1].chant[0]]];
 const soundRev = (u, min = 7) => {
   const L = learned(u - 1); const show = L.length ? L.slice(-8) : ['s', 'a'];
+  if (ST === 2 && !L.length) return [min, 'مراجعة الأصوات', 'راجع أصوات الحروف الـ ٢٦ من المحطّة الأولى بسرعة: تشير إلى الحرف فيقولون <b>صوته</b>، ثمّ اقرؤوا ٤ كلمات قصيرة بالدمج على السبّورة (cat, bed, pig, sun).', ['What sound is this?', 'Read it with me: c – a – t… cat!']];
   return [min, 'مراجعة الأصوات', L.length ? `اعرض بطاقات الحروف التي تعلّموها (${show.map(x => E(x, 10)).join(' ')}) بسرعة: تشير إلى الحرف فيقولون <b>صوته لا اسمه</b>. ثمّ لعبة «الصوت الأوّل»: تقول كلمة ويقولون صوتها الأوّل.` : 'عرّفهم أنّ لكلّ حرف <b>اسماً</b> و<b>صوتاً</b>، وأنّنا نتعلّم الصوت أوّلاً لأنّه ما نقرأ به. أرهم حرفَي s و a وقل صوتيهما.',
     ['What sound is this?', 'Say it with me!', L.length ? `${show.slice(-1)[0]}… ${show.slice(-1)[0]}… Good!` : 'This is s. /s/ /s/ /s/']];
 };
@@ -70,7 +72,7 @@ const soundRev = (u, min = 7) => {
 function g1(u) {
   const Uu = U[u - 1], ws = Uu.words.map(w => w[0]), o = ord(u);
   return GP(`${GH(u, 1)}
-    <div style="display:flex;gap:2.5mm;flex:none">${gb('هدف الحصّة', `أن يفهم التلميذ ${Uu.words.length > 6 ? 'الأعداد ١–١٠' : 'ستّ كلمات جديدة'} ويقولها بلفظ صحيح ويشير إلى صورها.`, 'flex:1')}${gb('المواد', 'التلفاز (صفحة الكتاب)، بطاقات الصور أو الأشياء الحقيقيّة، كرة صغيرة.', 'flex:1')}${gb('كلمات الحصّة', `<div dir="ltr" style="text-align:left">${ws.map(w => E(w, 11)).join(' · ')}</div>`, 'flex:1.3')}</div>
+    <div style="display:flex;gap:2.5mm;flex:none">${gb('هدف الحصّة', `أن يفهم التلميذ ${ST === 2 ? 'ثماني كلمات وعبارات جديدة' : Uu.words.length > 6 ? 'الأعداد ١–١٠' : 'ستّ كلمات جديدة'} ويقولها بلفظ صحيح ويشير إلى صورها.`, 'flex:1')}${gb('المواد', 'التلفاز (صفحة الكتاب)، بطاقات الصور أو الأشياء الحقيقيّة، كرة صغيرة.', 'flex:1')}${gb('كلمات الحصّة', `<div dir="ltr" style="text-align:left">${ws.map(w => E(w, 11)).join(' · ')}</div>`, 'flex:1.3')}</div>
     ${steps([
       warm(u, 1), soundRev(u, 6),
       [12, 'تقديم الكلمات', `اعرض الصور واحدة واحدة. قل الكلمة ٣ مرّات بوضوح وبطء، والتلاميذ يردّدون: <b>جماعيّاً ← صفّاً صفّاً ← أفراداً</b>. استعمل أشياء حقيقيّة إن وُجدت. ثمّ العب «ما الناقص؟»: أخفِ صورة واسألهم.`, [`Look! ${ws[0]}. Listen: ${ws[0]}, ${ws[0]}.`, 'Repeat after me!', 'Boys… Girls… Now you, Ali!', "What's missing?"]],
@@ -164,7 +166,7 @@ function g5(u) {
   const Uu = U[u - 1];
   if (D.CHECK.includes(u)) return gCheck(u);
   const G = GAMEHOW[Uu.game];
-  const key = Uu.game === 'whats' ? [[0, 3], [1, 5]].map(([seed, miss]) => shuffle(Uu.words, seed + u)[miss][0]).map((w, i) => `الجولة ${hd(i + 1)}: ${E(w, 10.5)}`).join(' · ')
+  const key = Uu.game === 'whats' ? [[0, 3], [1, 5]].map(([seed, miss]) => shuffle(Uu.words.slice(0, 6), seed + u)[miss][0]).map((w, i) => `الجولة ${hd(i + 1)}: ${E(w, 10.5)}`).join(' · ')
     : Uu.game === 'hide' ? `${E('on', 10.5)} · ${E('under', 10.5)} · ${E('in', 10.5)}`
     : Uu.game === 'match' ? 'كلّ كلمة مع صورتها (تأكّد بالقراءة الجهريّة).' : 'لا توجد إجابة واحدة؛ تابع اللفظ والجملة الكاملة.';
   return GP(`${GH(u, 5)}
@@ -172,7 +174,7 @@ function g5(u) {
     ${steps([
       warm(u, 5),
       [7, 'مراجعة سريعة', 'اعرض صور الوحدة بسرعة فيقولون الكلمة، ثمّ اسأل خمسة تلاميذ سؤال النمط.', [Uu.pat.ex[0], Uu.pat.ex[1], 'Faster!']],
-      [15, `اللعبة: ${G[0]}`, G[1], G[2]],
+      [15, `اللعبة: ${G[0]}`, G[1], Uu.game === 'mime' ? [Uu.pat.ex[0], Uu.pat.ex[1], 'Your turn!'] : G[2]],
       [8, 'أقيّم نفسي', `اقرأ عبارات «I can» واحدة واحدة واشرحها بالإشارة. يلوّن التلميذ الوجه المناسب بصدق. في الأثناء نادِ ٣–٤ تلاميذ ليقولوا لك جملة النمط، وسجّل في «سجلّ الصفّ».`, Uu.can.map(c => `I can ${c[0]}.`)],
       [3, 'الختم والاحتفال', 'اختم صفحة كلّ تلميذ أو ضع نجمة، واطلب منهم تلوين محطّة الوحدة في خريطة المحطّات (صفحة ٥). اقرأ لهم «ركن الأهل» ليخبروا أهلهم.', ["Well done, everyone!", 'Colour your station on the map!']],
       [2, 'بطاقة الخروج', 'يقول كلّ تلميذ جملة من الوحدة.', ['Tell me a sentence. Bye!']],
@@ -197,7 +199,7 @@ function gCheck(u) {
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:2.5mm;flex:1;min-height:0">
       ${gb('مفتاح الإجابة', `<b>أ.</b> ${c.listen.map((L, i) => `${hd(i + 1)}: ${E(L.ans, 10)}`).join('، ')}<br><b>ب.</b> كلّ كلمة مع صورتها: ${c.match.map(w => E(w[0], 10)).join('، ')}<br><b>ج.</b> ${c.write.map(w => E(w[0], 10)).join('، ')}<br><b>د.</b> ${c.yesno.map((y, i) => `${hd(i + 1)}: ${y.ok ? '✓' : '✗'}`).join('، ')}`)}
       ${gb('التصحيح والدرجات', 'درجة لكلّ إجابة صحيحة (٤ لكلّ قسم). في المحادثة: الجواب المفهوم يُقبل حتّى مع خطأ صغير. <b>١٧–٢٠</b> ممتاز · <b>١٢–١٦</b> جيّد · <b>أقلّ من ١٢</b> يحتاج دعماً: يُعاد معه ما أخطأ فيه في الأسبوع التالي.')}
-      ${gb(u === 16 ? 'قرار الانتقال' : 'بعد الاختبار', u === 16 ? 'ينتقل إلى المحطّة الثانية من حصل على ١٢ فأكثر وأجاب عن سؤالين على الأقلّ في المحادثة. من لم يبلغ ذلك يراجع وحدات ضعفه (انظر سجلّ الصفّ) قبل الانتقال، ولا يُعاد المحطّة كلّها. امنح الشهادة (صفحة ٨٨).' : 'سجّل الدرجات في سجلّ الصفّ. الأقسام التي أخفق فيها أكثر من ثلث الصفّ تُراجع في التحيّة والأصوات خلال الأسبوع القادم.')}
+      ${gb(u === 16 ? 'قرار الانتقال' : 'بعد الاختبار', u === 16 ? `ينتقل إلى المحطّة ${M.next} من حصل على ١٢ فأكثر وأجاب عن سؤالين على الأقلّ في المحادثة. من لم يبلغ ذلك يراجع وحدات ضعفه (انظر سجلّ الصفّ) قبل الانتقال، ولا يُعاد المحطّة كلّها. امنح الشهادة (صفحة ٨٨).` : 'سجّل الدرجات في سجلّ الصفّ. الأقسام التي أخفق فيها أكثر من ثلث الصفّ تُراجع في التحيّة والأصوات خلال الأسبوع القادم.')}
       ${gb('ملاحظة', 'اقرأ كلمات الاستماع بلفظك الطبيعيّ، ولا تشدّد على حرف يكشف الإجابة.')}</div>`, Uu.col);
 }
 
@@ -208,9 +210,9 @@ function intro() {
   pg.push(GP(`<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6mm;text-align:center">
     <div style="font-weight:900;font-size:16pt;color:#B45309;border:.6mm solid #B45309;border-radius:6mm;padding:.5mm 8mm">مدارس براعم كربلاء الأهليّة</div>
     <div style="font-weight:900;font-size:44pt;color:#1E3A8A;line-height:1.2">دليل المعلّم</div>
-    ${E('English Stations · Station 1', 26)}
+    ${E(`English Stations · Station ${M.n}`, 26)}
     <div style="width:140mm;height:56mm">${X.train()}</div>
-    <div style="background:#E74C3C;color:#fff;border-radius:5mm;padding:1mm 12mm;font-weight:900;font-size:20pt">المحطّة الأولى · ${E('Hello, English!', 18).replace('color:#0f172a', 'color:#fff')}</div>
+    <div style="background:${M.col};color:#fff;border-radius:5mm;padding:1mm 12mm;font-weight:900;font-size:20pt">المحطّة ${M.ord} · ${E(M.title, 18).replace('color:#0f172a', 'color:#fff')}</div>
     <div style="font-size:14pt;font-weight:700;color:#475569;line-height:1.9">دورة الانغماس في اللغة الإنكليزيّة · ٨٠ حصّة × ٤٠ دقيقة<br>خطّة كاملة لكلّ حصّة بالدقيقة، وما يقوله المعلّم حرفيّاً، مع تنبيهات اللفظ والإجابات</div>
     <div style="font-size:15pt;font-weight:900;color:#92400E;margin-top:6mm">إعداد: حسام الجنابي</div></div>`));
   pg.push(GP(`${H2('كلمة إلى المعلّم', 'قبل أن تبدأ', '#B45309')}
@@ -238,7 +240,7 @@ function intro() {
   pg.push(GP(`${H2('الحصّة الثابتة: ٤٠ دقيقة', 'الخطوات نفسها كلّ يوم، ويتغيّر محتوى «الجديد» حسب اليوم', '#2563EB')}
     <div style="display:flex;gap:1.5mm;flex:none;height:30mm">${R.map(([t, s, c]) => `<div style="flex:1;background:${c};color:#fff;border-radius:3mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1mm;line-height:1.3"><b style="font-size:16pt">${t}</b><span style="font-size:9pt;font-weight:600">دقيقة</span><span style="font-size:10pt;font-weight:800">${s}</span></div>`).join('')}</div>
     <div class="gb" style="flex:none"><h4>إيقاع الأسبوع (من الأحد إلى الخميس): وحدة كلّ أسبوع</h4><table class="gt2" style="width:100%;border-collapse:collapse"><tr><th>اليوم</th><th>المحور</th><th>صفحة الكتاب</th><th>ما يخرج به التلميذ</th></tr>
-      ${[['الأحد', 'Let\'s Learn: الكلمات', 'صور الكلمات + أستمع وأرقّم + الأنشودة', 'يفهم ٦ كلمات ويقولها'], ['الاثنين', 'Let\'s Talk: الحوار', 'قصّة مصوّرة + دوري!', 'يسأل ويجيب بنمط الوحدة'], ['الثلاثاء', 'Let\'s Sound: الأصوات', 'الحرف وصوته + الصوت الأوّل + الدمج', 'يربط الصوت بالحرف ويقرأ كلمات قصيرة'], ['الأربعاء', 'Let\'s Write: الكتابة', 'تتبّع الحروف والكلمات + جملة + رسم', 'يكتب الحروف والكلمات وجملة النمط'], ['الخميس', 'Let\'s Play: اللعب والتقييم', 'لعبة + «I can» (أو اختبار التقدّم)', 'يراجع ويقيّم نفسه']].map(r => `<tr>${r.map((x, i) => `<td${i === 0 ? ' style="font-weight:800"' : ''}>${x.replace(/Let's \w+/, m => E(m, 10))}</td>`).join('')}</tr>`).join('')}</table></div>
+      ${(ST === 2 ? [['الأحد', 'Let\'s Learn: الكلمات', 'صور الكلمات + أستمع وأرقّم + الأنشودة', 'يفهم ٨ كلمات وعبارات ويقولها'], ['الاثنين', 'Let\'s Talk: الحوار', 'قصّة مصوّرة + دوري!', 'يسأل ويجيب بنمط الوحدة'], ['الثلاثاء', 'Let\'s Read: أصوات وقراءة', 'النمط + الدمج + التصنيف + نصّ وأسئلة', 'يقرأ كلمات النمط ونصّاً قصيراً ويفهمه'], ['الأربعاء', 'Let\'s Write: الكتابة', 'كلمات + إكمال جمل + ترتيب + أكتب عن نفسي', 'يكتب جملاً صحيحة عن نفسه'], ['الخميس', 'Let\'s Play: اللعب والتقييم', 'لعبة + «I can» (أو اختبار التقدّم)', 'يراجع ويقيّم نفسه']] : [['الأحد', 'Let\'s Learn: الكلمات', 'صور الكلمات + أستمع وأرقّم + الأنشودة', 'يفهم ٦ كلمات ويقولها'], ['الاثنين', 'Let\'s Talk: الحوار', 'قصّة مصوّرة + دوري!', 'يسأل ويجيب بنمط الوحدة'], ['الثلاثاء', 'Let\'s Sound: الأصوات', 'الحرف وصوته + الصوت الأوّل + الدمج', 'يربط الصوت بالحرف ويقرأ كلمات قصيرة'], ['الأربعاء', 'Let\'s Write: الكتابة', 'تتبّع الحروف والكلمات + جملة + رسم', 'يكتب الحروف والكلمات وجملة النمط'], ['الخميس', 'Let\'s Play: اللعب والتقييم', 'لعبة + «I can» (أو اختبار التقدّم)', 'يراجع ويقيّم نفسه']]).map(r => `<tr>${r.map((x, i) => `<td${i === 0 ? ' style="font-weight:800"' : ''}>${x.replace(/Let's \w+/, m => E(m, 10))}</td>`).join('')}</tr>`).join('')}</table></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:3mm;flex:1;min-height:0">
       ${gb('كيف أستعمل التلفاز؟', lis(['اعرض صفحة الكتاب (ملفّ PDF) على التلفاز: يرى الصفّ كلّه الصورة نفسها التي تشير إليها.', 'اعرض الأنشودة والحوار وأنت تشير إلى الكلمات.', 'للتأكّد من لفظ كلمة قبل الحصّة استمع إليها في قاموس إلكترونيّ ناطق (مثل قاموس كامبردج) وردّدها حتّى تتقنها.', 'لا تجعل التلفاز بديلاً عن صوتك وحركتك؛ فهو وسيلة عرض فقط.']))}
       ${gb('قواعد ذهبيّة للمعلّم غير المتخصّص', lis(['حضّر الحصّة قبل يوم وقل جمل العمود الأزرق بصوت مسموع ٣ مرّات.', 'تكلّم ببطء ووضوح، وكرّر كثيراً. التكرار ليس مملّاً للطفل.', 'قل «Good!» و«Well done!» كثيراً.', 'إن لم تعرف كلمة فقل بصدق: Let me check! وابحث عنها بعد الحصّة.', 'التزم بالوقت: إذا أطلت في خطوة اختصر التالية ولا تحذف المحادثة.']))}</div>`, '#2563EB'));
@@ -276,11 +278,12 @@ function intro() {
     <div class="gb" style="flex:1;padding:0;overflow:hidden;--uc:#DC2626;--ul:#DC26261A"><table class="gt2" style="width:100%;border-collapse:collapse;height:100%"><tr><th style="width:30mm">الصعوبة</th><th style="width:34mm">مثال</th><th>كيف أعالجها؟</th></tr>
       ${PR.map(([a, b, c]) => `<tr><td style="font-weight:800">${a}</td><td style="text-align:left;direction:ltr">${E(b, 11)}</td><td>${c}</td></tr>`).join('')}</table></div>`, '#DC2626'));
   // دليل اللفظ ٢: الأصوات والتشكيل
+  if (ST === 2) pg.push(patternsPage()); else {
   const order = U.flatMap(x => x.sounds);
   pg.push(GP(`${H2('دليل اللفظ (٢): أصوات الحروف وتشكيلها', 'بترتيب تعليمها في المحطّة. نقول الصوت قصيراً بلا حركة بعده', '#7C3AED')}
-    <div style="display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:1.6mm;flex:1;min-height:0">${order.map(s => `<div class="gb" style="--uc:#7C3AED;padding:.6mm 2mm;font-size:8.3pt;line-height:1.3;display:flex;gap:2mm;align-items:center"><div style="flex:0 0 19mm;text-align:center;direction:ltr">${E(s.l.length > 1 ? s.l : s.l.toUpperCase() + ' ' + s.l, 13)}<br>${E(s.pics[0] === 'n3' ? 'three' : s.pics[0], 8.5)}</div><div><b>الصوت:</b> ${s.tip}<br><span style="color:#475569"><b>الكتابة:</b> ${FORM[s.l] || ''}</span></div></div>`).join('')}</div>`, '#7C3AED'));
+    <div style="display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:1.6mm;flex:1;min-height:0">${order.map(s => `<div class="gb" style="--uc:#7C3AED;padding:.6mm 2mm;font-size:8.3pt;line-height:1.3;display:flex;gap:2mm;align-items:center"><div style="flex:0 0 19mm;text-align:center;direction:ltr">${E(s.l.length > 1 ? s.l : s.l.toUpperCase() + ' ' + s.l, 13)}<br>${E(s.pics[0] === 'n3' ? 'three' : s.pics[0], 8.5)}</div><div><b>الصوت:</b> ${s.tip}<br><span style="color:#475569"><b>الكتابة:</b> ${FORM[s.l] || ''}</span></div></div>`).join('')}</div>`, '#7C3AED')); }
   // مخطّط المحطّة
-  pg.push(GP(`${H2('مخطّط المحطّة الأولى', '١٦ وحدة · ٨٠ حصّة · اختبار تقدّم بعد كلّ ٤ وحدات', '#0891B2')}
+  pg.push(GP(`${H2(`مخطّط المحطّة ${M.ord}`, '١٦ وحدة · ٨٠ حصّة · اختبار تقدّم بعد كلّ ٤ وحدات', '#0891B2')}
     <div class="gb" style="flex:1;padding:0;overflow:hidden;--uc:#0891B2;--ul:#0891B21A"><table class="gt2" style="width:100%;border-collapse:collapse;height:100%;font-size:9.5pt"><tr><th>الوحدة</th><th>الموضوع</th><th>الكلمات</th><th>النمط اللغويّ</th><th>الأصوات</th><th>الحصص</th></tr>
       ${U.map((x, i) => `<tr><td style="text-align:center;font-weight:900;color:${x.col}">${hd(i + 1)}</td><td>${E(x.t, 10)}<br><span style="font-size:8.5pt;color:#64748B">${x.ar}</span></td><td style="direction:ltr;text-align:left;font-size:8.8pt;font-family:Fredoka">${x.words.map(w => w[0]).join(', ')}</td><td style="direction:ltr;text-align:left;font-size:8.8pt;font-family:Fredoka">${x.pat.q}<br>${x.pat.a}</td><td style="text-align:center">${E(x.sounds.map(s => s.l).join(' '), 10)}</td><td style="text-align:center;font-size:9pt">${hd(i * 5 + 1)}–${hd(i * 5 + 5)}${D.CHECK.includes(i + 1) ? '<br><b style="color:#DC2626">+ اختبار</b>' : ''}</td></tr>`).join('')}</table></div>`, '#0891B2'));
   // بنك الألعاب
@@ -296,6 +299,7 @@ function intro() {
   return pg;
 }
 function outro() {
+  if (ST === 2) return outro2();
   return [GP(`${H2('نهاية المحطّة الأولى', 'ماذا يستطيع التلميذ الآن؟ ومتى ينتقل؟', '#CB4335')}
     ${gb('ما يستطيعه التلميذ في نهاية المحطّة', lis(['يحيّي ويعرّف بنفسه: الاسم والعمر وما يحبّ وما يستطيع.', 'يفهم أوامر الصفّ وينفّذها.', 'يسمّي نحو ١٠٠ كلمة من محيطه (الصفّ، الأسرة، الجسم، الحيوانات، الطعام، الألعاب، الملابس، البيت، الطقس) ويعدّ إلى ١٠.', 'يسأل ويجيب بـ ١٦ نمطاً قصيراً.', 'يعرف أصوات الحروف الـ ٢٦ و sh و ch و th و ng، ويقرأ كلمات قصيرة بالدمج.', 'يكتب الحروف الصغيرة والكبيرة وكلمات قصيرة وجملة نمطيّة.']), '--uc:#CB4335;flex:none')}
     ${gb('معيار الانتقال إلى المحطّة الثانية', 'درجة ١٢ من ٢٠ فأكثر في الاختبار النهائيّ، مع الإجابة عن سؤالين على الأقلّ من أسئلة المحادثة. من لم يبلغها يراجع وحدات ضعفه أسبوعاً أو اثنين ثمّ يُعاد اختباره، ولا يُعيد المحطّة كاملة.', '--uc:#CB4335;flex:none')}
@@ -303,8 +307,62 @@ function outro() {
     ${gb('ملاحظات المعلّم على المحطّة', '<div style="height:100%;background:repeating-linear-gradient(to bottom,transparent 0,transparent 9mm,#CBD5E1 9mm,#CBD5E1 9.3mm)"></div>', '--uc:#CB4335;flex:1;display:flex;flex-direction:column')}`, '#CB4335')];
 }
 
+// ---------- المحطّة الثانية ----------
+const S2D = ST === 2 ? require('./s2days') : null;
+function g3b(u) {
+  const Uu = U[u - 1], ph = Uu.ph, S = S2D.sortCols(Uu), R = Uu.read;
+  const keySort = S.cols.map((c, i) => `<b>${c}</b>: ${ph.sort.filter(w => S.of(w) === i).map(w => E(w, 10)).join('، ')}`).join(' · ');
+  return GP(`${GH(u, 3)}
+    <div style="display:flex;gap:2.5mm;flex:none">${gb('هدف الحصّة', `أن يقرأ التلميذ كلمات النمط ${ph.l.map(l => E(l, 11)).join(' و')} بالدمج، ويصنّفها، ويقرأ نصّاً قصيراً (٥ جمل) ويجيب عن أسئلة الفهم.`, 'flex:1.5')}${gb('المواد', 'بطاقات الأنماط، التلفاز (صفحة الكتاب)، السبّورة.', 'flex:1')}</div>
+    ${steps([
+      warm(u, 3),
+      [7, 'النمط الجديد', `اكتب النمط كبيراً وقل صوته. ${ph.tip}. ثمّ اقرأ الكلمات المفتاحيّة بالأزرار: أشر إلى كلّ صوت ثمّ اسحب إصبعك تحت الكلمة.`, [`Look: ${ph.l[0]}. It says…`, `${ph.key[0]}. Sound it out!`, `${K.graphemes(ph.key[0]).join(' – ')}… ${ph.key[0]}!`]],
+      [7, 'الدمج والقراءة', 'يقرأ الصفّ الكلمات الثماني جماعيّاً، ثمّ صفّاً صفّاً، ثمّ أفراداً. امسح كلمة وقلها ليكتبها تلميذ على السبّورة (إملاء سريع لكلمتين).', [`Read with me: ${ph.blend.slice(0, 3).join(', ')}.`, 'Who can read this word?', `Write "${ph.blend[5]}" on the board.`]],
+      [6, 'أقرأ وأصنّف', 'يقرأ التلميذ كلّ كلمة في البنك ويكتبها في العمود المناسب. أنجزوا أوّل كلمتين معاً.', ['Read the word.', 'Which column?', 'Write it here.']],
+      [13, 'نصّ القراءة', `<b>١.</b> اقرأ النصّ مرّتين وهم يتابعون بإصبعهم. <b>٢.</b> اشرح الكلمات الجديدة بالصورة والإشارة لا بالترجمة. <b>٣.</b> يقرأ الصفّ جماعيّاً، ثمّ في أزواج (كلّ واحد جملة). <b>٤.</b> يضعون ✓ أو ✗ وحدهم ثمّ تصحّحون معاً.`, [R.text[0], 'Follow with your finger.', 'Read with your friend.', `Is it true? "${R.q[0][0]}"`]],
+      [2, 'بطاقة الخروج', 'يقرأ كلّ تلميذ كلمة من كلمات النمط على بطاقة قبل الخروج.', ['Read this word, please.']],
+    ])}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2.5mm;flex:1;min-height:0">
+      ${gb('مفتاح التصنيف', keySort)}
+      ${gb('مفتاح الصواب والخطأ', R.q.map(([s, ok], i) => `${hd(i + 1)}. ${ok ? '✓' : '✗'}`).join(' · ') + `<br><b>الكلمات البصريّة:</b> ${Uu.sight.map(w => E(w, 10)).join('، ')} — تُحفظ شكلاً ولا تُدمج.`)}
+      ${gb('انتبه', lis([ph.tip, 'لا تترجم النصّ جملةً جملة؛ اسأل أسئلة سهلة بالإنكليزيّة: Who? Where? What?']))}
+      ${gb('تمايز', '<b>للمتعثّر:</b> يقرأ الكلمات بالأزرار فقط، وجملة واحدة من النصّ مع صديقه.<br><b>للمتقدّم:</b> يكتب جملة جديدة فيها كلمتان من النمط.')}</div>`, Uu.col);
+}
+function g4b(u) {
+  const Uu = U[u - 1], R = Uu.read;
+  const picks = [0, 2, 4, 6].map(k => Uu.words[k][0]);
+  return GP(`${GH(u, 4)}
+    <div style="display:flex;gap:2.5mm;flex:none">${gb('هدف الحصّة', `أن يكتب التلميذ كلمات الوحدة، ويكمل جملاً، ويرتّب جملة مبعثرة، ويكتب ٣ جمل عن نفسه بالنمط: ${E(Uu.write[0], 10.5)}`, 'flex:1.6')}${gb('المواد', 'السبّورة بأسطر، أقلام رصاص، بطاقات كلمات مبعثرة.', 'flex:1')}</div>
+    ${steps([
+      warm(u, 4),
+      [6, 'إملاء الكلمات البصريّة', `قل الكلمة واستعملها في جملة، ثمّ يكتبونها على دفتر جانبيّ: ${Uu.sight.map(w => E(w, 10)).join(' ')}. صحّحوا معاً فوراً.`, Uu.sight.map(w => `Write: ${w}.`)],
+      [7, 'بناء الجملة', 'اكتب على السبّورة كلمات جملة مبعثرة على بطاقات، وادعُ تلاميذ لترتيبها. ذكّرهم: <b>حرف كبير في البداية، ونقطة في النهاية، ومسافة بين الكلمات</b>.', [`Put the words in order.`, 'Capital letter at the start.', 'Full stop at the end!']],
+      [17, 'الكتاب', 'تتبّع الكلمات ثمّ كتابتها، ثمّ إكمال الجمل من البنك، ثمّ ترتيب الجملتين، ثمّ «Write about you». تجوّل وصحّح بالقلم الأخضر لا الأحمر.', ['Trace the words.', 'Look and complete.', 'Write about you.']],
+      [3, 'عرض الأعمال', 'يقرأ ثلاثة تلاميذ جملهم عن أنفسهم، ويصفّق الصفّ.', ['Read your sentences, please.', 'Great writing!']],
+      [2, 'بطاقة الخروج', 'يقول كلّ تلميذ جملة واحدة عن نفسه بنمط الوحدة.', [Uu.pat.ex[1]]],
+    ])}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2.5mm;flex:1;min-height:0">
+      ${gb('مفتاح «Look and complete»', picks.map((w, k) => `${hd(k + 1)}. ${E(Uu.write[k % 2].replace('____', w), 10)}`).join('<br>'))}
+      ${gb('مفتاح الترتيب', `${E(R.text[1], 10)}<br>${E(R.text[3], 10)}`)}
+      ${gb('أخطاء شائعة في كتابة الجمل', lis(['نسيان الحرف الكبير في أوّل الجملة وفي الأسماء (Adam, Karbala, Sunday).', 'نسيان النقطة أو المسافة بين الكلمات.', ...Uu.err.slice(0, 1)]))}
+      ${gb('تمايز', '<b>للمتعثّر:</b> ينسخ الجملة النموذجيّة ثمّ يغيّر كلمة واحدة.<br><b>للمتقدّم:</b> يكتب ٥ جمل ويضيف and أو but.')}</div>`, Uu.col);
+}
+function patternsPage() {
+  return GP(`${H2('دليل الأصوات (٢): أنماط المحطّة الثانية', 'حروف متجاورة وحروف علّة طويلة، بترتيب تعليمها', '#7C3AED')}
+    <div class="gb" style="flex:1;padding:0;overflow:hidden;--uc:#7C3AED;--ul:#7C3AED1A"><table class="gt2" style="width:100%;border-collapse:collapse;height:100%"><tr><th style="width:10mm">الوحدة</th><th style="width:34mm">النمط</th><th>كيف يُلفظ؟</th><th style="width:44mm">كلمات مفتاحيّة</th></tr>
+      ${U.map((x, i) => `<tr><td style="text-align:center;font-weight:900;color:${x.col}">${hd(i + 1)}</td><td style="direction:ltr;text-align:left">${E(x.ph.l.join(' '), 11)}</td><td style="font-size:9pt;line-height:1.35">${x.ph.tip}</td><td style="direction:ltr;text-align:left">${E(x.ph.key.join(', '), 9.5)}</td></tr>`).join('')}</table></div>
+    ${gb('قاعدة ذهبيّة', 'نقرأ بالأصوات لا بالحروف: الحرفان المتجاوران (bl, st) يُقرآن متّصلين بلا حركة بينهما، والحرفان اللذان يمثّلان صوتاً واحداً (ee, ai, oa) نقرؤهما صوتاً واحداً.', '--uc:#7C3AED;flex:none')}`, '#7C3AED');
+}
+function outro2() {
+  return [GP(`${H2(`نهاية المحطّة ${M.ord}`, 'ماذا يستطيع التلميذ الآن؟ ومتى ينتقل؟', '#CB4335')}
+    ${gb('ما يستطيعه التلميذ في نهاية المحطّة', lis(['يتحدّث عن مدرسته ويومه ومدينته وعائلته وهواياته بجمل كاملة.', 'يسأل ويجيب بـ ١٦ نمطاً: Is this…? / How many…? / Do you like…? / Can a…? / Where is…? / What time is it? …', 'يعرف نحو ١٣٠ كلمة جديدة، ويقول الأيّام والأعداد إلى ٢٠ والساعة.', 'يقرأ كلمات فيها حروف متجاورة وحروف علّة طويلة (a_e, ee, ai, oa, oo, ar…)، ونصّاً قصيراً من خمس جمل ويجيب عن أسئلته.', 'يكتب جملاً صحيحة بحرف كبير ونقطة، وفقرة من ٣–٥ جمل عن نفسه.']), '--uc:#CB4335;flex:none')}
+    ${gb(`معيار الانتقال إلى المحطّة ${M.next}`, 'درجة ١٢ من ٢٠ فأكثر في الاختبار النهائيّ، مع الإجابة عن سؤالين على الأقلّ من أسئلة المحادثة، وقراءة نصّ الوحدة ١٦ بأخطاء قليلة. من لم يبلغها يراجع وحدات ضعفه أسبوعاً أو اثنين ثمّ يُعاد اختباره.', '--uc:#CB4335;flex:none')}
+    ${gb('التلميذ القادم من صفّ أعلى', 'كلّف التلاميذ الأسرع بقراءة النصّ لزملائهم، وكتابة جمل إضافيّة، وقيادة الحوار في الأزواج.', '--uc:#CB4335;flex:none')}
+    ${gb('ملاحظات المعلّم على المحطّة', '<div style="height:100%;background:repeating-linear-gradient(to bottom,transparent 0,transparent 9mm,#CBD5E1 9mm,#CBD5E1 9.3mm)"></div>', '--uc:#CB4335;flex:1;display:flex;flex-direction:column')}`, '#CB4335')];
+}
+
 const pages = [...intro()];
-for (let u = 1; u <= 16; u++) pages.push(g1(u), g2(u), g3(u), g4(u), g5(u));
+for (let u = 1; u <= 16; u++) pages.push(g1(u), g2(u), ST === 2 ? g3b(u) : g3(u), ST === 2 ? g4b(u) : g4(u), g5(u));
 pages.push(...outro());
 console.log('guide pages', pages.length);
-require('../../arabic-reading-levels/src/common').renderPDF(pages, path.join(ROOT, 'output/station1-teacher-guide.pdf'), { css: CSS });
+require('../../arabic-reading-levels/src/common').renderPDF(pages, path.join(ROOT, `output/station${ST}-teacher-guide.pdf`), { css: CSS });

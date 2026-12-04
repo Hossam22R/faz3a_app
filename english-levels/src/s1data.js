@@ -223,4 +223,5 @@ const DAYS = [
 const CHECK = [4, 8, 12, 16]; // اليوم الخامس فيها «اختبار تقدّم»
 const NAMES = { adam: 'Adam', noor: 'Noor', teacher: 'Miss Sara', class: 'Class', mum: 'Mum', dad: 'Dad' };
 
-module.exports = { U, DAYS, CHECK, NAMES };
+const META = { n: 1, ord: 'الأولى', title: 'Hello, English!', next: 'الثانية', col: '#E74C3C' };
+module.exports = { U, DAYS, CHECK, NAMES, META };

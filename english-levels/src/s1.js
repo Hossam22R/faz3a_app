@@ -5,6 +5,7 @@ const K = require('./s1kit');
 const { P, H, HG, ins, insReset, img, sb, hw, spic, spicLine, avatar, hd, D } = K;
 const { shuffle } = require('../../arabic-reading-levels/src/common');
 const X = require('./s1extra');
+const S2 = K.ST === 2 ? require('./s2days') : null;
 const { U, NAMES } = D;
 const ROOT = path.resolve(__dirname, '..');
 
@@ -15,7 +16,7 @@ const faces3 = () => `<span style="display:inline-flex;gap:2mm">${['#16A34A', '#
 // ---------- اليوم ١: كلمات ----------
 function day1(u) {
   const Uu = U[u - 1]; insReset();
-  const n = Uu.words.length, cols = n > 6 ? 5 : 3;
+  const n = Uu.words.length, cols = n === 8 ? 4 : n > 6 ? 5 : 3;
   return P(`${H(u, 1)}
     ${ins('Look, listen and say.', 'أنظر وأستمع وأردّد')}
     ${ins('Listen and number.', 'أستمع إلى المعلّم وأكتب الرقم في الدائرة')}
@@ -133,10 +134,11 @@ function day5(u) {
 // ---------- الكتاب ----------
 const pages = [];
 pages.push(...X.front({ P, HG }));
-for (let u = 1; u <= 16; u++) pages.push(day1(u), day2(u), day3(u), day4(u), day5(u));
+for (let u = 1; u <= 16; u++) pages.push(day1(u), day2(u), (S2 || { day3 }).day3(u), (S2 || { day4 }).day4(u), day5(u));
 pages.push(...X.back({ P, HG }));
 if (require.main === module) {
   console.log('pages', pages.length);
-  K.render(pages, path.join(ROOT, 'output/station1-student.pdf'));
+  const { MISSING } = require('./spics'); if (MISSING.size) console.log('missing pics', MISSING.size, [...MISSING].join(' '));
+  K.render(pages, path.join(ROOT, `output/station${K.ST}-student.pdf`));
 }
 module.exports = { firstSound };
