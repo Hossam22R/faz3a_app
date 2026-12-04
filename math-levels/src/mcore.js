@@ -14,9 +14,13 @@ function makeKit(LV, GOALS, SERIES = 'سلسلة أحسب بثقة') {
   const K = {};
   K.reset = () => (n = 0);
   K.P = inner => page(toSami(inner), { n: ++n, level: LV, series: SERIES });
+  // في كتب القراءة: لا مراحل رياضيّة (محسوس/مصوّر/مجرّد) في رأس الصفحة
+  const READING = /أقرأ/.test(SERIES || '');
+  const RL = { 'محسوس': 'ألاحظ', 'مصوّر': 'أتعرّف', 'مجرّد': 'أكتب' };
+  const fixR = h => (READING ? h.replace(/<div class="cra">[\s\S]*?<\/div>/, '').replace(/(<\/div>)(محسوس|مصوّر|مجرّد)(<\/div>)/, (_, a, n, b) => a + RL[n] + b) : h);
   K.H = (t, tag) => {
     const m = /^U(\d+)\|S(\d+)$/.exec(tag);
-    if (m) return MT.mheader(t, { unit: +m[1], stage: +m[2], goal: GOALS[+m[1] - 1] });
+    if (m) return fixR(MT.mheader(t, { unit: +m[1], stage: +m[2], goal: GOALS[+m[1] - 1] }));
     return MT.mheader(t, { tag, review: tag.startsWith('مراجعة') });
   };
   K.tagU = (u, k) => `U${u}|S${k}`;

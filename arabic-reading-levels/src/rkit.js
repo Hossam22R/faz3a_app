@@ -20,8 +20,8 @@ function cw(w) {
 const ALIAS = {};
 const P2 = (id, color = true) => pic(ALIAS[id] && color ? ALIAS[id] : id, 'pic', color);
 
-function makeR(LV, GOALS) {
-  const K = makeKit(LV, GOALS, 'سلسلة أقرأ بثقة');
+function makeR(LV, GOALS, SERIES = 'سلسلة أقرأ بثقة') {
+  const K = makeKit(LV, GOALS, SERIES);
   const { P, H, grid, rows } = K;
   const R = { K, P, H, grid, rows, NK, cw };
   const lineBox = X.lineBox;
