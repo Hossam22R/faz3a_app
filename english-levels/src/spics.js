@@ -230,6 +230,12 @@ const VB = '0 0 200 200';
 const fsM = require('fs'), pM = require('path');
 const ART = pM.join(__dirname, '../art/s1');
 const artOf = id => { const f = pM.join(ART, id + '.png'); return fsM.existsSync(f) ? `<img class="pic" style="width:100%;height:100%;object-fit:contain" src="data:image/png;base64,${fsM.readFileSync(f).toString('base64')}">` : null; };
+function spicVec(id) {
+  if (PEOPLE[id]) return PEOPLE[id]();
+  if (COLORS[id]) return svg(VB, crayon(COLORS[id]));
+  if (OBJ[id]) return svg(VB, OBJ[id]());
+  return basePic(id, 'pic', false);
+}
 const ALIAS = { boy: 'adam', kid: 'adam', hello: 'adam', stand: 'adam', girl: 'noor', goodbye: 'noor' };
 function spic(id) {
   const a = artOf(id) || (ALIAS[id] && artOf(ALIAS[id])); if (a) return a;
@@ -249,5 +255,5 @@ function avatar(who) {
   return `<svg class="pic" viewBox="${kid ? '52 18 96 96' : '56 8 88 88'}" preserveAspectRatio="xMidYMid meet">${person(m, { mood: 'smile' })}</svg>`;
 }
 // نسخة للتلوين: كلّ التعبئات بيضاء
-const spicLine = id => spic(id).replace(/fill="#(?!fff\b|FFF\b|2B2D42)[0-9A-Fa-f]{3,6}"/g, 'fill="#fff"');
+const spicLine = id => spicVec(id).replace(/fill="#(?!fff\b|FFF\b|2B2D42)[0-9A-Fa-f]{3,6}"/g, 'fill="#fff"');
 module.exports = { avatar, spicLine, spic, person, face, COLORS, INK, svg };
