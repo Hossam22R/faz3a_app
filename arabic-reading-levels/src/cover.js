@@ -191,7 +191,7 @@ function overlay(L) {
 
 function coverHTML(L, artSrc) {
   const T = L.bg ? { s: 199.5, n: 254.5, u: 266, f: 275, c: 280.5 } : { s: 195, n: 248.5, u: 261.5, f: 272, c: 278 };
-  return `<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>${CSS}
+  return `<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>${CSS}@page{size:216mm 303mm;margin:0}
   .cv{width:216mm;height:303mm;position:relative;overflow:hidden;font-family:Cairo;color:#fff}
   .cv img,.cv .art{position:absolute;inset:0;width:100%;height:100%}
   .t{position:absolute;left:0;right:0;text-align:center}
@@ -218,7 +218,7 @@ function coverHTML(L, artSrc) {
 function backHTML(L, artSrc, thumbs) {
   const G = L.bg ? { band: 120, pos: '8%', blurb: 117, tiles: 151, th: 193, thH: 46, lv: 244, ft: 262 } : { band: 95, pos: '58%', blurb: 76, tiles: 111, th: 157, thH: 68, lv: 236, ft: 256 };
   const names = L.names || ['المستوى الأول', 'المستوى الثاني', 'المستوى الثالث', 'المستوى الرابع'];
-  return `<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>${CSS}
+  return `<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>${CSS}@page{size:216mm 303mm;margin:0}
   .bk{width:216mm;height:303mm;position:relative;overflow:hidden;font-family:Cairo;color:#fff;background:linear-gradient(180deg,${L.panel} 0%,#05070d 100%)}
   .ab{position:absolute;left:0;right:0}
   </style></head><body><div class="bk">
@@ -284,5 +284,5 @@ async function renderCovers(LEVELS, out, prefix = 'level') {
   }
   await b.close();
 }
-module.exports = { renderCovers, art, landmark };
+module.exports = { renderCovers, art, landmark, LEVELS };
 if (require.main === module) renderCovers(LEVELS.filter(L => !process.argv[2] || process.argv[2].split(',').includes(String(L.n))), path.join(ROOT, 'output'));
