@@ -216,23 +216,24 @@ function coverHTML(L, artSrc) {
 }
 
 function backHTML(L, artSrc, thumbs) {
+  const G = L.bg ? { band: 120, pos: '8%', blurb: 117, tiles: 151, th: 193, thH: 46, lv: 244, ft: 262 } : { band: 95, pos: '58%', blurb: 76, tiles: 111, th: 157, thH: 68, lv: 236, ft: 256 };
   const names = L.names || ['المستوى الأول', 'المستوى الثاني', 'المستوى الثالث', 'المستوى الرابع'];
   return `<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>${CSS}
   .bk{width:216mm;height:303mm;position:relative;overflow:hidden;font-family:Cairo;color:#fff;background:linear-gradient(180deg,${L.panel} 0%,#05070d 100%)}
   .ab{position:absolute;left:0;right:0}
   </style></head><body><div class="bk">
-  <img src="${artSrc}" style="position:absolute;top:0;left:0;width:100%;height:95mm;object-fit:cover;object-position:50% ${L.bg ? '0%' : '58%'}">
-  <div class="ab" style="top:0;height:96mm;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.15) 45%,${L.panel} 100%)"></div>
-  <div class="ab" style="top:94mm;height:209mm;background:radial-gradient(ellipse at 50% 10%,${L.accent}33,transparent 60%)"></div>
-  <div class="ab" style="top:17mm;text-align:center"><span style="font-weight:900;font-size:40pt;text-shadow:0 1mm 3mm rgba(0,0,0,.6)">${L.title || 'أقرأ بثقة'}</span><br>
+  <img src="${artSrc}" style="position:absolute;top:0;left:0;width:100%;height:${G.band}mm;object-fit:cover;object-position:50% ${G.pos}">
+  <div class="ab" style="top:0;height:${G.band + 1}mm;background:${L.bg ? `linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 70%,${L.panel} 100%)` : `linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.15) 45%,${L.panel} 100%)`}"></div>
+  <div class="ab" style="top:${G.band - 1}mm;height:${303 - G.band + 1}mm;background:radial-gradient(ellipse at 50% 10%,${L.accent}33,transparent 60%)"></div>
+  <div class="ab" style="${L.bg ? 'top:14mm;right:12mm;left:auto;text-align:center;background:rgba(8,20,55,.55);border:.5mm solid #ffd54a;border-radius:6mm;padding:2mm 6mm 3mm' : 'top:17mm;text-align:center'}"><span style="font-weight:900;font-size:40pt;text-shadow:0 1mm 3mm rgba(0,0,0,.6)">${L.title || 'أقرأ بثقة'}</span><br>
     <span style="background:${L.accent};color:#111;font-weight:900;font-size:14pt;padding:.3mm 7mm;border-radius:3mm">${L.name}</span></div>
-  <div class="ab" style="top:76mm;margin:0 18mm;background:rgba(255,255,255,.96);color:#111;border-radius:6mm;padding:4mm 6mm;font-size:12.5pt;line-height:1.75;font-weight:600;text-align:center;border:1mm solid ${L.accent};box-shadow:0 2mm 5mm rgba(0,0,0,.4)">${L.blurb}</div>
-  <div class="ab" style="top:111mm;margin:0 18mm"><div style="text-align:center;font-weight:900;font-size:15pt;color:#ffd54a;margin-bottom:2mm">ماذا في هذا الكتاب؟</div>
+  <div class="ab" style="top:${G.blurb}mm;margin:0 18mm;background:rgba(255,255,255,.96);color:#111;border-radius:6mm;padding:4mm 6mm;font-size:12.5pt;line-height:1.75;font-weight:600;text-align:center;border:1mm solid ${L.accent};box-shadow:0 2mm 5mm rgba(0,0,0,.4)">${L.blurb}</div>
+  <div class="ab" style="top:${G.tiles}mm;margin:0 18mm"><div style="text-align:center;font-weight:900;font-size:15pt;color:#ffd54a;margin-bottom:2mm">ماذا في هذا الكتاب؟</div>
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2.4mm">${L.tiles.map((t, k) => `<div style="background:rgba(255,255,255,.1);border:.5mm solid ${L.accent};border-radius:4mm;padding:2mm 1.5mm;text-align:center;font-weight:800;font-size:10.5pt;line-height:1.3;display:flex;align-items:center;justify-content:center;gap:1.5mm;min-height:13mm"><span style="background:${L.accent};color:#111;border-radius:50%;width:6mm;height:6mm;display:inline-flex;align-items:center;justify-content:center;font-size:9pt;flex:none">${hd(k + 1)}</span>${t}</div>`).join('')}</div></div>
-  <div class="ab" style="top:157mm;height:72mm;display:flex;justify-content:center;gap:9mm">${thumbs.map((t, k) => `<img src="${t}" style="height:68mm;border:1.2mm solid #fff;border-radius:2mm;box-shadow:0 2mm 5mm rgba(0,0,0,.55);transform:rotate(${[-6, 0, 6][k]}deg) translateY(${[3, 0, 3][k]}mm)">`).join('')}</div>
-  <div class="ab" style="top:236mm;text-align:center"><div style="font-weight:800;font-size:11pt;color:#ffe9a8;margin-bottom:1.5mm">مستويات السلسلة</div>
+  <div class="ab" style="top:${G.th}mm;height:${G.thH + 4}mm;display:flex;justify-content:center;gap:9mm">${thumbs.map((t, k) => `<img src="${t}" style="height:${G.thH}mm;border:1.2mm solid #fff;border-radius:2mm;box-shadow:0 2mm 5mm rgba(0,0,0,.55);transform:rotate(${[-6, 0, 6][k]}deg) translateY(${[3, 0, 3][k]}mm)">`).join('')}</div>
+  <div class="ab" style="top:${G.lv}mm;text-align:center"><div style="font-weight:800;font-size:11pt;color:#ffe9a8;margin-bottom:1.5mm">مستويات السلسلة</div>
     <div style="display:inline-flex;gap:3mm">${names.map((nm, k) => `<span style="border:.6mm solid ${k + 1 === L.n ? L.accent : '#ffffff55'};background:${k + 1 === L.n ? L.accent : 'transparent'};color:${k + 1 === L.n ? '#111' : '#ddd'};font-weight:800;font-size:11pt;padding:.6mm 3.5mm;border-radius:4mm">${nm}</span>`).join('')}</div></div>
-  <div class="ab" style="top:256mm;margin:0 18mm;border:.6mm solid #ffd54a;border-radius:5mm;padding:2.6mm 4mm;text-align:center;background:rgba(0,0,0,.35)">
+  <div class="ab" style="top:${G.ft}mm;margin:0 18mm;border:.6mm solid #ffd54a;border-radius:5mm;padding:2.6mm 4mm;text-align:center;background:rgba(0,0,0,.35)">
     <div style="font-weight:900;font-size:15pt">مؤسسة وصال التعليمية</div>
     <div style="font-size:9pt;color:#e8e2d0;line-height:1.6">جميع الحقوق محفوظة · يُمنع النسخ أو التصوير أو إعادة الطبع دون إذن خطّي<br>هاتف: ${hd('07744482082')}</div></div>
   </div></body></html>`;
