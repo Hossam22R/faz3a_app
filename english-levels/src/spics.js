@@ -275,5 +275,5 @@ function avatar(who) {
   return `<svg class="pic" viewBox="${kid ? '52 18 96 96' : '56 8 88 88'}" preserveAspectRatio="xMidYMid meet">${person(m, { mood: 'smile' })}</svg>`;
 }
 // نسخة للتلوين: كلّ التعبئات بيضاء
-const spicLine = id => spicVec(id).replace(/fill="#(?!fff\b|FFF\b|2B2D42)[0-9A-Fa-f]{3,6}"/g, 'fill="#fff"');
+const spicLine = id => (!PEOPLE[id] && !COLORS[id] && !OBJ[id] && artOf(id)) ? artOf(id).replace('object-fit:contain', 'object-fit:contain;filter:grayscale(1) brightness(1.45) contrast(.55)') : spicVec(id).replace(/fill="#(?!fff\b|FFF\b|2B2D42)[0-9A-Fa-f]{3,6}"/g, 'fill="#fff"');
 module.exports = { MISSING, avatar, spicLine, spic, person, face, COLORS, INK, svg };
