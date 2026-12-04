@@ -229,14 +229,14 @@ const VB = '0 0 200 200';
 // إن وُجدت صورة عالية الدقّة في art/s1/<id>.png تحلّ محلّ الرسم البرمجيّ
 const fsM = require('fs'), pM = require('path');
 const ART = pM.join(__dirname, '../art/s1');
-const artOf = id => { const f = pM.join(ART, id + '.png'); return fsM.existsSync(f) ? `<img class="pic" style="width:100%;height:100%;object-fit:contain" src="data:image/png;base64,${fsM.readFileSync(f).toString('base64')}">` : null; };
+const artOf = id => { const w = pM.join(ART, id + '.webp'), f = pM.join(ART, id + '.png'); const [src, t] = fsM.existsSync(w) ? [w, 'webp'] : fsM.existsSync(f) ? [f, 'png'] : []; return src ? `<img class="pic" style="width:100%;height:100%;object-fit:contain" src="data:image/${t};base64,${fsM.readFileSync(src).toString('base64')}">` : null; };
 function spicVec(id) {
   if (PEOPLE[id]) return PEOPLE[id]();
   if (COLORS[id]) return svg(VB, crayon(COLORS[id]));
   if (OBJ[id]) return svg(VB, OBJ[id]());
   return basePic(id, 'pic', false);
 }
-const ALIAS = { boy: 'adam', kid: 'adam', hello: 'adam', stand: 'adam', girl: 'noor', goodbye: 'noor' };
+const ALIAS = { boy: 'adam', kid: 'adam', stand: 'adam', girl: 'noor', goodbye: 'noor-wave', head: 'happy' };
 function spic(id) {
   const a = artOf(id) || (ALIAS[id] && artOf(ALIAS[id])); if (a) return a;
   if (PEOPLE[id]) return PEOPLE[id]();
