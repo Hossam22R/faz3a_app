@@ -14,7 +14,7 @@ const LEVELS = [
   {
     n: 1, thumbs: [12, 34, 97], blurb: 'يتعلّم طفلك الحروف الثمانية والعشرين بالحركات الملوّنة، ويفرّق بين الحروف المتشابهة شكلاً وصوتاً، ويقيس سرعته بعدّاد القراءة، ويوسّع الجملة ويتكلّم بالفصحى ويعبّر من خياله، مع التلوين وكلمات القرآن الكريم.', tiles: ['الوعي الصوتيّ أوّلاً', 'الحركات بالألوان', 'دمج المقاطع', 'مخارج المتشابهات', 'عدّاد القراءة ومعاييره', 'توسيع الجملة والفصحى', 'التعبير من الخيال', 'ألعاب وقرآن وشهادة'], pages: 156, name: 'المستوى الأول', sub: 'أتعرّف الحروف وأقرؤها بالحركات القصيرة', sky: ['#0d2f4f', '#1f6f8b', '#ff9a4d', '#ffd98a'], sun: '#fff2c2',
     accent: '#ff8a1f', panel: '#10263a', glyphs: [['أ', 680, 820, 280], ['بَ', 1080, 700, 320], ['تُ', 1480, 820, 280], ['ثِ', 820, 1130, 190], ['نَ', 1340, 1130, 190]],
-    land: 'ziggurat', hero: 'LION', heroAt: [1080, 1530, 0.95], bg: 'art/covers/level1-bg.jpg', titlePt: 64, titleTop: 222,
+    land: 'ziggurat', hero: 'LION', heroAt: [1080, 1530, 0.95], bg: 'art/covers/level1-bg.jpg', titlePt: 64, titleTop: 223.5,
   },
   {
     n: 2, thumbs: [11, 13, 15], blurb: 'ينتقل طفلك من الحرف إلى الكلمة والجملة: المدود والسكون والتنوين والشدّة والتاء المربوطة واللام القمريّة والشمسيّة، بالحركات الملوّنة، مع عدّاد القراءة وتوسيع الجملة والكلام بالفصحى والتعبير من الخيال وسورة قصيرة في كلّ وحدة.', tiles: ['١٢ وحدة بالحركات الملوّنة', 'دمج المقاطع', 'التمييز بالسمع', 'عدّاد القراءة ولوحته', 'توسيع الجملة والفصحى', 'التعبير من الخيال', 'إملاء وقصص و١٢ سورة', 'معايير إتقان وشهادة'], pages: 104, name: 'المستوى الثاني', sub: 'أقرأ المدود والسكون والتنوين والشدّة', sky: ['#062f33', '#0f6f6a', '#36c19a', '#f3e9a6'], sun: '#fffbe0',
@@ -172,7 +172,7 @@ function art(L, back = false) {
 
 // اللوحة الداكنة والنصوص (متّجهة)
 function overlay(L) {
-  const OY = L.bg ? 2350 : 2290, OH = L.bg ? 270 : 340;
+  const OY = L.bg ? 2370 : 2290, OH = L.bg ? 250 : 340;
   const oct = (cx, cy, w, h, c) => {
     const k = 34;
     return `M${cx - w / 2 + k} ${cy - h / 2} H${cx + w / 2 - k} L${cx + w / 2} ${cy - h / 2 + k} V${cy + h / 2 - k} L${cx + w / 2 - k} ${cy + h / 2} H${cx - w / 2 + k} L${cx - w / 2} ${cy + h / 2 - k} V${cy - h / 2 + k}Z`;
@@ -190,7 +190,7 @@ function overlay(L) {
 }
 
 function coverHTML(L, artSrc) {
-  const T = L.bg ? { s: 207, n: 252, u: 263.5, f: 273, c: 279 } : { s: 195, n: 248.5, u: 261.5, f: 272, c: 278 };
+  const T = L.bg ? { s: 199.5, n: 254.5, u: 266, f: 275, c: 280.5 } : { s: 195, n: 248.5, u: 261.5, f: 272, c: 278 };
   return `<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>${CSS}
   .cv{width:216mm;height:303mm;position:relative;overflow:hidden;font-family:Cairo;color:#fff}
   .cv img,.cv .art{position:absolute;inset:0;width:100%;height:100%}
@@ -206,7 +206,7 @@ function coverHTML(L, artSrc) {
     <div style="font-size:13.5pt;font-weight:900">${bd[1]}</div>
     <div style="font-size:11pt;font-weight:900;background:${L.accent};border-radius:3mm;margin:1mm 3mm">${bd[2]}</div>
     <div style="font-size:8.5pt;font-weight:800">${bd[3]}</div>`; })()}</div>
-  <div class="t" style="top:${T.s}mm"><span style="border:.5mm solid #ffd54a;color:#ffe9a8;border-radius:5mm;padding:.5mm 6mm;font-weight:700;font-size:12pt">${L.series || 'سلسلة علاج الضعف القرائي'}</span></div>
+  <div class="t" style="top:${T.s}mm"><span style="border:.5mm solid #ffd54a;color:#ffe9a8;border-radius:5mm;padding:.5mm 6mm;font-weight:700;font-size:12pt${L.bg ? ';background:rgba(8,20,55,.82);box-shadow:0 1mm 3mm rgba(0,0,0,.5)' : ''}">${L.series || 'سلسلة علاج الضعف القرائي'}</span></div>
   <div class="t" style="top:${L.titleTop || 205.5}mm;font-weight:900;font-size:${L.titlePt || 74}pt;line-height:1.1;text-shadow:0 1.2mm 2.5mm rgba(0,0,0,.45)">${L.title || 'أقرأ بثقة'}</div>
   <div class="t" style="top:${T.n}mm"><span style="background:${L.accent};color:#111;font-weight:900;font-size:19pt;padding:.4mm 9mm;border-radius:3mm;box-shadow:0 1mm 0 #00000055">${L.name}</span></div>
   <div class="t" style="top:${T.u}mm;font-weight:700;font-size:15pt;color:#ffe9a8">${L.sub}</div>
