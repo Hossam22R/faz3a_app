@@ -12,7 +12,7 @@
 | 6 | Technology | present perfect: just / already / yet | F |
 | 7 | Helping Others | will for offers and promises | G |
 | 8 | From Farm to Table | present passive: is grown / are made | H |
-| 9 | Media and News | reported speech: said that… | I |
+| 9 | Media and News | news questions: Who / What / When / Where / Why? | I |
 | 10 | Travel | first conditional: If…, I will… | J |
 | 11 | Big Sports Events | as … as / not as … as | K |
 | 12 | Feelings and Opinions | I think… because… / so | صور جاهزة (المحطّة ٣) |
@@ -107,7 +107,7 @@ Items: 1 a red tractor, 2 a combine harvester, 3 a wooden beehive with bees, 4 a
 ```
 الملفّات: `tractor` · `harvester` · `beehive` · `wheat` · `dates` · `milkcan` · `greenhouse` · `olives` · `cotton`
 
-### I. وسائل الإعلام والأخبار (said that)
+### I. وسائل الإعلام والأخبار (Wh- questions)
 
 ```
 Sheet for a children's English textbook. Soft 3D cartoon render, smooth rounded shapes, soft studio lighting, bright friendly colours.
