@@ -8,6 +8,9 @@ const RK = path.join(__dirname, '../arabic-reading-levels/src/');
 const { CSS } = require(RK + 'common');
 const { NK, cw, P2 } = require(RK + 'rkit');
 const { artCSS } = require(RK + 'pics');
+const { mapSVG, CITY } = require('./map');
+const bank = (names, c) => `<div style="display:grid;grid-template-columns:repeat(${names.length > 4 ? 2 : 1},auto);gap:8px">${names.map(n => `<span class="ch" style="border-color:${c};font-size:28px;font-weight:800;padding:0 14px">${n} ⟵ <span class="bx" style="width:40px;height:36px;border-color:${c}"></span></span>`).join('')}</div>`;
+const mapTask = (q, svg, names, c) => [q, `<div class="pr" style="gap:30px">${svg}${bank(names, c)}</div>`];
 
 const C = (t, pt = 40) => NK(cw(t), pt);
 const chip = (t, c, pt = 40) => `<span class="ch" style="border-color:${c}">${NK(cw(t), pt)}</span>`;
@@ -61,19 +64,22 @@ const SAT = [
     play: ['أكتبُ ( ش ) تحتَ الشمسيّة و( ق ) تحتَ القمريّة', `<div class="wrap">${['السَّمَكُ', 'الْكِتَابُ', 'الشَّجَرَةُ', 'الْأَرْنَبُ', 'الدَّرْسُ'].map(s => `<span style="display:inline-flex;flex-direction:column;align-items:center;gap:4px">${opt(s, 34)}<span class="bx" style="width:48px;height:44px;border-color:#2563EB"></span></span>`).join('')}</div>`],
     write: ['أكتبُ في دفتري:', C('الشَّمْسُ وَالْقَمَرُ فِي السَّمَاءِ.', 40)],
     math: ['أحسبُ:', mth(`٧٢ − ٣٨ = ${box}<span class="sp"></span>٦ × ٧ = ${box}`)],
-    pyr: ['الْقَمَرُ', 4] },
+    pyr: ['الْقَمَرُ', 4],
+    map: mapTask('أرسمُ خريطةَ العراق في دفتري، وأكتبُ رقمَ كلِّ محافظة', mapSVG({ box: [38.6, 29, 48.8, 37.5], show: ['iraq'], dots: [[...CITY['بغداد'], '١'], [...CITY['كربلاء'], '٢'], [...CITY['البصرة'], '٣']] }), ['كربلاء', 'البصرة', 'بغداد'], '#2563EB') },
   { n: 5, name: 'الصفّ الخامس', c: '#9333EA', l: '#F5EDFF', skill: 'الألفُ في آخرِ الكلمة: ممدودةٌ ( ا ) ومقصورةٌ ( ى )',
     read: `<div class="txt">${C('مَشَى مُصْطَفَى إِلَى الْمَدْرَسَةِ مَعَ أَخِيهِ. رَأَى الْعَلَمَ يَعْلُو فِي السَّمَاءِ، فَدَعَا اللهَ أَنْ يَحْفَظَ الْعِرَاقَ، ثُمَّ جَرَى إِلَى صَفِّهِ.', 31)}</div>`,
     play: ['أُكملُ بـ ( ا ) أو ( ى )', `<div class="wrap">${['مَشَـ', 'دَعَـ', 'بَكَـ', 'عَصَـ', 'مُسْتَشْفَـ'].map(s => `<span class="ch" style="border-color:#9333EA">${C(s, 34)}<span class="bx" style="width:42px;height:42px;vertical-align:middle;margin-right:4px"></span></span>`).join('')}</div>`],
     write: ['أكتبُ في دفتري:', C('مَشَى مُصْطَفَى إِلَى الْمَدْرَسَةِ.', 40)],
     math: ['مسألة بخطوتين:', `<div class="mq">وزّعت المعلّمةُ ٢٤ قلماً على ٦ تلاميذ بالتساوي، ثمّ أعطت كلَّ تلميذٍ قلمينِ آخرين. كم قلماً معَ كلِّ تلميذ؟ ${box}</div>`],
-    pyr: ['مَدْرَسَةٌ', 5] },
+    pyr: ['مَدْرَسَةٌ', 5],
+    map: mapTask('أرسمُ العراقَ وجيرانَه في دفتري، وأكتبُ رقمَ كلِّ دولة', mapSVG({ box: [35.5, 27.5, 51.5, 39.6], show: ['saudi', 'iran', 'turkey', 'syria', 'jordan', 'kuwait', 'iraq'], tags: [[38.7, 40.5, '١'], [35.2, 38.6, '٢'], [31.0, 37.2, '٣'], [28.8, 42.8, '٤'], [28.95, 47.75, '٥'], [33.0, 49.6, '٦']], h: 315 }), ['إيران', 'سوريا', 'الكويت', 'تركيا', 'السعوديّة', 'الأردن'], '#9333EA') },
   { n: 6, name: 'الصفّ السادس', c: '#DB2777', l: '#FFEDF5', skill: 'الهمزةُ المتطرّفة + الفهمُ (أين؟ متى؟ لماذا؟)',
     read: `<div class="txt">${C('فِي الْمَسَاءِ، جَلَسَتْ زَيْنَبُ عَلَى شَاطِئِ النَّهْرِ. كَانَ الْهَوَاءُ دَافِئًا، وَالسَّمَاءُ صَافِيَةً. قَرَأَتْ قِصَّةً جَمِيلَةً حَتَّى جَاءَ أَبُوهَا، فَعَادَا إِلَى الْبَيْتِ قَبْلَ الْعِشَاءِ.', 30)}</div>`,
     play: ['أستخرجُ ٣ كلماتٍ آخرُها همزة، وأكتبُ: على السطر أم على الياء؟', `<div class="wrap">${box.replace('bx', 'bx wd')}${box.replace('bx', 'bx wd')}${box.replace('bx', 'bx wd')}</div>`],
     write: ['أُجيبُ في دفتري بجملٍ تامّة:', C('أَيْنَ جَلَسَتْ زَيْنَبُ؟ وَمَتَى؟ وَلِمَاذَا عَادَتْ؟', 36)],
     math: ['مسألة بخطوتين:', `<div class="mq">معَ سارةَ ٥٠٠٠ دينار، اشترت كتابينِ سعرُ الواحدِ ١٧٥٠ ديناراً. كم بقيَ معها؟ ${box}</div>`],
-    pyr: ['مَدِينَةٌ', 5] },
+    pyr: ['مَدِينَةٌ', 5],
+    map: mapTask('أكتبُ رقمَ كلِّ محافظة، وأرسمُ رمزَ النفطِ عند حقولِ كركوك', mapSVG({ box: [38.6, 29, 48.8, 37.5], show: ['iraq'], r: 14, h: 320, oil: CITY['كركوك'], dots: [['نينوى', '١'], ['أربيل', '٢'], ['كركوك', '٣'], ['الأنبار', '٤'], ['بغداد', '٥'], ['كربلاء', '٦'], ['ميسان', '٧'], ['البصرة', '٨']].map(([c, n]) => [...CITY[c], n]) }), ['بغداد', 'البصرة', 'أربيل', 'كربلاء', 'نينوى', 'ميسان', 'الأنبار', 'كركوك'], '#DB2777') },
 ];
 // اختيار اليوم: node daily-cards/cards.js sat (الافتراضيّ آخر يوم)
 const DAYS = { fri: { name: 'واجبُ يومِ الجمعة', G: FRI }, sat: { name: 'واجبُ يومِ السبت', G: SAT } };
@@ -86,8 +92,9 @@ const TASKS = [
   ['أكتبُ في دفتري', 'write', 'M-12 14 l4 -12 l16 -16 l8 8 l-16 16z M-8 2 l8 8'],
   ['رياضيات', 'math', 'M-12 0 h24 M0 -12 v24'],
   ['الجملةُ الهرميّة', 'pyr', 'M0 -15 L15 13 H-15Z M-8 3 H8 M-4 -5 H4'],
+  ['خريطتي', 'map', 'M-15 -11 L-5 -15 L5 -11 L15 -15 V11 L5 15 L-5 11 L-15 15Z M-5 -15 V11 M5 -11 V15'],
 ];
-const AR = ['١', '٢', '٣', '٤', '٥'];
+const AR = ['١', '٢', '٣', '٤', '٥', '٦'];
 // الهرم: الكلمة في القمّة، ثمّ أسطر تتّسع، يزيد التلميذ كلمة أو أكثر في كلّ سطر
 const pyramid = ([w, n]) => `<div class="py">${C(w, 40)}${Array.from({ length: n - 1 }, (_, k) => `<span class="pl" style="width:${34 + (k + 1) * 60 / (n - 1)}%"></span>`).join('')}</div>`;
 
@@ -95,26 +102,26 @@ function card(g) {
   const sec = ([t, key, icon], k) => {
     const v = key === 'pyr' ? ['أزيدُ كلمةً في كلِّ سطرٍ حتّى تصيرَ جملة', pyramid(g.pyr)] : g[key];
     const [head, body] = Array.isArray(v) ? v : [null, v];
-    const c = key === 'math' ? '#0F766E' : key === 'pyr' ? '#B45309' : g.c;
-    const fl = { read: 1.45, play: 1.15, write: 0.85, math: 0.95, pyr: 1.65 }[key];
-    return `<div class="tk" style="border-color:${c};flex:${fl}">
+    const c = key === 'math' ? '#0F766E' : key === 'pyr' ? '#B45309' : key === 'map' ? '#15803D' : g.c;
+    const fl = { read: 1.45, play: 1.15, write: 0.85, math: 0.95, pyr: 1.65, map: 2.1 }[key];
+    return `<div class="tk" style="border-color:${c};flex:${key === 'map' ? 'none' : fl}">
       <div class="th" style="background:${c}"><svg viewBox="-20 -20 40 40" width="34" height="34"><path d="${icon}" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>${AR[k]}. ${t}</b>${head ? `<span class="hq">${head}</span>` : ''}</div>
       <div class="bd">${body}</div></div>`;
   };
-  return `<div class="card" style="--c:${g.c};--l:${g.l}">
+  return `<div class="card" style="--c:${g.c};--l:${g.l};height:${g.map ? 1920 : g.pyr ? 1620 : 1350}px">
     <div class="top">
       <div class="st"><svg viewBox="-50 -50 100 100" width="86" height="86"><path d="M0-44 L12-14 44-12 19 8 27 40 0 22 -27 40 -19 8 -44-12 -12-14Z" fill="#FFD23F" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><circle cx="-9" cy="2" r="4" fill="#3b2a00"/><circle cx="9" cy="2" r="4" fill="#3b2a00"/><path d="M-9 13 q9 8 18 0" stroke="#3b2a00" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></div>
       <div><div class="gt">نجومُ البراعم</div><div class="dt">${DAY.name} · عشرُ دقائقَ من المتعة</div></div>
       <div class="gr">${g.name}</div>
     </div>
     <div class="sk"><svg viewBox="-20 -20 40 40" width="38" height="38"><circle r="16" fill="none" stroke="var(--c)" stroke-width="3.5"/><circle r="9" fill="none" stroke="var(--c)" stroke-width="3.5"/><circle r="3" fill="var(--c)"/></svg><b>مهارةُ اليوم:</b> ${g.skill}</div>
-    ${TASKS.filter(t => t[1] !== 'pyr' || g.pyr).map(sec).join('')}
+    ${TASKS.filter(t => !['pyr', 'map'].includes(t[1]) || g[t[1]]).map(sec).join('')}
     <div class="ft"><b>أُرسلُ إلى الكروب:</b> تسجيلاً صوتيّاً لقراءتي + صورةَ دفتري ⟵ وأربحُ <span style="color:#F59E0B">★</span> نجمةَ اليوم</div>
   </div>`;
 }
 
 (async () => {
-  const H = G[0].pyr ? 1620 : 1350;
+  const H = G.some(g => g.map) ? 1920 : G[0].pyr ? 1620 : 1350;
   const cards = G.map(card); // استدعاء الصور قبل artCSS كي تُضمَّن
   const html = `<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>${CSS}${artCSS()}
   body{margin:0;font-family:Cairo}
@@ -145,7 +152,7 @@ function card(g) {
   .mt .sp{width:60px}
   .mq{font-size:31px;font-weight:700;color:#0f172a;text-align:center;line-height:1.6}
 .py{display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;padding-bottom:12px}
-  .pl{display:block;height:29px;flex:none;border-bottom:4px dashed #B45309}
+  .pl{display:block;height:26px;flex:none;border-bottom:4px dashed #B45309}
   .ft{background:#1E293B;color:#fff;border-radius:26px;padding:12px 24px;font-size:27px;text-align:center;font-weight:600}
   </style></head><body>${cards.join('')}</body></html>`;
   const out = path.join(__dirname, 'out');
