@@ -228,7 +228,7 @@ function faceCard(m) { return svg('0 0 200 200', c(100, 104, 80, SK.a, 4) + p('M
 const VB = '0 0 200 200';
 // إن وُجدت صورة عالية الدقّة في art/s1/<id>.png تحلّ محلّ الرسم البرمجيّ
 const fsM = require('fs'), pM = require('path');
-const ARTS = ['s1', 's2', 's3'].map(d => pM.join(__dirname, '../art', d));
+const ARTS = ['s1', 's2', 's3', 's4'].map(d => pM.join(__dirname, '../art', d));
 const artFile = id => { for (const A of ARTS) for (const t of ['webp', 'png']) { const f = pM.join(A, id + '.' + t); if (fsM.existsSync(f)) return [f, t]; } return []; };
 const artOf = id => { const [src, t] = artFile(id); return src ? `<img class="pic" style="width:100%;height:100%;object-fit:contain" src="data:image/${t};base64,${fsM.readFileSync(src).toString('base64')}">` : null; };
 function spicVec(id) {
