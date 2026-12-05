@@ -34,7 +34,7 @@ const card = `<div class="card">
     <div class="tb">${['أ', 'ؤ', 'ئ', 'ء'].map(k => `<div><b>${k}</b><span></span></div>`).join('')}</div>`, c, 1.65)}
   ${sec('٢', 'أُكملُ بالهمزةِ المناسبة: أ / ؤ / ئ / ء', `<div class="g4">${FILL.map(w => `<span class="ch">${C(w, 28)}${bx(46)}</span>`).join('')}</div>`)}
   ${sec('٣', 'أكتشفُ الخطأ وأكتبُ الكلمةَ صحيحة', `<div class="g2">${FIX.map(([, s]) => `<div class="fx">${C(s, 25)}<span class="ar">⟵</span>${ln(170)}</div>`).join('')}</div>`)}
-  ${sec('٤', 'أكتبُ في دفتري جملةً مفيدةً بكلِّ كلمة', `<div class="wrap">${MAKE.map(w => `<span class="ch" style="border-color:#0F766E">${C(w, 28)}</span>`).join('')}</div>${ln(880)}${ln(880)}`, '#0F766E', .9)}
+  ${sec('٤', 'أكتبُ في دفتري جملةً مفيدةً بكلِّ كلمة', `<div class="wrap">${MAKE.map(w => `<span class="ch" style="border-color:#0F766E">${C(w, 28)}</span>`).join('')}</div>${ln(880)}`, '#0F766E', .9)}
   ${sec('٥', 'تحدٍّ: أكتبُ من ذاكرتي ٥ كلماتٍ آخرُها همزة، وأضعُ تحتَ كلٍّ منها حركةَ ما قبلَها', `<div class="g5">${Array.from({ length: 5 }, () => bx(150)).join('')}</div>`, '#B45309', .6)}
   <div class="ft"><b>أُرسلُ إلى الكروب:</b> صورةَ دفتري ⟵ وأربحُ <span style="color:#F59E0B">★★</span> نجمتينِ للتمرينِ الطويل</div>
 </div>`;
