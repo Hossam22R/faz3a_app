@@ -1,6 +1,6 @@
 // بطاقات «واجب اليوم» لكروب نجوم البراعم: بطاقة لكلّ صفّ (٢–٦)، مقاس صورة هاتف ١٠٨٠×١٣٥٠
 // كلّ بطاقة: مهارة اليوم + أقرأ + ألعب وأفكّر + أكتب + رياضيات
-// التشغيل: node daily-cards/cards.js  → daily-cards/out/{DAY.id}-grade{n}.png
+// التشغيل: node daily-cards/cards.js [fri|sat]  → daily-cards/out/{DAY.id}-grade{n}.png
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
@@ -9,7 +9,6 @@ const { CSS } = require(RK + 'common');
 const { NK, cw, P2 } = require(RK + 'rkit');
 const { artCSS } = require(RK + 'pics');
 
-const DAY = { id: 'fri', name: 'واجبُ يومِ الجمعة' };
 const C = (t, pt = 40) => NK(cw(t), pt);
 const chip = (t, c, pt = 40) => `<span class="ch" style="border-color:${c}">${NK(cw(t), pt)}</span>`;
 const opt = (t, pt = 42) => `<span class="op">${NK(t, pt)}</span>`;
@@ -17,7 +16,7 @@ const box = '<span class="bx"></span>';
 const mth = t => `<div class="mt">${t}</div>`;
 const apples = k => `<span style="display:inline-flex;gap:2px">${Array.from({ length: k }, () => `<span style="width:58px;height:58px;display:inline-block">${P2('apple')}</span>`).join('')}</span>`;
 
-const G = [
+const FRI = [
   { n: 2, name: 'الصفّ الثاني', c: '#F97316', l: '#FFF1E6', skill: 'الحركاتُ الثلاث: الفتحة والضمّة والكسرة',
     read: `<div class="wrap">${['مَ', 'مُ', 'مِ', 'سَ', 'سُ', 'سِ'].map(s => chip(s, '#F97316', 42)).join('')}${['سَمَكٌ', 'قَلَمٌ'].map(s => chip(s, '#F97316', 40)).join('')}</div>`,
     play: ['ما أوّلُ حرفٍ في اسمِ الصورة؟ أضعُ حولَه دائرة', `<div class="pr"><div class="im">${P2('fish')}</div><div class="wrap">${['ص', 'س', 'ش'].map(s => opt(s)).join('')}</div></div>`],
@@ -44,6 +43,37 @@ const G = [
     write: ['أُجيبُ في دفتري بجملتين:', C('لِمَاذَا نُحِبُّ النَّخْلَةَ؟', 40)],
     math: ['مسألة:', `<div class="mq">اشترت سارةُ ٣ دفاترَ، سعرُ الدفترِ ٢٥٠ ديناراً. كم دفعت؟ ${box}</div>`] },
 ];
+const SAT = [
+  { n: 2, name: 'الصفّ الثاني', c: '#F97316', l: '#FFF1E6', skill: 'السكون ( ْ ): الحرفُ الساكنُ يُقرأُ بلا حركة',
+    read: `<div class="wrap">${['مِنْ', 'عَنْ', 'قُمْ', 'لَمْ'].map(s => chip(s, '#F97316', 42)).join('')}${['شَمْسٌ', 'كَلْبٌ'].map(s => chip(s, '#F97316', 40)).join('')}</div>`,
+    play: ['أضعُ دائرةً حولَ الكلمةِ التي فيها سكون', `<div class="pr"><div class="im">${P2('sun')}</div><div class="wrap">${['شَمْسٌ', 'قَلَمٌ', 'بَابٌ'].map(s => opt(s, 40)).join('')}</div></div>`],
+    write: ['أكتبُ في دفتري ٣ مرّات:', C('شَمْسٌ', 44)],
+    math: ['أعدُّ وأطرح:', mth(`${apples(5)} − ${apples(2)} = ${box}`)] },
+  { n: 3, name: 'الصفّ الثالث', c: '#16A34A', l: '#EAFBF0', skill: 'التنوين ( ـً ـٌ ـٍ ): نونٌ نسمعُها ولا نكتبُها',
+    read: `<div class="wrap">${['بَابٌ', 'بَابًا', 'بَابٍ', 'قِطٌّ', 'وَرْدَةٌ'].map(s => chip(s, '#16A34A', 40)).join('')}${chip('رَأَيْتُ أَسَدًا كَبِيرًا.', '#16A34A', 40)}</div>`,
+    play: ['أختارُ الكلمةَ الصحيحة: هٰذَا ...', `<div class="pr"><div class="im" style="width:140px;height:140px">${P2('lion')}</div><div class="wrap">${['أَسَدٌ', 'أَسَدًا', 'أَسَدٍ'].map(s => opt(s, 40)).join('')}</div></div>`],
+    write: ['أكتبُ الجملةَ في دفتري مرّتين:', C('رَأَيْتُ أَسَدًا كَبِيرًا.', 42)],
+    math: ['أحسبُ:', mth(`٢٠ − ٧ = ${box}<span class="sp"></span>١٣ + ٦ = ${box}`)] },
+  { n: 4, name: 'الصفّ الرابع', c: '#2563EB', l: '#EAF1FF', skill: 'اللامُ الشمسيّة ( لا تُلفظ ) والقمريّة ( تُلفظ )',
+    read: `<div class="wrap">${['الشَّمْسُ', 'النَّمِرُ', 'الدُّبُّ', 'الْقَمَرُ', 'الْبَابُ', 'الْفِيلُ'].map(s => chip(s, '#2563EB', 38)).join('')}${chip('الْقَمَرُ جَمِيلٌ فِي اللَّيْلِ.', '#2563EB', 36)}</div>`,
+    play: ['أضعُ دائرةً حولَ الكلماتِ ذاتِ اللامِ الشمسيّة', `<div class="pr"><div class="im" style="width:120px;height:120px">${P2('moon')}</div><div class="wrap">${['السَّمَكُ', 'الْكِتَابُ', 'الشَّجَرَةُ', 'الْأَرْنَبُ'].map(s => opt(s, 38)).join('')}</div></div>`],
+    write: ['أكتبُ في دفتري:', C('الشَّمْسُ وَالْقَمَرُ فِي السَّمَاءِ.', 40)],
+    math: ['أحسبُ:', mth(`٥٨ − ٢٣ = ${box}<span class="sp"></span>٣ × ٤ = ${box}`)] },
+  { n: 5, name: 'الصفّ الخامس', c: '#9333EA', l: '#F5EDFF', skill: 'الألفُ في آخرِ الكلمة: ممدودةٌ ( ا ) ومقصورةٌ ( ى )',
+    read: `<div class="txt">${C('مَشَى مُصْطَفَى إِلَى الْمَدْرَسَةِ مَعَ أَخِيهِ. رَأَى الْعَلَمَ يَعْلُو فِي السَّمَاءِ، فَدَعَا اللهَ أَنْ يَحْفَظَ الْعِرَاقَ.', 32)}</div>`,
+    play: ['أُكملُ بـ ( ا ) أو ( ى )', `<div class="wrap">${['مَشَـ', 'دَعَـ', 'بَكَـ', 'سَمَـ'].map(s => `<span class="ch" style="border-color:#9333EA">${C(s, 38)}<span class="bx" style="width:44px;height:44px;vertical-align:middle;margin-right:4px"></span></span>`).join('')}</div>`],
+    write: ['أكتبُ في دفتري:', C('مَشَى مُصْطَفَى إِلَى الْمَدْرَسَةِ.', 40)],
+    math: ['مسألة:', `<div class="mq">وزّعت المعلّمةُ ٢٤ قلماً على ٦ تلاميذ بالتساوي. كم قلماً لكلِّ تلميذ؟ ${box}</div>`] },
+  { n: 6, name: 'الصفّ السادس', c: '#DB2777', l: '#FFEDF5', skill: 'الهمزةُ المتطرّفة + الفهمُ (أين؟ ومتى؟)',
+    read: `<div class="txt">${C('فِي الْمَسَاءِ، جَلَسَتْ زَيْنَبُ عَلَى شَاطِئِ النَّهْرِ. كَانَ الْهَوَاءُ دَافِئًا، وَالسَّمَاءُ صَافِيَةً. قَرَأَتْ قِصَّةً جَمِيلَةً حَتَّى جَاءَ أَبُوهَا.', 31)}</div>`,
+    play: ['أستخرجُ من النصّ كلمتينِ آخرُهما همزة', `<div class="wrap">${box.replace('bx', 'bx wd')}${box.replace('bx', 'bx wd')}</div>`],
+    write: ['أُجيبُ في دفتري بجملتين:', C('أَيْنَ جَلَسَتْ زَيْنَبُ؟ وَمَتَى؟', 40)],
+    math: ['مسألة:', `<div class="mq">معَ سارةَ ٥٠٠٠ دينار، اشترت كتاباً بـ ٣٥٠٠ دينار. كم بقيَ معها؟ ${box}</div>`] },
+];
+// اختيار اليوم: node daily-cards/cards.js sat (الافتراضيّ آخر يوم)
+const DAYS = { fri: { name: 'واجبُ يومِ الجمعة', G: FRI }, sat: { name: 'واجبُ يومِ السبت', G: SAT } };
+const DAY = { id: process.argv[2] || 'sat', ...DAYS[process.argv[2] || 'sat'] };
+const G = DAY.G;
 
 const TASKS = [
   ['أقرأُ بصوتٍ عالٍ', 'read', 'M-14 -6 h8 l10 -10 v32 l-10 -10 h-8z M10 -8 q8 8 0 16 M16 -14 q14 14 0 28'],
