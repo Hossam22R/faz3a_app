@@ -45,30 +45,35 @@ const FRI = [
 ];
 const SAT = [
   { n: 2, name: 'الصفّ الثاني', c: '#F97316', l: '#FFF1E6', skill: 'السكون ( ْ ): الحرفُ الساكنُ يُقرأُ بلا حركة',
-    read: `<div class="wrap">${['مِنْ', 'عَنْ', 'قُمْ', 'لَمْ'].map(s => chip(s, '#F97316', 42)).join('')}${['شَمْسٌ', 'كَلْبٌ'].map(s => chip(s, '#F97316', 40)).join('')}</div>`,
-    play: ['أضعُ دائرةً حولَ الكلمةِ التي فيها سكون', `<div class="pr"><div class="im">${P2('sun')}</div><div class="wrap">${['شَمْسٌ', 'قَلَمٌ', 'بَابٌ'].map(s => opt(s, 40)).join('')}</div></div>`],
-    write: ['أكتبُ في دفتري ٣ مرّات:', C('شَمْسٌ', 44)],
-    math: ['أعدُّ وأطرح:', mth(`${apples(5)} − ${apples(2)} = ${box}`)] },
+    read: `<div class="wrap">${['مِنْ', 'عَنْ', 'قُمْ', 'شَمْسٌ', 'كَلْبٌ', 'بَحْرٌ'].map(s => chip(s, '#F97316', 40)).join('')}${chip('فِي الْبَحْرِ سَمَكٌ كَثِيرٌ.', '#F97316', 38)}</div>`,
+    play: ['أضعُ دائرةً حولَ كلِّ كلمةٍ فيها سكون (٣ كلمات)', `<div class="pr"><div class="im" style="width:120px;height:120px">${P2('sun')}</div><div class="wrap">${['شَمْسٌ', 'قَلَمٌ', 'كَلْبٌ', 'بَابٌ', 'مِنْ'].map(s => opt(s, 38)).join('')}</div></div>`],
+    write: ['أكتبُ في دفتري ٣ مرّات:', C('فِي الْبَحْرِ سَمَكٌ.', 42)],
+    math: ['أحسبُ:', mth(`${apples(6)} − ${apples(4)} = ${box}`)],
+    pyr: ['بَحْرٌ', 3] },
   { n: 3, name: 'الصفّ الثالث', c: '#16A34A', l: '#EAFBF0', skill: 'التنوين ( ـً ـٌ ـٍ ): نونٌ نسمعُها ولا نكتبُها',
-    read: `<div class="wrap">${['بَابٌ', 'بَابًا', 'بَابٍ', 'قِطٌّ', 'وَرْدَةٌ'].map(s => chip(s, '#16A34A', 40)).join('')}${chip('رَأَيْتُ أَسَدًا كَبِيرًا.', '#16A34A', 40)}</div>`,
-    play: ['أختارُ الكلمةَ الصحيحة: هٰذَا ...', `<div class="pr"><div class="im" style="width:140px;height:140px">${P2('lion')}</div><div class="wrap">${['أَسَدٌ', 'أَسَدًا', 'أَسَدٍ'].map(s => opt(s, 40)).join('')}</div></div>`],
+    read: `<div class="wrap">${['بَابٌ', 'بَابًا', 'بَابٍ', 'قِطٌّ', 'وَرْدَةٌ'].map(s => chip(s, '#16A34A', 38)).join('')}${chip('رَأَيْتُ أَسَدًا كَبِيرًا فِي حَدِيقَةٍ وَاسِعَةٍ.', '#16A34A', 36)}</div>`,
+    play: ['أختارُ الكلمةَ الصحيحةَ لكلِّ جملة', `<div class="pr"><div class="im" style="width:90px;height:90px">${P2('lion')}</div><div style="display:flex;flex-direction:column;gap:4px">${[['هٰذَا', ''], ['رَأَيْتُ', '']].map(([w]) => `<div class="wrap" style="gap:8px">${C(w, 32)}${['أَسَدٌ', 'أَسَدًا', 'أَسَدٍ'].map(s => opt(s, 30)).join('')}</div>`).join('')}</div></div>`],
     write: ['أكتبُ الجملةَ في دفتري مرّتين:', C('رَأَيْتُ أَسَدًا كَبِيرًا.', 42)],
-    math: ['أحسبُ:', mth(`٢٠ − ٧ = ${box}<span class="sp"></span>١٣ + ٦ = ${box}`)] },
+    math: ['أحسبُ:', mth(`٣٢ − ١٥ = ${box}<span class="sp"></span>٤٧ + ٢٦ = ${box}`)],
+    pyr: ['أَسَدٌ', 4] },
   { n: 4, name: 'الصفّ الرابع', c: '#2563EB', l: '#EAF1FF', skill: 'اللامُ الشمسيّة ( لا تُلفظ ) والقمريّة ( تُلفظ )',
-    read: `<div class="wrap">${['الشَّمْسُ', 'النَّمِرُ', 'الدُّبُّ', 'الْقَمَرُ', 'الْبَابُ', 'الْفِيلُ'].map(s => chip(s, '#2563EB', 38)).join('')}${chip('الْقَمَرُ جَمِيلٌ فِي اللَّيْلِ.', '#2563EB', 36)}</div>`,
-    play: ['أضعُ دائرةً حولَ الكلماتِ ذاتِ اللامِ الشمسيّة', `<div class="pr"><div class="im" style="width:120px;height:120px">${P2('moon')}</div><div class="wrap">${['السَّمَكُ', 'الْكِتَابُ', 'الشَّجَرَةُ', 'الْأَرْنَبُ'].map(s => opt(s, 38)).join('')}</div></div>`],
+    read: `<div class="wrap">${['الشَّمْسُ', 'النَّمِرُ', 'الدُّبُّ', 'الْقَمَرُ', 'الْبَابُ', 'الْفِيلُ'].map(s => chip(s, '#2563EB', 36)).join('')}${chip('ذَهَبَ الطِّفْلُ إِلَى السُّوقِ مَعَ الْأَبِ فِي الصَّبَاحِ.', '#2563EB', 34)}</div>`,
+    play: ['أكتبُ ( ش ) تحتَ الشمسيّة و( ق ) تحتَ القمريّة', `<div class="wrap">${['السَّمَكُ', 'الْكِتَابُ', 'الشَّجَرَةُ', 'الْأَرْنَبُ', 'الدَّرْسُ'].map(s => `<span style="display:inline-flex;flex-direction:column;align-items:center;gap:4px">${opt(s, 34)}<span class="bx" style="width:48px;height:44px;border-color:#2563EB"></span></span>`).join('')}</div>`],
     write: ['أكتبُ في دفتري:', C('الشَّمْسُ وَالْقَمَرُ فِي السَّمَاءِ.', 40)],
-    math: ['أحسبُ:', mth(`٥٨ − ٢٣ = ${box}<span class="sp"></span>٣ × ٤ = ${box}`)] },
+    math: ['أحسبُ:', mth(`٧٢ − ٣٨ = ${box}<span class="sp"></span>٦ × ٧ = ${box}`)],
+    pyr: ['الْقَمَرُ', 4] },
   { n: 5, name: 'الصفّ الخامس', c: '#9333EA', l: '#F5EDFF', skill: 'الألفُ في آخرِ الكلمة: ممدودةٌ ( ا ) ومقصورةٌ ( ى )',
-    read: `<div class="txt">${C('مَشَى مُصْطَفَى إِلَى الْمَدْرَسَةِ مَعَ أَخِيهِ. رَأَى الْعَلَمَ يَعْلُو فِي السَّمَاءِ، فَدَعَا اللهَ أَنْ يَحْفَظَ الْعِرَاقَ.', 32)}</div>`,
-    play: ['أُكملُ بـ ( ا ) أو ( ى )', `<div class="wrap">${['مَشَـ', 'دَعَـ', 'بَكَـ', 'سَمَـ'].map(s => `<span class="ch" style="border-color:#9333EA">${C(s, 38)}<span class="bx" style="width:44px;height:44px;vertical-align:middle;margin-right:4px"></span></span>`).join('')}</div>`],
+    read: `<div class="txt">${C('مَشَى مُصْطَفَى إِلَى الْمَدْرَسَةِ مَعَ أَخِيهِ. رَأَى الْعَلَمَ يَعْلُو فِي السَّمَاءِ، فَدَعَا اللهَ أَنْ يَحْفَظَ الْعِرَاقَ، ثُمَّ جَرَى إِلَى صَفِّهِ.', 31)}</div>`,
+    play: ['أُكملُ بـ ( ا ) أو ( ى )', `<div class="wrap">${['مَشَـ', 'دَعَـ', 'بَكَـ', 'عَصَـ', 'مُسْتَشْفَـ'].map(s => `<span class="ch" style="border-color:#9333EA">${C(s, 34)}<span class="bx" style="width:42px;height:42px;vertical-align:middle;margin-right:4px"></span></span>`).join('')}</div>`],
     write: ['أكتبُ في دفتري:', C('مَشَى مُصْطَفَى إِلَى الْمَدْرَسَةِ.', 40)],
-    math: ['مسألة:', `<div class="mq">وزّعت المعلّمةُ ٢٤ قلماً على ٦ تلاميذ بالتساوي. كم قلماً لكلِّ تلميذ؟ ${box}</div>`] },
-  { n: 6, name: 'الصفّ السادس', c: '#DB2777', l: '#FFEDF5', skill: 'الهمزةُ المتطرّفة + الفهمُ (أين؟ ومتى؟)',
-    read: `<div class="txt">${C('فِي الْمَسَاءِ، جَلَسَتْ زَيْنَبُ عَلَى شَاطِئِ النَّهْرِ. كَانَ الْهَوَاءُ دَافِئًا، وَالسَّمَاءُ صَافِيَةً. قَرَأَتْ قِصَّةً جَمِيلَةً حَتَّى جَاءَ أَبُوهَا.', 31)}</div>`,
-    play: ['أستخرجُ من النصّ كلمتينِ آخرُهما همزة', `<div class="wrap">${box.replace('bx', 'bx wd')}${box.replace('bx', 'bx wd')}</div>`],
-    write: ['أُجيبُ في دفتري بجملتين:', C('أَيْنَ جَلَسَتْ زَيْنَبُ؟ وَمَتَى؟', 40)],
-    math: ['مسألة:', `<div class="mq">معَ سارةَ ٥٠٠٠ دينار، اشترت كتاباً بـ ٣٥٠٠ دينار. كم بقيَ معها؟ ${box}</div>`] },
+    math: ['مسألة بخطوتين:', `<div class="mq">وزّعت المعلّمةُ ٢٤ قلماً على ٦ تلاميذ بالتساوي، ثمّ أعطت كلَّ تلميذٍ قلمينِ آخرين. كم قلماً معَ كلِّ تلميذ؟ ${box}</div>`],
+    pyr: ['مَدْرَسَةٌ', 5] },
+  { n: 6, name: 'الصفّ السادس', c: '#DB2777', l: '#FFEDF5', skill: 'الهمزةُ المتطرّفة + الفهمُ (أين؟ متى؟ لماذا؟)',
+    read: `<div class="txt">${C('فِي الْمَسَاءِ، جَلَسَتْ زَيْنَبُ عَلَى شَاطِئِ النَّهْرِ. كَانَ الْهَوَاءُ دَافِئًا، وَالسَّمَاءُ صَافِيَةً. قَرَأَتْ قِصَّةً جَمِيلَةً حَتَّى جَاءَ أَبُوهَا، فَعَادَا إِلَى الْبَيْتِ قَبْلَ الْعِشَاءِ.', 30)}</div>`,
+    play: ['أستخرجُ ٣ كلماتٍ آخرُها همزة، وأكتبُ: على السطر أم على الياء؟', `<div class="wrap">${box.replace('bx', 'bx wd')}${box.replace('bx', 'bx wd')}${box.replace('bx', 'bx wd')}</div>`],
+    write: ['أُجيبُ في دفتري بجملٍ تامّة:', C('أَيْنَ جَلَسَتْ زَيْنَبُ؟ وَمَتَى؟ وَلِمَاذَا عَادَتْ؟', 36)],
+    math: ['مسألة بخطوتين:', `<div class="mq">معَ سارةَ ٥٠٠٠ دينار، اشترت كتابينِ سعرُ الواحدِ ١٧٥٠ ديناراً. كم بقيَ معها؟ ${box}</div>`],
+    pyr: ['مَدِينَةٌ', 5] },
 ];
 // اختيار اليوم: node daily-cards/cards.js sat (الافتراضيّ آخر يوم)
 const DAYS = { fri: { name: 'واجبُ يومِ الجمعة', G: FRI }, sat: { name: 'واجبُ يومِ السبت', G: SAT } };
@@ -80,15 +85,18 @@ const TASKS = [
   ['ألعبُ وأفكّر', 'play', 'M-14 -14 h28 v28 h-28z M-6 -6 h.1 M6 6 h.1 M6 -6 h.1 M-6 6 h.1'],
   ['أكتبُ في دفتري', 'write', 'M-12 14 l4 -12 l16 -16 l8 8 l-16 16z M-8 2 l8 8'],
   ['رياضيات', 'math', 'M-12 0 h24 M0 -12 v24'],
+  ['الجملةُ الهرميّة', 'pyr', 'M0 -15 L15 13 H-15Z M-8 3 H8 M-4 -5 H4'],
 ];
-const AR = ['١', '٢', '٣', '٤'];
+const AR = ['١', '٢', '٣', '٤', '٥'];
+// الهرم: الكلمة في القمّة، ثمّ أسطر تتّسع، يزيد التلميذ كلمة أو أكثر في كلّ سطر
+const pyramid = ([w, n]) => `<div class="py">${C(w, 40)}${Array.from({ length: n - 1 }, (_, k) => `<span class="pl" style="width:${34 + (k + 1) * 60 / (n - 1)}%"></span>`).join('')}</div>`;
 
 function card(g) {
   const sec = ([t, key, icon], k) => {
-    const v = g[key];
+    const v = key === 'pyr' ? ['أزيدُ كلمةً في كلِّ سطرٍ حتّى تصيرَ جملة', pyramid(g.pyr)] : g[key];
     const [head, body] = Array.isArray(v) ? v : [null, v];
-    const c = key === 'math' ? '#0F766E' : g.c;
-    const fl = { read: 1.55, play: 1.05, write: 0.8, math: 0.8 }[key];
+    const c = key === 'math' ? '#0F766E' : key === 'pyr' ? '#B45309' : g.c;
+    const fl = { read: 1.45, play: 1.15, write: 0.85, math: 0.95, pyr: 1.65 }[key];
     return `<div class="tk" style="border-color:${c};flex:${fl}">
       <div class="th" style="background:${c}"><svg viewBox="-20 -20 40 40" width="34" height="34"><path d="${icon}" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>${AR[k]}. ${t}</b>${head ? `<span class="hq">${head}</span>` : ''}</div>
       <div class="bd">${body}</div></div>`;
@@ -100,16 +108,17 @@ function card(g) {
       <div class="gr">${g.name}</div>
     </div>
     <div class="sk"><svg viewBox="-20 -20 40 40" width="38" height="38"><circle r="16" fill="none" stroke="var(--c)" stroke-width="3.5"/><circle r="9" fill="none" stroke="var(--c)" stroke-width="3.5"/><circle r="3" fill="var(--c)"/></svg><b>مهارةُ اليوم:</b> ${g.skill}</div>
-    ${TASKS.map(sec).join('')}
+    ${TASKS.filter(t => t[1] !== 'pyr' || g.pyr).map(sec).join('')}
     <div class="ft"><b>أُرسلُ إلى الكروب:</b> تسجيلاً صوتيّاً لقراءتي + صورةَ دفتري ⟵ وأربحُ <span style="color:#F59E0B">★</span> نجمةَ اليوم</div>
   </div>`;
 }
 
 (async () => {
+  const H = G[0].pyr ? 1620 : 1350;
   const cards = G.map(card); // استدعاء الصور قبل artCSS كي تُضمَّن
   const html = `<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>${CSS}${artCSS()}
   body{margin:0;font-family:Cairo}
-  .card{width:1080px;height:1350px;box-sizing:border-box;padding:30px 38px;display:flex;flex-direction:column;gap:14px;
+  .card{width:1080px;height:${H}px;box-sizing:border-box;padding:30px 38px;display:flex;flex-direction:column;gap:14px;
     background:radial-gradient(circle at 15% 8%,#fff 0,transparent 30%),linear-gradient(170deg,var(--l) 0%,#fff 55%,var(--l) 100%);position:relative;overflow:hidden}
   .card::before{content:'';position:absolute;inset:12px;border:6px dotted var(--c);border-radius:40px;opacity:.35;pointer-events:none}
   .top{display:flex;align-items:center;gap:18px;background:var(--c);color:#fff;border-radius:34px;padding:10px 24px;box-shadow:0 8px 0 rgba(0,0,0,.12)}
@@ -135,16 +144,18 @@ function card(g) {
   .mt{font-size:50px;font-weight:900;color:#0f172a;display:flex;align-items:center;gap:16px}
   .mt .sp{width:60px}
   .mq{font-size:31px;font-weight:700;color:#0f172a;text-align:center;line-height:1.6}
+.py{display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;padding-bottom:12px}
+  .pl{display:block;height:29px;flex:none;border-bottom:4px dashed #B45309}
   .ft{background:#1E293B;color:#fff;border-radius:26px;padding:12px 24px;font-size:27px;text-align:center;font-weight:600}
   </style></head><body>${cards.join('')}</body></html>`;
   const out = path.join(__dirname, 'out');
   fs.mkdirSync(out, { recursive: true });
   const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width: 1080, height: 1350 } });
+  const p = await b.newPage({ viewport: { width: 1080, height: H } });
   await p.setContent(html, { waitUntil: 'load' });
   await p.evaluate(() => document.fonts.ready);
   // فحص: أي عنصر يخرج عن صندوق مهمّته
-  const over = await p.evaluate(() => [...document.querySelectorAll('.tk')].map((e, i) => { const r = e.getBoundingClientRect(); return [...e.querySelectorAll('*')].some(c => { const b = c.getBoundingClientRect(); return b.height && (b.bottom > r.bottom + 1 || b.top < r.top - 1 || b.left < r.left - 1 || b.right > r.right + 1); }) ? `${Math.floor(i / 4) + 2}:${i % 4 + 1}` : ''; }).filter(Boolean));
+  const over = await p.evaluate(() => [...document.querySelectorAll('.tk')].map((e, i) => { const r = e.getBoundingClientRect(); return [...e.querySelectorAll('*')].some(c => { const b = c.getBoundingClientRect(); return b.height && (b.bottom > r.bottom + 1 || b.top < r.top - 1 || b.left < r.left - 1 || b.right > r.right + 1); }) ? `#${i + 1}` : ''; }).filter(Boolean));
   if (over.length) console.log('OVERFLOW (grade:task)', over.join(' '));
   const els = await p.$$('.card');
   for (let i = 0; i < els.length; i++) await els[i].screenshot({ path: path.join(out, `${DAY.id}-grade${G[i].n}.png`) });
