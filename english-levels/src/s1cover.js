@@ -9,7 +9,7 @@ const K = require('./s1kit');
 const ST = K.ST, M = K.D.META;
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'output'), TMP = path.join(ROOT, 'build');
-const HUE = { 1: 188, 2: 220, 3: 145 }[ST], DARK = '2,33,43';
+const HUE = { 1: 188, 2: 220, 3: 145, 4: 275 }[ST], DARK = '2,33,43';
 const GOLD = '#E9C46A', CREAM = '#F5EBD0';
 const FONT = K.CSS.match(/@font-face[^}]+}/g).join('');
 const img = f => 'data:image/jpeg;base64,' + fs.readFileSync(f).toString('base64');
@@ -29,6 +29,10 @@ const BOOKS2 = {
 };
 const BOOKS3 = {
   student: { blurb: 'المحطّة الثالثة تنقل التلميذ من الجملة إلى الفقرة: ٨٠ حصّة في ١٦ وحدة عن بيته ومدينته وبلده العراق ومشاعره وخططه، يستعمل فيها المضارع والماضي والمستقبل، ويقرأ كلمات بحروف صامتة ولواحق وبوادئ، ويقرأ نصّاً كلّ أسبوع ويفهمه، ويكتب فقرة قصيرة عن نفسه.' },
+  guide: {},
+};
+const BOOKS4 = {
+  student: { blurb: 'المحطّة الرابعة تفتح للتلميذ العالم الواسع: ٨٠ حصّة في ١٦ وحدة عن روتينه وصحّته والمهن والطقس والاختراعات والعراق القديم والفضاء وأحلامه، يستعمل فيها الماضي البسيط والمستمرّ و should و must و will و might وصيغة التفضيل، ويقرأ كلمات بلواحق وبوادئ واختصارات، ويقرأ نصّاً كلّ أسبوع ويفهمه، ويكتب فقرة عن مستقبله.' },
   guide: {},
 };
 const BOOKS = [
@@ -75,7 +79,7 @@ function back(B, thumbs) {
   </div></body></html>`;
 }
 
-if (ST >= 2) BOOKS.forEach(B => Object.assign(B, BOOKS2[B.key], ST === 3 ? BOOKS3[B.key] : {}));
+if (ST >= 2) BOOKS.forEach(B => Object.assign(B, BOOKS2[B.key], { 3: BOOKS3, 4: BOOKS4 }[ST]?.[B.key] || {}));
 (async () => {
   fs.mkdirSync(TMP, { recursive: true });
   for (const side of ['front', 'back']) execSync(`python3 ${AR}/src/recolor.py ${AR}/art/covers/level1-formal-${side}.jpg ${TMP}/s${ST}-${side}.jpg ${HUE} 1.0`);

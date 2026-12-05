@@ -52,7 +52,10 @@ function day4(u) {
   const Uu = U[u - 1]; insReset();
   const ws = Uu.words.map(w => w[0]);
   const i1 = ins('Trace and write the words.', 'أتتبّع الكلمات ثمّ أكتبها');
-  const rows = `<div class="bx" style="flex:none;gap:0">${hw(ws.slice(0, 4).join('  '))}${hw(ws.slice(4, 8).join('  '))}</div>`;
+  // من المحطّة الرابعة العبارات أطول: نتتبّع الكلمات الأربع التي ليست في تمرين «أكمل» (سطر واحد في الوحدة ١٦ لتتّسع الفقرة)
+  let rl = [ws.slice(0, 4), ws.slice(4, 8)];
+  if (K.ST >= 4) { const o = [1, 3, 5, 7].map(k => ws[k]); rl = u === 16 ? [o.slice(0, 2)] : [o.slice(0, 2), o.slice(2, 4)]; }
+  const rows = `<div class="bx" style="flex:none;gap:0">${rl.map(r => hw(r.join('  '))).join('')}</div>`;
   const i2 = ins('Look and complete.', 'أنظر إلى الصورة وأكمل الجملة بكلمة من البنك');
   const picks = [0, 2, 4, 6].map(k => Uu.words[k]);
   const fr = (k) => Uu.write[k % 2].replace('____', blank);
@@ -62,7 +65,7 @@ function day4(u) {
   const js = [Uu.read.text[1], Uu.read.text[3]].map((s, k) => `<div style="display:flex;flex-direction:column;gap:.6mm"><div style="display:flex;flex-wrap:wrap;gap:1.6mm">${jumble(s, u * 3 + k).map(w => `<span style="font-family:Andika;font-weight:700;font-size:12.5pt;border:.45mm solid var(--uc);border-radius:2mm;padding:0 2mm;background:#fff">${w}</span>`).join('')}</div>${line(9)}</div>`).join('');
   const order = box(js, 'flex:none;gap:1mm;padding:1.6mm 3mm');
   const i4 = ins('Write about you.', 'أكتب عن نفسي بجمل كاملة');
-  const my = `<div class="bx" style="flex:1;justify-content:space-around;gap:0;padding:1.6mm 3mm">${Uu.my.slice(0, u === 16 ? 5 : 3).map(t => `<div style="display:flex;align-items:flex-end;gap:2mm"><span style="font-family:Andika;font-weight:700;font-size:14pt;white-space:nowrap;padding-bottom:1.5mm">${t}</span>${line(11)}</div>`).join('')}</div>`;
+  const my = `<div class="bx" style="flex:1;justify-content:space-around;gap:0;padding:1.6mm 3mm">${Uu.my.slice(0, u === 16 ? 5 : 3).map(t => `<div style="display:flex;align-items:flex-end;gap:2mm"><span style="font-family:Andika;font-weight:700;font-size:14pt;white-space:nowrap;padding-bottom:1.5mm">${t}</span>${line(u === 16 ? 9 : 11)}</div>`).join('')}</div>`;
   return P(`${H(u, 4)}${i1}${rows}${i2}${comp}${i3}${order}${i4}${my}`, { u });
 }
 
