@@ -178,7 +178,7 @@ function front({ P, HG }) {
         <div style="display:flex;width:100%;justify-content:space-between;align-items:center"><span style="background:${x.col};color:#fff;border-radius:50%;width:9mm;height:9mm;display:inline-flex;align-items:center;justify-content:center;font-family:Fredoka;font-weight:700;font-size:13pt">${i + 1}</span><span style="font-size:13pt;color:${x.col}">${'☆'.repeat(1)}</span></div>
         <div class="im">${spic(x.words[0][1])}</div><div class="w" style="font-size:13pt;text-align:center">${x.t}</div><div class="ar-i" style="font-size:9.5pt;color:#475569;font-weight:700">${x.ar}</div></div>`;
     }).join('')}</div>
-    <div style="display:flex;align-items:center;gap:4mm;flex:none"><div style="width:52mm;height:21mm">${train()}</div><div style="font-family:Fredoka;font-weight:600;font-size:13pt">16 stations · 80 lessons · then… <b>Station ${M.n + 1}!</b><br><span class="ar-i" style="font-size:10pt;color:#475569">١٦ محطّة صغيرة، ٨٠ حصّة، ثمّ أنطلق إلى المحطّة ${M.next}</span></div></div>`));
+    <div style="display:flex;align-items:center;gap:4mm;flex:none"><div style="width:52mm;height:21mm">${train()}</div><div style="font-family:Fredoka;font-weight:600;font-size:13pt">16 stations · 80 lessons · then… <b>${M.last ? 'Middle School' : `Station ${M.n + 1}`}!</b><br><span class="ar-i" style="font-size:10pt;color:#475569">١٦ محطّة صغيرة، ٨٠ حصّة، ثمّ أنطلق إلى ${M.last ? 'المدرسة المتوسّطة' : `المحطّة ${M.next}`}</span></div></div>`));
   return out;
 }
 
@@ -194,7 +194,7 @@ function back({ P, HG }) {
     <div style="width:80mm;height:34mm">${train()}</div>
     <div style="font-family:Fredoka;font-weight:700;font-size:40pt;color:#B45309;line-height:1">Certificate</div>
     <div class="ar-i" style="font-size:16pt;font-weight:800;color:#92400E">شهادة إتمام المحطّة ${M.ord}</div>
-    <div style="font-family:Fredoka;font-weight:600;font-size:16pt;line-height:1.8">This is to certify that<br><span style="display:inline-block;width:120mm;border-bottom:.6mm dotted #111"></span><br>has completed <b>Station ${M.n} · ${M.title}</b><br>and is ready for <b>Station ${M.n + 1}</b>. Well done!</div>
+    <div style="font-family:Fredoka;font-weight:600;font-size:16pt;line-height:1.8">This is to certify that<br><span style="display:inline-block;width:120mm;border-bottom:.6mm dotted #111"></span><br>has completed <b>Station ${M.n} · ${M.title}</b><br>and is ready for <b>${M.last ? 'Middle School English' : `Station ${M.n + 1}`}</b>. Well done!</div>
     <div style="display:flex;gap:8mm;font-size:20pt">⭐⭐⭐</div>
     <div style="display:flex;gap:24mm;font-family:Cairo;font-size:12.5pt;font-weight:700;margin-top:4mm"><span>معلّم/ة المادّة: ..............</span><span>مدير المدرسة: حسام الجنابي</span></div>
     <div style="font-family:Cairo;font-size:11pt;color:#64748B">التاريخ: ..../..../٢٠٢..</div></div>`);
