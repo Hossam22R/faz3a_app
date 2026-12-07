@@ -123,8 +123,50 @@ const SUN = [
     map: mapTask('أرسمُ الخريطةَ في دفتري، وأكتبُ رقمَ كلِّ محافظة (محافظاتٌ جديدة!)', mapSVG({ box: [38.6, 29, 48.8, 37.5], show: ['iraq'], r: 14, h: 320, dots: [['دهوك', '١'], ['السليمانيّة', '٢'], ['صلاح الدين', '٣'], ['ديالى', '٤'], ['واسط', '٥'], ['النجف', '٦'], ['المثنّى', '٧'], ['ذي قار', '٨']].map(([c, n]) => [...CITY[c], n]) }), ['ديالى', 'المثنّى', 'دهوك', 'واسط', 'ذي قار', 'السليمانيّة', 'النجف', 'صلاح الدين'], '#DB2777'),
     secret: ['أنتم ضياء العراق', 'فيها ضاد… وفيها ما يراهُ سامي فيكم.'] },
 ];
-const DAYS = { fri: { name: 'واجبُ يومِ الجمعة', G: FRI }, sat: { name: 'واجبُ يومِ السبت', G: SAT }, sun: { name: 'واجبُ يومِ الأحد', G: SUN } };
-const DAY = { id: process.argv[2] || 'sun', ...DAYS[process.argv[2] || 'sun'] };
+const tbl = (ks, c) => `<div class="tbn" style="grid-template-columns:repeat(${ks.length},1fr)">${ks.map(k => `<div style="border-color:${c}"><b style="color:${c}">${k}</b><span></span></div>`).join('')}</div>`;
+const fillBox = (s, c, pt = 34, before = false) => `<span class="ch" style="border-color:${c}">${before ? '<span class="bx" style="width:42px;height:42px;vertical-align:middle;margin-left:4px"></span>' : ''}${C(s, pt)}${before ? '' : '<span class="bx" style="width:42px;height:42px;vertical-align:middle;margin-right:4px"></span>'}</span>`;
+const MON = [
+  { n: 2, name: 'الصفّ الثاني', c: '#F97316', l: '#FFF1E6', skill: 'تنوينُ الفتح ( ـً ): نقرؤُه «ـَنْ» ونكتبُ بعدَه ألفاً',
+    read: `<div class="wrap">${['بَابًا', 'وَلَدًا', 'قَلَمًا', 'كِتَابًا', 'جَمَلًا'].map(s => chip(s, '#F97316', 40)).join('')}${chip('رَأَيْتُ جَمَلًا كَبِيرًا.', '#F97316', 40)}</div>`,
+    play: ['أضعُ دائرةً حولَ كلِّ كلمةٍ فيها تنوينُ فتح (٣ كلمات)', `<div class="wrap">${['قَلَمًا', 'قَلَمٌ', 'بَابًا', 'جَمَلُ', 'وَلَدًا'].map(s => opt(s, 38)).join('')}</div>`],
+    write: ['أكتبُ في دفتري ٣ مرّات:', C('رَأَيْتُ جَمَلًا.', 44)],
+    math: ['أحسبُ:', mth(`٨ + ٥ = ${box}<span class="sp"></span>١٥ − ٧ = ${box}`)],
+    pyr: ['وَلَدٌ', 3],
+    det: ['اشْتَرَيْتُ كِتَابَنْ وَقَلَمَنْ.', 'خطآن: كلمتانِ كُتبَ فيهما التنوينُ نوناً'] },
+  { n: 3, name: 'الصفّ الثالث', c: '#16A34A', l: '#EAFBF0', skill: 'اللامُ الشمسيّة تُكتبُ ولا تُلفظ، واللامُ القمريّة تُكتبُ وتُلفظ',
+    read: `<div class="wrap">${['الشَّمْسُ', 'الْقَمَرُ', 'النَّهْرُ', 'الْبَابُ', 'الدَّرْسُ'].map(s => chip(s, '#16A34A', 38)).join('')}${chip('ذَهَبَ الطِّفْلُ إِلَى السُّوقِ مَعَ الْأَبِ.', '#16A34A', 36)}</div>`,
+    play: ['أكتبُ كلَّ كلمةٍ في عمودِها: السُّوق · الْبَيْت · الطِّفْل · الْوَلَد · النُّور · الْكُرَة', tbl(['☀ شمسيّة', '☾ قمريّة'], '#16A34A')],
+    write: ['أكتبُ الجملةَ في دفتري مرّتين:', C('ذَهَبَ الطِّفْلُ إِلَى السُّوقِ.', 42)],
+    math: ['أحسبُ:', mth(`٧٢ − ٣٥ = ${box}<span class="sp"></span>٦ × ٤ = ${box}`)],
+    pyr: ['النَّهْرُ', 4],
+    det: ['اشَّمْسُ تُضِيءُ عَلَى انَّهْرِ.', 'خطآن: كلمتانِ سقطتْ منهما اللام'] },
+  { n: 4, name: 'الصفّ الرابع', c: '#2563EB', l: '#EAF1FF', skill: 'آخرُ الفعل: ( ا ) إن جاءَ مضارعُه بالواو، و( ى ) إن جاءَ بالياء',
+    read: `<div class="txt">${C('دَعَا الْفَتَى صَدِيقَهُ، وَمَشَى مَعَهُ إِلَى الْحَدِيقَةِ. رَمَى الْكُرَةَ عَالِيًا، ثُمَّ جَرَى وَرَاءَهَا ضَاحِكًا.', 32)}</div>`,
+    play: ['أُكملُ بـ ( ا ) أو ( ى ) وأنظرُ إلى المضارع', `<div class="wrap">${[['دَعَـ', 'يَدْعُو'], ['مَشَـ', 'يَمْشِي'], ['رَمَـ', 'يَرْمِي'], ['سَمَـ', 'يَسْمُو'], ['بَكَـ', 'يَبْكِي']].map(([a, b]) => `<span class="ch" style="border-color:#2563EB;flex-direction:column;line-height:1.1;padding:4px 12px"><span style="display:flex;align-items:center;gap:4px">${C(a, 34)}<span class="bx" style="width:40px;height:40px"></span></span><small style="font-size:22px;color:#64748B;font-weight:700">${b}</small></span>`).join('')}</div>`],
+    write: ['أكتبُ في دفتري:', C('دَعَا الْفَتَى صَدِيقَهُ.', 42)],
+    math: ['أحسبُ:', mth(`٤٥٠ − ١٧٨ = ${box}<span class="sp"></span>٩ × ٦ = ${box}`)],
+    pyr: ['الْفَتَى', 4],
+    map: mapTask('أرسمُ خريطةَ العراق في دفتري، وأكتبُ رقمَ كلِّ محافظة (محافظاتٌ جديدة!)', mapSVG({ box: [38.6, 29, 48.8, 37.5], show: ['iraq'], dots: [[...CITY['بغداد'], '١'], [...CITY['كربلاء'], '٢'], [...CITY['البصرة'], '٣']] }), ['البصرة', 'كربلاء', 'بغداد'], '#2563EB'),
+    det: ['رَمَا الْوَلَدُ الْكُرَةَ، وَدَعَى أُخْتَهُ.', 'خطآن: فعلانِ كُتبتْ ألفُهما خطأً'] },
+  { n: 5, name: 'الصفّ الخامس', c: '#9333EA', l: '#F5EDFF', fw: 0.9, skill: 'الفعلُ ثلاثةُ أزمنة: ماضٍ ( كَتَبَ ) ومضارعٌ ( يَكْتُبُ ) وأمرٌ ( اُكْتُبْ )',
+    read: `<div class="txt">${C('قَالَ الْمُعَلِّمُ: اُكْتُبُوا قِصَّةً قَصِيرَةً. فَكَّرَ عَلِيٌّ قَلِيلًا، ثُمَّ كَتَبَ. وَالْآنَ يَقْرَأُ قِصَّتَهُ، وَنَحْنُ نَسْمَعُ. اِسْمَعْ أَنْتَ أَيْضًا!', 31)}</div>`,
+    play: ['أستخرجُ من النصّ فعلَين لكلِّ زمن', tbl(['ماضٍ', 'مضارع', 'أمر'], '#9333EA')],
+    write: ['أكتبُ في دفتري الفعلَ بالأزمنةِ الثلاثة:', `<div class="wrap">${['رَسَمَ', 'لَعِبَ'].map(s => chip(s, '#9333EA', 40)).join('')}</div>`],
+    math: ['مسألة:', `<div class="mq">في الصفّ ٣٦ تلميذاً، رُبعُهم يحبّون الرسم. كم تلميذاً يحبّ الرسم؟ ${box}</div>`],
+    pyr: ['الْعِلْمُ', 5],
+    map: mapTask('أرسمُ خريطةَ العراق في دفتري، وأكتبُ رقمَ كلِّ محافظة', mapSVG({ box: [38.6, 29, 48.8, 37.5], show: ['iraq'], r: 15, dots: [['القادسيّة', '١'], ['المثنّى', '٢'], ['ذي قار', '٣'], ['ميسان', '٤'], ['البصرة', '٥']].map(([c, n]) => [...CITY[c], n]) }), ['البصرة', 'القادسيّة', 'ميسان', 'المثنّى', 'ذي قار'], '#9333EA'),
+    det: ['غَدًا ذَهَبْتُ إِلَى الْحَدِيقَةِ، وَأَمْسِ سَأَلْعَبُ مَعَ أَخِي.', 'خطآن: فعلانِ لا يناسبانِ الزمن'] },
+  { n: 6, name: 'الصفّ السادس', c: '#DB2777', l: '#FFEDF5', fw: 1.1, skill: 'الأسماءُ الخمسة ( أبو، أخو، ذو… ): تُرفعُ بالواو، وتُنصبُ بالألف، وتُجرُّ بالياء',
+    read: `<div class="txt">${C('زَارَنَا أَبُو عَلِيٍّ وَأَخُوهُ. رَحَّبَ الْمُعَلِّمُ بِأَبِي عَلِيٍّ، وَصَافَحَ أَخَاهُ، وَكَانَ أَخُوهُ ذَا خُلُقٍ جَمِيلٍ.', 32)}</div>`,
+    play: ['أستخرجُ من النصّ الأسماءَ الخمسة وأضعُها في عمودِها', tbl(['مرفوع ( و )', 'منصوب ( ا )', 'مجرور ( ي )'], '#DB2777')],
+    write: ['أُكملُ في دفتري بـ ( أبو / أبا / أبي ):', `<div class="wrap" style="gap:6px 28px">${['جَاءَ …… عَلِيٍّ.', 'رَأَيْتُ …… عَلِيٍّ.', 'سَلَّمْتُ عَلَى …… عَلِيٍّ.'].map(s => C(s, 30)).join('')}</div>`],
+    math: ['مسألة:', `<div class="mq">درجاتُ تلميذٍ في ثلاثةِ امتحانات: ٨٠ و٩٠ و٧٠. ما معدّلُه؟ ${box}</div>`],
+    pyr: ['الصِّدْقُ', 5],
+    map: mapTask('أرسمُ الخريطةَ في دفتري، وأكتبُ رقمَ كلِّ محافظة (أكملُ محافظاتِ العراق!)', mapSVG({ box: [38.6, 29, 48.8, 37.5], show: ['iraq'], r: 13, h: 330, dots: [[...CITY['أربيل'], '١'], [...CITY['كركوك'], '٢'], [33.45, 44.3, '٣'], [32.3, 44.75, '٤'], [32.6, 43.55, '٥'], [31.7, 45.05, '٦'], [...CITY['ميسان'], '٧'], [...CITY['البصرة'], '٨']] }), ['بابل', 'ميسان', 'أربيل', 'كربلاء', 'البصرة', 'بغداد', 'القادسيّة', 'كركوك'], '#DB2777'),
+    det: ['سَلَّمْتُ عَلَى أَبُو عَلِيٍّ، وَرَأَيْتُ أَخُوهُ.', 'خطآن: اسمانِ من الأسماءِ الخمسةِ بحركةٍ خاطئة'] },
+];
+const DAYS = { fri: { name: 'واجبُ يومِ الجمعة', G: FRI }, sat: { name: 'واجبُ يومِ السبت', G: SAT }, sun: { name: 'واجبُ يومِ الأحد', G: SUN }, mon: { name: 'واجبُ يومِ الاثنين', G: MON } };
+const DAY = { id: process.argv[2] || 'mon', ...DAYS[process.argv[2] || 'mon'] };
 const G = DAY.G;
 
 const TASKS = [
@@ -135,8 +177,10 @@ const TASKS = [
   ['الجملةُ الهرميّة', 'pyr', 'M0 -15 L15 13 H-15Z M-8 3 H8 M-4 -5 H4'],
   ['خريطتي', 'map', 'M-15 -11 L-5 -15 L5 -11 L15 -15 V11 L5 15 L-5 11 L-15 15Z M-5 -15 V11 M5 -11 V15'],
   ['رسالةٌ سرّيّةٌ من سامي', 'secret', 'M-11 -2 h22 v16 h-22z M-7 -2 v-6 a7 7 0 0 1 14 0 v6'],
+  ['المحقّقُ الصغير', 'det', 'M-4 -4 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 M3 3 L14 14'],
 ];
-const AR = ['١', '٢', '٣', '٤', '٥', '٦', '٧'];
+const AR = ['١', '٢', '٣', '٤', '٥', '٦', '٧', '٨'];
+const hgt = g => 1350 + (g.pyr ? 270 : 0) + (g.map ? 300 : 0) + (g.secret ? 420 : 0) + (g.map && g.secret ? 180 : 0) + (g.det ? 330 : 0) + (g.map && g.det ? 120 : 0);
 // رموز الشيفرة: ٧ أشكال × لونين
 const SH = ['<circle r="13"/>', '<rect x="-12" y="-12" width="24" height="24" rx="3"/>', '<path d="M0-14 L14 12 H-14Z"/>', '<path d="M0-15 L4-5 15-5 6 2 10 14 0 7 -10 14 -6 2 -15-5 -4-5Z"/>', '<path d="M0 13 C-18 0 -12 -15 0 -6 C12 -15 18 0 0 13Z"/>', '<path d="M0-15 L14 0 0 15 -14 0Z"/>', '<path d="M-5-14h10v9h9v10h-9v9h-10v-9h-9v-10h9z"/>'];
 const SC = ['#E11D48', '#0284C7'];
@@ -152,32 +196,33 @@ function secret([msg, hint], c) {
   return [`🔒 ${hint}`, `<div class="sc"><div class="im sami">${P2('sami')}</div><div style="flex:1;display:flex;flex-direction:column;gap:10px;align-items:center"><div class="kt">المفتاح:</div>${keyRow}${msgRow}</div></div>`];
 }
 // الهرم: الكلمة في القمّة، ثمّ أسطر تتّسع، يزيد التلميذ كلمة أو أكثر في كلّ سطر
+const detective = ([sent, hint], c) => [`🔍 ${hint}`, `<div class="dv"><div class="im sami" style="width:140px;height:140px">${P2('sami')}</div><div class="dq"><div class="ds">«سامي كتبَ هذه الجملةَ مستعجلاً… مَن يكشفُ أخطاءَه؟»</div><div class="dt2">${C(sent, sent.length > 45 ? 32 : 38)}</div><div class="dr">أضعُ خطّاً تحتَ الخطأ، وأكتبُ الجملةَ صحيحةً:</div><span class="dl"></span></div></div>`];
 const pyramid = ([w, n]) => `<div class="py">${C(w, 40)}${Array.from({ length: n - 1 }, (_, k) => `<span class="pl" style="width:${34 + (k + 1) * 60 / (n - 1)}%"></span>`).join('')}</div>`;
 
 function card(g) {
   const sec = ([t, key, icon], k) => {
-    const v = key === 'pyr' ? ['أزيدُ كلمةً في كلِّ سطرٍ حتّى تصيرَ جملة', pyramid(g.pyr)] : key === 'secret' ? secret(g.secret, g.c) : g[key];
+    const v = key === 'pyr' ? ['أزيدُ كلمةً في كلِّ سطرٍ حتّى تصيرَ جملة', pyramid(g.pyr)] : key === 'secret' ? secret(g.secret, g.c) : key === 'det' ? detective(g.det, g.c) : g[key];
     const [head, body] = Array.isArray(v) ? v : [null, v];
-    const c = key === 'math' ? '#0F766E' : key === 'pyr' ? '#B45309' : key === 'map' ? '#15803D' : key === 'secret' ? '#111827' : g.c;
-    const fl = { read: 1.45, play: 1.15, write: 0.85, math: 0.95, pyr: 1.65, map: 2.1 }[key];
-    return `<div class="tk" style="border-color:${c};flex:${['map', 'secret'].includes(key) ? 'none' : fl}">
+    const c = key === 'math' ? '#0F766E' : key === 'pyr' ? '#B45309' : key === 'map' ? '#15803D' : key === 'secret' ? '#111827' : key === 'det' ? '#B91C1C' : g.c;
+    const fl = { read: 1.45, play: 1.15, write: g.fw || 0.85, math: 0.95, pyr: 1.65, map: 2.1 }[key];
+    return `<div class="tk" style="border-color:${c};flex:${['map', 'secret', 'det'].includes(key) ? 'none' : fl}">
       <div class="th" style="background:${c}"><svg viewBox="-20 -20 40 40" width="34" height="34"><path d="${icon}" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>${AR[k]}. ${t}</b>${head ? `<span class="hq">${head}</span>` : ''}</div>
       <div class="bd">${body}</div></div>`;
   };
-  return `<div class="card" style="--c:${g.c};--l:${g.l};height:${1350 + (g.pyr ? 270 : 0) + (g.map ? 300 : 0) + (g.secret ? 420 : 0) + (g.map && g.secret ? 180 : 0)}px">
+  return `<div class="card" style="--c:${g.c};--l:${g.l};height:${hgt(g)}px">
     <div class="top">
       <div class="st"><svg viewBox="-50 -50 100 100" width="86" height="86"><path d="M0-44 L12-14 44-12 19 8 27 40 0 22 -27 40 -19 8 -44-12 -12-14Z" fill="#FFD23F" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><circle cx="-9" cy="2" r="4" fill="#3b2a00"/><circle cx="9" cy="2" r="4" fill="#3b2a00"/><path d="M-9 13 q9 8 18 0" stroke="#3b2a00" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></div>
       <div><div class="gt">نجومُ البراعم</div><div class="dt">${DAY.name} · عشرُ دقائقَ من المتعة</div></div>
       <div class="gr">${g.name}</div>
     </div>
     <div class="sk"><svg viewBox="-20 -20 40 40" width="38" height="38"><circle r="16" fill="none" stroke="var(--c)" stroke-width="3.5"/><circle r="9" fill="none" stroke="var(--c)" stroke-width="3.5"/><circle r="3" fill="var(--c)"/></svg><b>مهارةُ اليوم:</b> ${g.skill}</div>
-    ${TASKS.filter(t => !['pyr', 'map', 'secret'].includes(t[1]) || g[t[1]]).map(sec).join('')}
-    <div class="ft"><b>أُرسلُ إلى الكروب:</b> ${g.secret ? 'قراءتي + دفتري + الرسالةَ السرّيّة 🔓' : 'تسجيلاً صوتيّاً لقراءتي + صورةَ دفتري'} ⟵ وأربحُ <span style="color:#F59E0B">★</span> نجمةَ اليوم</div>
+    ${TASKS.filter(t => !['pyr', 'map', 'secret', 'det'].includes(t[1]) || g[t[1]]).map(sec).join('')}
+    <div class="ft"><b>أُرسلُ إلى الكروب:</b> ${g.secret ? 'قراءتي + دفتري + الرسالةَ السرّيّة 🔓' : g.det ? 'قراءتي + دفتري + ما كشفَه المحقّق 🔍' : 'تسجيلاً صوتيّاً لقراءتي + صورةَ دفتري'} ⟵ وأربحُ <span style="color:#F59E0B">★</span> نجمةَ اليوم</div>
   </div>`;
 }
 
 (async () => {
-  const H = Math.max(...G.map(g => 1350 + (g.pyr ? 270 : 0) + (g.map ? 300 : 0) + (g.secret ? 420 : 0) + (g.map && g.secret ? 180 : 0)));
+  const H = Math.max(...G.map(hgt));
   const cards = G.map(card); // استدعاء الصور قبل artCSS كي تُضمَّن
   const html = `<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>${CSS}${artCSS()}
   body{margin:0;font-family:Cairo}
@@ -218,6 +263,8 @@ function card(g) {
   .mw{display:flex;gap:6px}
   .mc{display:inline-flex;flex-direction:column;align-items:center;gap:4px}
   .mb{width:44px;height:44px;border:4px solid;border-radius:10px;background:#fff}
+  .tbn{display:grid;gap:14px;width:100%}.tbn div{border:4px dashed;border-radius:18px;display:flex;flex-direction:column;align-items:center}.tbn b{font-size:30px;line-height:1.4}.tbn span{display:block;height:70px}
+  .dv{display:flex;align-items:center;gap:18px;width:100%}.dq{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}.ds{font-size:25px;font-weight:700;color:#7F1D1D;background:#FEF2F2;border-radius:16px;padding:2px 16px}.dt2{border:4px solid #B91C1C;border-radius:20px;padding:2px 20px;background:#FFFBEB}.dr{font-size:24px;font-weight:700;color:#334155}.dl{display:block;width:92%;height:40px;border-bottom:4px dashed #94A3B8}
   .tb2{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%}.tb2 div{border:4px dashed #DB2777;border-radius:18px;display:flex;flex-direction:column;align-items:center}.tb2 b{font-size:40px;color:#DB2777;line-height:1.2}.tb2 span{display:block;height:70px}
   .ft{background:#1E293B;color:#fff;border-radius:26px;padding:12px 24px;font-size:27px;text-align:center;font-weight:600}
   </style></head><body>${cards.join('')}</body></html>`;
