@@ -239,6 +239,81 @@ function game() {
   <div style="display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:1fr;gap:2mm;flex:1">${rows.flat().map(i => `<div class="cell" style="flex-direction:column;background:${['#FEE2E2', '#FFEDD5', '#FEF9C3', '#DCFCE7', '#DBEAFE', '#EDE9FE'][i % 6]}">${i === 29 ? `<div style="width:60%;height:60%">${pic('star', 'pic', true)}</div>` : i === 0 ? '<b style="font-family:Fredoka;font-size:16pt">START</b>' : big(letters[i % letters.length], 30, col(letters[i % letters.length]))}</div>`).join('')}</div>`);
 }
 
+// ---------- أوّل كلماتي وأوّل جملي (كلام قبل A1) ----------
+// النطق التقريبيّ بالعربيّة مساعدٌ للأهل فقط، ويُكتب صغيراً رماديّاً كي لا يحلّ محلّ الصوت
+const EN = (t, pt = 20, c = '#1E3A8A') => `<span style="font-family:Fredoka;font-weight:700;font-size:${pt}pt;color:${c};line-height:1.15">${t}</span>`;
+const TR = t => `<span class="ar" style="font-size:9pt;color:#94a3b8;font-weight:600">يُلفظ تقريباً: ${t}</span>`;
+const ph = (en, ar, tr, pt = 21) => `<div style="display:flex;flex-direction:column;align-items:center;gap:.6mm;text-align:center">${EN(en, pt)}<span class="ar" style="font-size:11pt;font-weight:700;color:#334155">${ar}</span>${tr ? TR(tr) : ''}</div>`;
+const AV = { sami: null, cat: null };
+const av = k => (AV[k] = AV[k] || pic(k, 'pic', true));
+const say = (k, en, ar, right = false) => `<div style="display:flex;align-items:center;gap:3mm;flex-direction:${right ? 'row-reverse' : 'row'}"><div style="width:17mm;height:17mm;flex:none">${av(k)}</div><div style="background:${right ? '#FFF7E0' : '#EEF4FF'};border:.5mm solid ${right ? '#E0B400' : '#93C5FD'};border-radius:5mm;padding:1.2mm 4mm;max-width:120mm">${EN(en, 16, '#0f172a')}<span class="ar" style="font-size:10pt;color:#475569;font-weight:600">${ar}</span></div></div>`;
+const talkBox = lines => `<div style="display:flex;flex-direction:column;gap:2.2mm">${lines.map(([k, en, ar], i) => say(k, en, ar, i % 2 === 1)).join('')}</div>`;
+const dots = n => `<span style="display:inline-flex;flex-wrap:wrap;gap:1mm;width:20mm;justify-content:center">${Array.from({ length: n }, () => '<span style="width:3.4mm;height:3.4mm;border-radius:50%;background:#F59E0B"></span>').join('')}</span>`;
+const NUM = [['one', 'وَن'], ['two', 'تو'], ['three', 'ثري'], ['four', 'فور'], ['five', 'فايف'], ['six', 'سِكس'], ['seven', 'سِڤِن'], ['eight', 'إيت'], ['nine', 'ناين'], ['ten', 'تِن']];
+const COL = [['red', 'أحمر', '#EF4444'], ['blue', 'أزرق', '#3B82F6'], ['green', 'أخضر', '#22C55E'], ['yellow', 'أصفر', '#FACC15'], ['orange', 'برتقاليّ', '#F97316'], ['pink', 'ورديّ', '#EC4899'], ['black', 'أسود', '#111827'], ['white', 'أبيض', '#ffffff']];
+const ANI = [['cat', 'قطّة'], ['dog', 'كلب'], ['fish', 'سمكة'], ['lion', 'أسد'], ['duck', 'بطّة'], ['cow', 'بقرة']];
+
+function talk() {
+  const T = (en, ar) => K.T(en, ar);
+  const pages = [];
+  pages.push(P(`${H('Part 2 · First words, first sentences', 'الجزء الثاني: أوّل كلماتي وأوّل جملي', { tag: 'Talk' })}
+  <div class="sec" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6mm;text-align:center;background:radial-gradient(circle at 50% 35%,#FFF8DC,#fff 65%)">
+    <div style="width:62mm;height:58mm">${av('sami')}</div>
+    ${EN('Now I can talk!', 40, '#B45309')}
+    <div class="ar" style="font-size:16pt;font-weight:900;color:#B45309">الآن أتكلّم!</div>
+    <div class="ar" style="font-size:13pt;line-height:1.9;max-width:150mm;font-weight:600;color:#334155">عرفتُ أصوات الحروف كلّها، وفي هذا الجزء أقول أوّل جمل إنكليزيّة: أسلّم، وأعرّف بنفسي، وأعدّ، وأصف الألوان والحيوانات.</div>
+    <div style="display:flex;gap:4mm;flex-wrap:wrap;justify-content:center">${['Hello!', 'My name is…', 'I’m seven.', 'It’s red.', 'I can see a cat.'].map(t => `<span style="border:.6mm solid #E0B400;border-radius:5mm;padding:1mm 5mm;background:#fff">${EN(t, 15, '#0f172a')}</span>`).join('')}</div>
+  </div>
+  ${K.parentBox('في هذا الجزء جمل قصيرة يقولها الطفل كلّ يوم. اطلبوا منه أن يقولها لكم بصوتٍ عالٍ، وردّوا عليه بالإنكليزيّة ولو بكلمة. النطق التقريبيّ بالحروف العربيّة مساعدةٌ لكم فقط.')}`));
+
+  pages.push(P(`${H('Hello!', 'التحيّة', { tag: 'Talk' })}
+  ${sec(1, T('Read and say', 'أقرأ وأقول'), grid(4, [['Hello!', 'مرحباً', 'هَلُو'], ['Hi!', 'أهلاً', 'هاي'], ['Good morning!', 'صباح الخير', 'گُد مورنِنگ'], ['Goodbye!', 'مع السلامة', 'گُد باي']].map(x => ph(...x, 15)), 26))}
+  ${sec(2, T('Talk time', 'وقت الكلام'), talkBox([['sami', 'Good morning!', 'صباح الخير!'], ['cat', 'Good morning, Sami!', 'صباح الخير يا سامي!'], ['sami', 'Goodbye!', 'مع السلامة!'], ['cat', 'Bye!', 'إلى اللقاء!']]))}
+  ${sec(3, T('Trace and write', 'أتتبّع وأكتب'), `<div style="display:flex;flex-direction:column;justify-content:space-around;height:100%">${hw('Hello', { ls: 6 })}${hw('Hi', { ls: 6 })}</div>`, 'grow')}
+  ${K.parentBox('سلّموا على طفلكم كلّ صباح بـ Good morning، وانتظروا أن يردّ بالإنكليزيّة.')}`));
+
+  pages.push(P(`${H('What’s your name?', 'ما اسمك؟', { tag: 'Talk' })}
+  ${sec(1, T('Talk time', 'وقت الكلام'), talkBox([['sami', 'Hello! What’s your name?', 'مرحباً! ما اسمك؟'], ['cat', 'My name is Lulu.', 'اسمي لولو.'], ['cat', 'What’s your name?', 'وما اسمك أنت؟'], ['sami', 'My name is Sami.', 'اسمي سامي.']].map((x, i) => i === 2 ? x : x)))}
+  ${sec(2, T('Read and say', 'أقرأ وأقول'), grid(2, [['What’s your name?', 'ما اسمك؟', 'وُتس يور نيم'], ['My name is …', 'اسمي …', 'ماي نيم إز']].map(x => ph(...x, 18)), 24))}
+  ${sec(3, T('Write your name in English', 'أكتب اسمي بالإنكليزيّة'), hw('My name is', { ls: 3 }))}
+  ${sec(4, T('Ask 3 people at home and write their names', 'أسأل ٣ أشخاص في البيت وأكتب أسماءهم'), grid(3, [1, 2, 3].map(() => `<div style="width:100%;border-bottom:.5mm dashed #94a3b8;height:8mm"></div>`), 13))}`));
+
+  pages.push(P(`${H('Numbers 1–10', 'الأعداد من ١ إلى ١٠', { tag: 'Talk' })}
+  ${sami('Count with your fingers and say the number!', 'أعدّ بأصابعي وأقول العدد.')}
+  ${grid(5, NUM.map(([w, t], i) => `${EN(String(i + 1), 30, '#B45309')}${dots(i + 1)}${EN(w, 17, '#0f172a')}${TR(t)}`), 'fill')}
+  ${sec(1, T('Count and write the number', 'أعدّ وأكتب العدد'), grid(4, [3, 7, 5, 9].map(n => `<div style="display:flex;align-items:center;gap:3mm">${dots(n)}${box(14, 13)}</div>`), 24))}`));
+
+  pages.push(P(`${H('How old are you?', 'كم عمرك؟', { tag: 'Talk' })}
+  ${sec(1, T('Talk time', 'وقت الكلام'), talkBox([['cat', 'How old are you, Sami?', 'كم عمرك يا سامي؟'], ['sami', 'I’m seven. And you?', 'عمري سبع سنوات، وأنت؟'], ['cat', 'I’m six!', 'عمري ستّ سنوات!']]))}
+  ${sec(2, T('Read and say', 'أقرأ وأقول'), grid(2, [['How old are you?', 'كم عمرك؟', 'هاو أولد آر يو'], ['I’m seven.', 'عمري سبع سنوات.', 'آيم سِڤِن']].map(x => ph(...x, 18)), 20))}
+  ${sec(3, T('Match the number and the word', 'أصل العدد بكلمته'), `<div style="display:grid;grid-template-columns:20mm 1fr 34mm;row-gap:1.6mm">${(() => { const a = [2, 5, 8, 10], b = shuffle(a, 4); return a.map((n, i) => `<div class="cell" style="height:10mm">${EN(String(n), 20, '#B45309')}</div><div style="display:flex;justify-content:space-between;align-items:center;padding:0 3mm"><b>●</b><b>●</b></div><div class="cell" style="height:10mm">${EN(NUM[b[i] - 1][0], 17, '#0f172a')}</div>`).join(''); })()}</div>`)}
+  ${sec(4, T('Write about you', 'أكتب عن نفسي'), hw('I’m', { ls: 3 }))}`));
+
+  pages.push(P(`${H('Colours', 'الألوان', { tag: 'Talk' })}
+  ${grid(4, COL.map(([w, a, c]) => `<div style="width:16mm;height:12mm;border-radius:3mm;background:${c};border:.5mm solid #475569"></div>${EN(w, 18, '#0f172a')}<span class="ar" style="font-size:10pt;font-weight:700;color:#475569">${a}</span>`), 34)}
+  ${sec(1, T('Read and say', 'أقرأ وأقول'), `<div style="display:flex;justify-content:center">${ph('It’s red.', 'إنّه أحمر.', 'إتس رِد', 22)}</div>`)}
+  ${sec(2, T('Read and colour', 'أقرأ وألوّن'), grid(4, [['sun', 'The sun is yellow.'], ['apple', 'The apple is red.'], ['tree', 'The tree is green.'], ['whale', 'The whale is blue.']].map(([k, s]) => `${imgL(k, '30mm')}${EN(s, 12.5, '#0f172a')}`), 'fill'), 'grow')}`));
+
+  pages.push(P(`${H('Animals', 'الحيوانات', { tag: 'Talk' })}
+  ${grid(3, ANI.map(([k, a]) => `${imgC(k, '26mm')}${EN(k, 18, '#0f172a')}<span class="ar" style="font-size:10pt;font-weight:700;color:#475569">${a}</span>`), 44)}
+  ${sec(1, T('Read and say', 'أقرأ وأقول'), `<div style="display:flex;justify-content:center;gap:12mm">${ph('What’s this?', 'ما هذا؟', 'وُتس ذِس', 20)}${ph('It’s a cat.', 'إنّها قطّة.', 'إتس أ كات', 20)}</div>`)}
+  ${sec(2, T('Read and circle the right picture', 'أقرأ وأضع دائرة حول الصورة الصحيحة'), grid(2, [['It’s a dog.', 'dog', 'cow'], ['It’s a fish.', 'duck', 'fish'], ['It’s a lion.', 'lion', 'cat'], ['It’s a duck.', 'fish', 'duck']].map(([s, a, b]) => `${EN(s, 15, '#0f172a')}<div style="display:flex;gap:4mm;width:100%;justify-content:center"><div style="width:22mm;height:20mm">${pic(a, 'pic', true)}</div><div style="width:22mm;height:20mm">${pic(b, 'pic', true)}</div></div>`), 'fill'), 'grow')}`));
+
+  pages.push(P(`${H('I can see…', 'أنا أرى…', { tag: 'Talk' })}
+  ${sami('These little words are everywhere. Learn them by heart!', 'هذه كلمات صغيرة تتكرّر كثيراً، أحفظها بالنظر.')}
+  ${sec(1, T('Magic words', 'كلمات سحريّة'), `<div style="display:flex;justify-content:space-around">${[['I', 'أنا'], ['can', 'أستطيع'], ['see', 'أرى'], ['a', 'واحد/ـة'], ['the', 'الـ']].map(([w, a]) => `<div style="display:flex;flex-direction:column;align-items:center;border:.6mm solid #E0B400;border-radius:4mm;padding:1mm 5mm;background:#FFFBEB">${EN(w, 24, '#B45309')}<span class="ar" style="font-size:10pt;font-weight:700">${a}</span></div>`).join('')}</div>`)}
+  ${sec(2, T('Read the sentences', 'أقرأ الجمل'), grid(2, [['cat', 'I can see a cat.'], ['sun', 'I can see the sun.'], ['van', 'I can see a van.'], ['fox', 'I can see a fox.']].map(([k, s]) => `<div style="width:26mm;height:22mm">${pic(k, 'pic', true)}</div>${EN(s, 15, '#0f172a')}`), 'fill'), 'grow')}
+  ${sec(3, T('Look around you and write', 'أنظر حولي وأكتب'), hw('I can see a', { ls: 3 }))}`));
+
+  pages.push(P(`${H('Talk time: All about me', 'وقت الكلام: كلّ شيء عنّي', { tag: 'Talk' })}
+  ${sec(1, T('Read the talk with a friend', 'أقرأ الحوار مع صديق'), talkBox([['sami', 'Hello! What’s your name?', 'مرحباً! ما اسمك؟'], ['cat', 'Hi! My name is Lulu.', 'أهلاً! اسمي لولو.'], ['sami', 'How old are you?', 'كم عمرك؟'], ['cat', 'I’m six. What’s this?', 'عمري ستّ سنوات. ما هذا؟'], ['sami', 'It’s a fish. It’s orange!', 'إنّها سمكة، إنّها برتقاليّة!'], ['cat', 'Goodbye, Sami!', 'مع السلامة يا سامي!']]))}
+  <div class="row" style="flex:1;min-height:0">
+    ${sec(2, T('Draw me', 'أرسم نفسي'), '<div style="height:100%;border:.4mm dashed #94a3b8;border-radius:3mm;background:#fff"></div>', 'grow')}
+    ${sec(3, T('I can…', 'أستطيع أن…'), `<div style="display:flex;flex-direction:column;gap:2.6mm;font-size:12pt">${[['say hello and goodbye', 'أسلّم وأودّع'], ['say my name', 'أقول اسمي'], ['count to 10', 'أعدّ إلى ١٠'], ['say my age', 'أقول عمري'], ['name 8 colours', 'أسمّي ٨ ألوان'], ['say “I can see a …”', 'أقول «أنا أرى…»']].map(([e, a]) => `<div style="display:flex;align-items:center;gap:2.5mm">${box(7, 7)}<span>${EN(e, 12.5, '#0f172a')}<span class="ar" style="font-size:9.5pt;color:#475569;font-weight:600">${a}</span></span></div>`).join('')}</div>`, 'grow')}
+  </div>`));
+  return pages;
+}
+
 async function build(out) {
   K.reset();
   const pages = [...front(), K.P(`${H('My adventure map', 'خريطة مغامرتي', { tag: 'Map' })}${sami('Colour a station each time you finish a group!', 'ألوّن محطّة كلّما أنهيت مجموعة حروف.')}<div style="flex:1;min-height:0">${M.svg('0 0 1000 1100', (() => { const pts = GROUPS.map((_, i) => [i % 2 ? 720 : 280, 120 + i * 160]); return `<path d="M${pts.map(p => p.join(' ')).join(' L')} L500 1060" fill="none" stroke="#111" stroke-width="10" stroke-dasharray="4 22" stroke-linecap="round"/>` + pts.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="70" fill="#fff" stroke="${MTC[i]}" stroke-width="10"/><text x="${x}" y="${y + 18}" text-anchor="middle" font-family="Andika" font-weight="700" font-size="44">${GROUPS[i].slice(0, 4).join(' ')}</text>`).join('') + `<text x="500" y="1080" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="44">★ Certificate</text>`; })())}</div>`)];
@@ -251,14 +326,14 @@ async function build(out) {
     if (k === 3) pages.push(colorByLetter('fish', FISHP, [['1', 'أسود'], ['2', 'برتقاليّ'], ['3', 'أبيض'], ['.', 'أزرق']], { 1: ['d', 'g'], 2: ['o', 'e'], 3: ['h'], '.': ['c', 'k'] }));
     if (k === 5) pages.push(colorByLetter('tree', TREE, [['1', 'أسود'], ['2', 'أخضر'], ['3', 'بنّي'], ['.', 'أبيض']], { 1: ['b', 'l'], 2: ['f', 'v'], 3: ['j'], '.': ['w', 'z'] }));
   });
-  pages.push(abcOrder(), game(), ...diag('Final check', 'Finish'));
+  pages.push(abcOrder(), game(), ...talk(), ...diag('Final check', 'Finish'));
   let pd = 0;
   while ((pages.length + 1) % 4) pages.push(K.P(`${H('Sound speed check', 'اختبار سرعة الأصوات', { tag: 'Speed', stage: 3 })}${sami('Say the sound of each letter as fast as you can. Beat your score!', 'أقول صوت كلّ حرف بأسرع ما أستطيع، وأحاول أن أتفوّق على نفسي.')}${grid(6, shuffle('abcdefghijklmnopqrstuvwxyzsatpinmd'.split(''), 11 + pd++).map(c => big(rnd(0, 3) ? c : c.toUpperCase(), 34, '#111')))}${timer()}`));
   pages.push(K.P(`<div style="border:1.4mm double #B45309;border-radius:9mm;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6mm;text-align:center;padding:12mm;background:radial-gradient(circle at 50% 30%,#FFF8DC,#fff 60%)">
     <div style="height:38mm;width:38mm">${pic('star', 'pic', true)}</div>
     <div style="font-family:Fredoka;font-size:44pt;font-weight:700;color:#B45309">Certificate</div><div style="font-family:Cairo;font-size:18pt;font-weight:900;color:#B45309">شهادة إتقان</div>
     <div style="font-family:Fredoka;font-size:18pt;font-weight:600">Read English with Confidence · Level 1</div>
-    <div style="font-family:Fredoka;font-size:16pt;line-height:2.1">This is to certify that<br>.......................................................................<br>knows all 26 letter sounds! <span class="ar">لإتقانه أصوات الحروف الإنكليزيّة الستّة والعشرين</span></div>
+    <div style="font-family:Fredoka;font-size:16pt;line-height:2.1">This is to certify that<br>.......................................................................<br>knows all 26 letter sounds and says first English sentences!<span class="ar">لإتقانه أصوات الحروف الإنكليزيّة الستّة والعشرين، وقوله أوّل جمله بالإنكليزيّة</span></div>
     <div style="display:flex;gap:30mm;font-family:Fredoka;font-size:14pt;margin-top:4mm"><span>Teacher: ..................</span><span>Date: ..../..../........</span></div>
     <div>${cw('abc', 40)}</div></div>`));
   await K.render(pages, out);
