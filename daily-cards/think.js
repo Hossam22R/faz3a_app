@@ -7,27 +7,32 @@ const { chromium } = require('playwright');
 // lad: سُلّم الكلمات (حرف واحد يتغيّر في كلّ درجة) | har: الحركة تغيّر المعنى | code: الشيفرة | logic: لغز منطقي
 const G = [
   { n: 2, name: 'الصفّ الثاني', c: '#F97316', l: '#FFF1E6',
+    rd: { t: 'جلسَ سامي يحلُّ لغزاً صعباً. حاولَ مرّةً فلم ينجحْ، ثمّ حاولَ مرّةً ثانية. <mark>فكّرَ بهدوءٍ فوجدَ الحلّ</mark>، ففرحَ كثيراً.', q: 'ماذا فعلَ سامي عندما لم ينجح؟', a: 'حاولَ مرّةً ثانيةً وفكّرَ بهدوء.' },
     lad: { from: 'نار', to: 'نوم', clues: ['ضوءٌ يُنير'], ans: ['نور'] },
     har: [{ opts: ['العَلَم', 'العِلْم'], sents: ['نرفعُ ____ في الصباح.', '____ نورٌ يُضيءُ العقول.'], ans: ['العَلَم', 'العِلْم'] }],
     code: { key: [['١', 'ب'], ['٢', 'ي'], ['٣', 'أ'], ['٤', 'م'], ['٥', 'ح'], ['٦', 'ن']], groups: [['٣', '٥', '١'], ['٣', '٤', '٢']], ans: 'أحبُّ أمّي' },
     logic: { lines: ['زينبُ وعليٌّ وحسنٌ أكلوا: تفّاحةً وموزةً وبرتقالة، كلٌّ واحدة.', 'عليٌّ أكلَ الموزة.', 'زينبُ لم تأكلِ التفّاحة.'], ask: 'ماذا أكلَ حسن؟', ans: 'حسنٌ أكلَ التفّاحة (وزينبُ البرتقالة).' } },
   { n: 3, name: 'الصفّ الثالث', c: '#16A34A', l: '#EAFBF0',
+    rd: { t: 'قالتِ المعلّمةُ لتلاميذِها: <mark>العقلُ يقوى كلّما درّبناه</mark>، مثلَ العضلةِ تماماً. لذلك نقرأُ القصصَ ونحلُّ الألغاز. ومَن يتعبْ قليلاً اليومَ، يفرحْ كثيراً غداً.', q: 'بماذا شبّهتِ المعلّمةُ العقل؟', a: 'شبّهتْهُ بالعضلة.' },
     lad: { from: 'كتب', to: 'قلم', clues: ['حيوانٌ وفيٌّ يحرسُ البيت', 'ينبضُ في صدري'], ans: ['كلب', 'قلب'] },
     har: [{ opts: ['كَتَبَ', 'كُتُب'], sents: ['____ عليٌّ الدرسَ.', 'في المكتبةِ ____ كثيرة.'], ans: ['كَتَبَ', 'كُتُبٌ'] },
       { opts: ['جَدّ', 'جِدّ'], sents: ['الـ____ والاجتهادُ طريقُ النجاح.', 'يحكي لي ____ القصص.'], ans: ['جِدُّ', 'جَدّي'] }],
     code: { key: [['١', 'ق'], ['٢', 'م'], ['٣', 'ل'], ['٤', 'ذ'], ['٥', 'ت'], ['٦', 'ب'], ['٧', 'ا'], ['٨', 'ن'], ['٩', 'و'], ['١٠', 'ه']], groups: [['٧', '٣', '٩', '١', '٥'], ['٢', '٨'], ['٤', '١٠', '٦']], ans: 'الوقتُ من ذهب' },
     logic: { lines: ['لعليٍّ وزينبَ وحسنٍ ثلاثُ حقائب: حمراءُ وزرقاءُ وخضراء.', 'حقيبةُ عليٍّ ليست حمراء.', 'حقيبةُ زينبَ ليست زرقاءَ ولا حمراء.'], ask: 'لِمَن الحقيبةُ الحمراء؟', ans: 'لحسن (زينبُ الخضراء، وعليٌّ الزرقاء).' } },
   { n: 4, name: 'الصفّ الرابع', c: '#2563EB', l: '#EAF1FF',
+    rd: { t: 'وُلِدَ العالمُ ابنُ الهيثمِ في مدينةِ البصرة، وكان يسألُ دائماً: لماذا؟ وكيف؟ <mark>لم يقبلْ فكرةً قبلَ أن يجرّبَها</mark> بنفسِه، وبهذه الطريقةِ صارَ من أعظمِ علماءِ الضوءِ في التاريخ.', q: 'ما السؤالانِ اللذانِ كانَ يسألُهما ابنُ الهيثم؟', a: 'لماذا؟ وكيف؟' },
     lad: { from: 'سمك', to: 'قلب', clues: ['خيطٌ من معدنٍ تسري فيه الكهرباء', 'أخذَ الشيءَ بالقوّة'], ans: ['سلك', 'سلب'] },
     har: [{ opts: ['عَلَم', 'عِلْم', 'عَلِمَ'], sents: ['رفرفَ ____ العراقِ عالياً.', '____ أبي بنجاحي ففرح.', 'طالبُ ____ لا يملّ.'], ans: ['عَلَمُ', 'عَلِمَ', 'عِلْمٍ'] }],
     code: { hint: 'كلُّ رقمٍ هو ترتيبُ الحرفِ في الحروفِ الهجائيّة: أ = ١، ب = ٢، ت = ٣، ث = ٤ … أكملِ العدَّ بنفسك!', groups: [['١', '٢٣', '١٨', '٢٣', '٢٤'], ['٢٥', '٢٧', '١٠']], ans: 'العِلمُ نور' },
     logic: { lines: ['في سباقٍ للجري:', 'سارةُ وصلت قبلَ مريم.', 'نورُ وصلت بعدَ مريم.', 'هدى وصلت قبلَ سارة.'], ask: 'رتِّبْهنَّ من الأولى إلى الأخيرة.', slots: 4, ans: 'هدى ← سارة ← مريم ← نور' } },
   { n: 5, name: 'الصفّ الخامس', c: '#9333EA', l: '#F5EDFF',
+    rd: { t: 'في بيتِ الحكمةِ ببغدادَ عاشَ العالمُ محمّدُ بنُ موسى الخوارزميّ. كتبَ كتاباً في علمِ الجبرِ ما زالَ الناسُ يتعلّمونَ منه، ومن اسمِه جاءتْ كلمةُ «خوارزميّة» التي تعملُ بها الحواسيبُ اليوم. <mark>العلمُ الحقيقيُّ يعيشُ بعدَ صاحبِه</mark>.', q: 'في أيِّ مدينةٍ عاشَ الخوارزميّ؟ ولماذا نتذكّرُه اليوم؟', a: 'في بغداد؛ لأنّه كتبَ في الجبر، ومن اسمِه جاءتْ «خوارزميّة».' },
     lad: { from: 'جمل', to: 'حجر', clues: ['أرضٌ مرتفعةٌ عظيمة', 'نربطُ به الأشياء', 'سائلٌ نكتبُ به'], ans: ['جبل', 'حبل', 'حبر'] },
     har: [{ opts: ['البَرّ', 'البُرّ', 'البِرّ'], sents: ['____ بالوالدينِ طاعةٌ لله.', 'سافرنا في ____ لا في البحر.', 'خبزٌ من دقيقِ ____.'], ans: ['البِرُّ', 'البَرِّ', 'البُرِّ'] }],
     code: { hint: 'كُتِبَ مكانَ كلِّ حرفٍ الحرفُ الذي يليه في الترتيبِ الهجائيّ: أ ← ب ، ب ← ت ، ت ← ث …', letters: [['ب', 'ظ', 'م', 'ت'], ['ب', 'م', 'غ', 'م', 'ن']], ans: 'اطلبِ العلم' },
     logic: { lines: ['أعمارُ أربعةِ إخوة: ٦ و٨ و١٠ و١٢ سنة.', 'عمرُ دانة نصفُ عمرِ أحمد.', 'جعفرٌ أكبرُ من باقر.'], ask: 'كم عمرُ كلِّ واحد؟', names: ['أحمد', 'باقر', 'جعفر', 'دانة'], ans: 'دانة ٦ ، باقر ٨ ، جعفر ١٠ ، أحمد ١٢' } },
   { n: 6, name: 'الصفّ السادس', c: '#DB2777', l: '#FFEDF5',
+    rd: { t: 'ليسَ كلُّ ما نسمعُه صحيحاً؛ <mark>فالعاقلُ يسألُ عن الدليلِ قبلَ أن يصدّق</mark>: مَن قالَ هذا؟ وكيفَ عرف؟ وفي لغزِ اليومِ ستسمعُ ثلاثةَ أقوال، واحدٌ منها فقط صادق. فكنْ قاضياً عادلاً، ولا تحكمْ إلّا بدليل.', q: 'اذكرْ سؤالينِ يسألُهما العاقلُ قبلَ أن يصدّق.', a: 'مَن قالَ هذا؟ وكيفَ عرف؟' },
     lad: { from: 'حجر', to: 'أخت', clues: ['وقتُ أوّلِ صلاةٍ في اليوم', 'اعتزازٌ بما نملك', 'جزءٌ من الرِّجْلِ فوقَ الرُّكبة', 'عكسُ «أعطى»'], ans: ['فجر', 'فخر', 'فخذ', 'أخذ'] },
     har: [{ opts: ['ما أجملَ السماءَ!', 'ما أجملُ السماءِ؟'], sents: ['أتعجّبُ: ____', 'أسألُ (الجواب: نجومُها): ____'], ans: ['ما أجملَ السماءَ!', 'ما أجملُ السماءِ؟'] }],
     code: { hint: 'اكتشفِ القاعدةَ بنفسك: كلمةُ «قلم» تُكتبُ بالشيفرة «كمن».', letters: [['ن', 'ه'], ['ح', 'ذ'], ['ي', 'ح', 'ذ']], ans: 'مَن جدَّ وجد', rule: 'كلُّ حرفٍ صارَ الحرفَ الذي يليه هجائيّاً' },
@@ -64,6 +69,10 @@ const pz = (t, s, sub, body, cls = '') => `<div class="pz ${cls}"><div class="ph
 function card(g) {
   return `<div class="card" style="--c:${g.c};--l:${g.l}">
   <div class="top"><div class="br">🧠</div><div><div class="gt">تحدّي العباقرة</div><div class="dt">مهمّةُ يومِ الثلاثاء · أربعةُ ألغازٍ من السهلِ إلى الأصعب</div></div><div class="gr">${g.name}</div></div>
+  <div class="rd"><div class="ph"><span>📖 أقرأُ بصوتٍ عالٍ، ثمّ أكتب</span></div>
+    <div class="rt">${g.rd.t}</div>
+    <div class="wr"><div class="wl"><b>أ.</b> أنسخُ الجملةَ الملوّنةَ بخطٍّ جميل:</div><div class="ln"></div>
+    <div class="wl"><b>ب.</b> ${g.rd.q}</div><div class="ln"></div></div></div>
   <div class="grid">
     ${pz('١. سُلّمُ الكلمات', 1, 'أغيّرُ حرفاً واحداً فقط في كلِّ درجة، وأستعينُ بالتلميح.', ladder(g.lad))}
     ${pz('٢. الحركةُ تغيّرُ المعنى', 2, 'أضعُ كلَّ كلمةٍ في جملتِها الصحيحة.', har(g.har))}
@@ -81,6 +90,7 @@ function ansCard(g) {
   const row = (t, b, f = 1) => `<div class="ar" style="flex:${f}"><div class="at">${t}</div><div class="ab"><div>${b}</div></div></div>`;
   return `<div class="card ans" style="--c:${g.c};--l:${g.l}">
   <div class="top"><div class="br">✅</div><div><div class="gt">حلولُ تحدّي العباقرة</div><div class="dt">كيف فكّرتَ؟ قارنْ إجابتَك</div></div><div class="gr">${g.name}</div></div>
+  ${row('📖 القراءة والكتابة', `${g.rd.q}<br><b>${g.rd.a}</b>`)}
   ${row('١. سُلّمُ الكلمات', `<b>${chain}</b>`)}
   ${row('٢. الحركةُ تغيّرُ المعنى', h, 1.7)}
   ${row('٣. الشيفرة', cd)}
@@ -93,7 +103,7 @@ function ansCard(g) {
   const html = `<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>
   @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
   body{margin:0;font-family:Cairo}
-  .card{width:1080px;height:1400px;box-sizing:border-box;padding:30px 36px;display:flex;flex-direction:column;gap:16px;
+  .card{width:1080px;height:1880px;box-sizing:border-box;padding:30px 36px;display:flex;flex-direction:column;gap:16px;
     background:radial-gradient(circle at 85% 15%,#fff 0,transparent 35%),linear-gradient(170deg,var(--l) 0%,#fff 55%,var(--l) 100%);position:relative;overflow:hidden}
   .card::before{content:'';position:absolute;inset:12px;border:6px dotted var(--c);border-radius:40px;opacity:.35;pointer-events:none}
   .top{display:flex;align-items:center;gap:18px;background:linear-gradient(120deg,#0f172a,#1e293b 60%,var(--c));color:#fff;border-radius:34px;padding:10px 24px;box-shadow:0 8px 0 rgba(0,0,0,.12)}
@@ -138,7 +148,15 @@ function ansCard(g) {
   .nm{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:25px;font-weight:800}
   .ft{background:#1E293B;color:#fff;border-radius:26px;padding:12px 24px;font-size:25px;text-align:center;font-weight:600;line-height:1.6}
   .ft b{color:#FDE68A}
-  .card.ans{height:1350px}
+  .card.ans{height:1560px}
+  .rd{background:#fff;border:5px solid #0F766E;border-radius:30px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.07);flex:none}
+  .rd .ph{background:#0F766E}
+  .rt{font-size:31px;font-weight:700;line-height:1.85;color:#0f172a;padding:8px 26px 4px;text-align:justify}
+  .rt mark{background:#FEF08A;border-radius:8px;padding:0 4px;color:#0f172a}
+  .wr{padding:0 26px 14px}
+  .wl{font-size:25px;font-weight:800;color:#0F766E;margin-top:6px}
+  .wl b{color:#B91C1C}
+  .ln{height:62px;border-bottom:3px dashed #94A3B8;background:repeating-linear-gradient(transparent 0 30px,#E2E8F0 30px 32px,transparent 32px 62px)}
   .ar{flex:1;min-height:0;background:#fff;border:5px solid var(--c);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
   .at{background:var(--c);color:#fff;font-size:28px;font-weight:900;padding:4px 20px}
   .ab{flex:1;display:flex;flex-direction:column;justify-content:center;padding:6px 22px;font-size:29px;font-weight:700;color:#0f172a;line-height:1.7}
@@ -148,10 +166,10 @@ function ansCard(g) {
   const out = path.join(__dirname, 'out');
   fs.mkdirSync(out, { recursive: true });
   const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width: 1080, height: 1400 } });
+  const p = await b.newPage({ viewport: { width: 1080, height: 1880 } });
   await p.setContent(html, { waitUntil: 'networkidle' });
   await p.evaluate(() => document.fonts.ready);
-  const over = await p.evaluate(() => [...document.querySelectorAll('.card')].flatMap((cd, ci) => [...cd.querySelectorAll('.pz,.ar')].map((e, i) => { const r = e.getBoundingClientRect(); return [...e.querySelectorAll('*')].some(x => { const q = x.getBoundingClientRect(); return q.height && (q.bottom > r.bottom + 1 || q.left < r.left - 1 || q.right > r.right + 1); }) ? `${ci}:${i}` : 0; }).filter(Boolean)));
+  const over = await p.evaluate(() => [...document.querySelectorAll('.card')].flatMap((cd, ci) => [...cd.querySelectorAll('.pz,.ar,.rd')].map((e, i) => { const r = e.getBoundingClientRect(); return [...e.querySelectorAll('*')].some(x => { const q = x.getBoundingClientRect(); return q.height && (q.bottom > r.bottom + 1 || q.left < r.left - 1 || q.right > r.right + 1); }) ? `${ci}:${i}` : 0; }).filter(Boolean)));
   if (over.length) console.log('OVERFLOW', over.join(' '));
   const els = await p.$$('.card');
   for (let i = 0; i < els.length; i++) {
