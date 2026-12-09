@@ -42,6 +42,21 @@ const G = [
     sp: { title: 'الهمزةُ المتوسّطة', hint: 'أضعُ دائرةً حولَ الكتابةِ الصحيحة، وأذكرُ السبب.', type: 'pick', items: [['مئشّر', 'مؤشّر', 'مأشّر'], ['رأيس', 'رئيس', 'رؤيس'], ['سؤال', 'سئال', 'سأال'], ['المكافئة', 'المكافأة', 'المكافؤة'], ['فأة', 'فؤة', 'فئة']], ans: ['مؤشّر (ضمّة قبلها)', 'رئيس (الهمزةُ مكسورة)', 'سؤال (ضمّة قبلها)', 'المكافأة (فتحة)', 'فئة (كسرة قبلها)'] } },
 ];
 
+// تحدّي اللسان: جملةٌ صعبةٌ تُقرأ وتُتهجّى كلمتُها الملوّنة، وتُرسَلُ بصمةً صوتيّة
+const TW = {
+  2: { s: 'ظَهَرَ ظِلُّ الضِّفْدِعِ الضَّخْمِ خَلْفَ <u>الصَّخْرَةِ</u> الذَّهَبِيَّةِ.', w: 'الصَّخْرَة',
+       sp: 'ألِف، لامٌ شمسيّة (لا تُنطَق)، صادٌ مفتوحةٌ مشدّدة، خاءٌ ساكنة، راءٌ مفتوحة، تاءٌ مربوطة' },
+  3: { s: 'ذَهَبَ ذِئْبٌ ذَكِيٌّ إِلى <u>ذِرْوَةِ</u> الجَبَلِ لِيَأْخُذَ ذَهَبَ الكَنْزِ.', w: 'ذِرْوَة',
+       sp: 'ذالٌ مكسورة، راءٌ ساكنة، واوٌ مفتوحة، تاءٌ مربوطة' },
+  4: { s: 'ثَلاثَةُ <u>ثَعالِبَ</u> ثَقيلَةٍ ثَقَبَتْ ثَلاثَةَ جُدْرانٍ في قَلْعَةِ الثَّلْجِ.', w: 'ثَعالِب',
+       sp: 'ثاءٌ مفتوحة، عينٌ مفتوحة، ألِف، لامٌ مكسورة، باء' },
+  5: { s: 'قَفَزَ القائِدُ فَوْقَ قُضْبانِ القِطارِ في قَلْبِ القَلْعَةِ، فَالْتَقَطَ قِطْعَةَ الياقوتِ <u>القُرْمُزِيَّةَ</u>.', w: 'القُرْمُزِيَّة',
+       sp: 'ألِف، لامٌ قمريّةٌ ساكنة، قافٌ مضمومة، راءٌ ساكنة، ميمٌ مضمومة، زايٌ مكسورة، ياءٌ مفتوحةٌ مشدّدة، تاءٌ مربوطة' },
+  6: { s: 'اِسْتَطاعَ المُسْتَكْشِفونَ المُتَسابِقونَ أَنْ يَسْتَخْرِجوا الجَواهِرَ <u>المُتَلَأْلِئَةَ</u> مِنْ مُسْتَوْدَعاتِ المَنْجَمِ المُظْلِمِ.', w: 'المُتَلَأْلِئَة',
+       sp: 'ألِف، لامٌ قمريّةٌ ساكنة، ميمٌ مضمومة، تاءٌ مفتوحة، لامٌ مفتوحة، همزةٌ ساكنةٌ على الألف، لامٌ مكسورة، همزةٌ مفتوحةٌ على النبرة، تاءٌ مربوطة' },
+};
+G.forEach(g => (g.tw = TW[g.n]));
+
 // شبكةُ المنجم: كلماتٌ أفقيّة (من اليمين) وعموديّة (من الأعلى)
 function grid(words, N, seed) {
   let s = seed;
@@ -69,7 +84,7 @@ function grid(words, N, seed) {
 
 // شخصيّة مكعّبة أصليّة تحملُ معولاً
 const hero = (c, s = 92) => `<svg viewBox="0 0 70 80" width="${s}" height="${s * 8 / 7}"><rect x="15" y="2" width="30" height="26" rx="3" fill="#FDE68A" stroke="#0f172a" stroke-width="2.5"/><rect x="21" y="12" width="6" height="6" fill="#0f172a"/><rect x="33" y="12" width="6" height="6" fill="#0f172a"/><rect x="25" y="21" width="10" height="3" fill="#0f172a"/><rect x="12" y="30" width="36" height="28" rx="2" fill="${c}" stroke="#0f172a" stroke-width="2.5"/><rect x="2" y="30" width="10" height="24" rx="2" fill="${c}" stroke="#0f172a" stroke-width="2.5"/><rect x="48" y="30" width="10" height="24" rx="2" fill="${c}" stroke="#0f172a" stroke-width="2.5"/><rect x="14" y="58" width="15" height="20" rx="1" fill="#1e3a8a" stroke="#0f172a" stroke-width="2.5"/><rect x="31" y="58" width="15" height="20" rx="1" fill="#1e3a8a" stroke="#0f172a" stroke-width="2.5"/><path d="M55 52 L66 22" stroke="#92400E" stroke-width="4"/><path d="M58 18 Q66 14 70 24" fill="none" stroke="#64748B" stroke-width="5" stroke-linecap="round"/></svg>`;
-const quest = (no, icon, t, body) => `<div class="q"><div class="qh"><span class="qi">${icon}</span><span class="qt">المهمّة ${no}: ${t}</span><span class="xp">+25 XP</span></div><div class="qb">${body}</div></div>`;
+const quest = (no, icon, t, body, xp = '+25 XP', cls = '') => `<div class="q ${cls}"><div class="qh"><span class="qi">${icon}</span><span class="qt">${no ? `المهمّة ${no}: ` : ''}${t}</span><span class="xp">${xp}</span></div><div class="qb">${body}</div></div>`;
 const line = () => '<div class="ln"></div>';
 const block = ch => `<span class="bk">${ch}</span>`;
 
@@ -90,6 +105,7 @@ function card(g) {
   ${quest('٢', '⛏️', 'منجمُ الكلمات', mine)}
   ${quest('٣', '🔨', 'طاولةُ الصناعة', `<div class="hint">أُرتّبُ المكعّباتِ لأصنعَ كلمةً من المغامرة.</div>${craft}`)}
   ${quest('٤', '✍️', `إملاءُ البطل: ${g.sp.title}`, `<div class="hint">${g.sp.hint}</div>${spBody(g.sp)}`)}
+  ${quest('', '🎙️', 'تحدّي اللسان · المهمّةُ السرّيّة', `<div class="tw">${g.tw.s}</div><div class="hint">🔊 أقرأُ الجملةَ ثلاثَ مرّاتٍ بلا خطأ، ثمّ أتهجّى الكلمةَ الملوّنةَ حرفاً حرفاً مع حركاتِها، وأُرسلُها <b>بصمةً صوتيّة</b> 🎧</div>`, '+50 XP 🎁', 'bonus')}
   <div class="ft">🏆 جمعتَ 100 XP؟ <b>ارتقيتَ إلى المستوى ٢!</b> · المغامرةُ القادمة: كهفُ الألغاز 🔦</div>
 </div>`;
 }
@@ -102,6 +118,7 @@ function ansCard(g) {
   ${row('⛏️ منجمُ الكلمات', `الكلماتُ: <b>${g.words.join('، ')}</b> (أفقيّاً من اليمين أو عموديّاً من الأعلى)`)}
   ${row('🔨 طاولةُ الصناعة', `<b>${g.craft.map(r => r[r.length - 1]).join('  ·  ')}</b>`)}
   ${row(`✍️ ${g.sp.title}`, `<b>${g.sp.ans.join('<br>')}</b>`)}
+  ${row('🎙️ تحدّي اللسان', `تهجئةُ «<b>${g.tw.w}</b>»:<br><b>${g.tw.sp}</b>`)}
   <div class="ft">أحسنتَ يا بطل! 🌟 <b>مغامرةُ الغد: كهفُ الألغاز</b></div>
 </div>`;
 }
@@ -154,6 +171,13 @@ function ansCard(g) {
   .pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
   .bxs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .sb{height:150px;border:4px dashed var(--c);border-radius:8px;background:#fff;text-align:center;font-size:25px;padding-top:4px}
+  .bonus{background:#1e1b4b;border-color:#FACC15}
+  .bonus .qh{background:linear-gradient(90deg,#7C3AED,#DB2777)}
+  .bonus .xp{background:#FACC15}
+  .tw{font-size:38px;font-weight:900;line-height:2;color:#fff;text-align:center}
+  .tw u{text-decoration:none;color:#0f172a;background:#FACC15;border-radius:8px;padding:0 8px}
+  .bonus .hint{color:#FDE68A;text-align:center}
+  .bonus .hint b{color:#fff}
   .ft{background:#0f172a;color:#fff;padding:10px 22px;font-size:26px;text-align:center;font-weight:700;border:5px solid var(--c);line-height:1.6}
   .ft b{color:#FEF08A}
   .ar{background:#FFFBEB;border:5px solid #0f172a;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;box-shadow:6px 6px 0 #000}
