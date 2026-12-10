@@ -32,7 +32,7 @@ const p2 = `
 ${Q('٣', 'سُلّمٌ كهربائيٌّ في أحد المراكز التجاريّة طوله <b class="ltr">20 m</b>، ويصنع مع الأرض (خطّ أفقيّ) زاويةً قياسها <b class="ltr">30°</b>. جدي ارتفاع السلّم عن الأرض.', `${lines(4)}<div class="draw">الرسم</div>`, 'grow')}
 ${Q('٤', 'زاويةٌ مركزيّة طول قوسها <b class="ltr">12 cm</b>، وطول نصف قطر دائرتها <b class="ltr">16 cm</b>. فما قياسها الدائري؟', lines(6), 'grow g9')}
 ${Q('٥', 'حُلّي المثلّث <b class="ltr">ABC</b> القائم الزاوية في <b class="ltr">B</b>، وكان فيه <b class="ltr">AB = 8 cm</b> و <b class="ltr">AC = 16 cm</b>.', `${lines(11)}<div class="draw tall">الرسم</div>`, 'grow2')}
-<div class="end">مع تمنيّاتي لكنّ بالنجاح والتوفيق 🌸 · المدرّسة مروة الشمري</div>
+<div class="end">مع تمنيّاتي لكنّ بالنجاح والتوفيق · المدرّسة مروة الشمري</div>
 `;
 
 const html = `<!doctype html><html dir="rtl"><head><meta charset="utf-8">
