@@ -1,5 +1,5 @@
 // أسئلة الرياضيّات — المدرّسة مروة الشمري، إعداديّة الشهباء للبنات (الإجابة على ورقة الأسئلة)
-// التشغيل: node exams/shahbaa-math/build.js → exams/shahbaa-math/shahbaa-math-questions.pdf + معاينات PNG
+// التشغيل: node exams/shahbaa-math/build.js → exams/shahbaa-math/shahbaa-math-bw.pdf + معاينات PNG
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
@@ -55,7 +55,7 @@ header{flex:none;border:.6mm solid #333;border-radius:3mm;overflow:hidden}
 .qb:has(.draw){flex-direction:row;align-items:stretch;gap:4mm}
 .qb:has(.draw) .lines{flex:1;height:auto !important}
 .qb .draw{align-self:flex-start;margin-top:2mm}
-.qh{display:flex;align-items:flex-start;gap:3mm;background:#ededed;border-bottom:.45mm solid #888;padding:1.8mm 4mm}
+.qh{display:flex;align-items:flex-start;gap:3mm;background:#fff;border-bottom:.45mm solid #333;padding:1.8mm 4mm}
 .qn{flex:none;background:#2b2b2b;color:#fff;font-weight:900;font-size:13pt;border-radius:1.5mm;padding:0 3mm;line-height:1.6}
 .qt{flex:1;font-size:12.5pt;font-weight:700;line-height:1.75}
 .qt b{font-weight:800}
@@ -92,7 +92,7 @@ header{flex:none;border:.6mm solid #333;border-radius:3mm;overflow:hidden}
   await p.evaluate(() => document.fonts.ready);
   const bad = await p.evaluate(() => [...document.querySelectorAll('.page')].flatMap((pg, i) => { const r = pg.getBoundingClientRect(); return [...pg.querySelectorAll('.q,.end,header')].filter(e => e.getBoundingClientRect().bottom > r.bottom - 30).map(e => i + ':' + e.className); }));
   if (bad.length) console.log('OVERFLOW', bad);
-  await p.pdf({ path: path.join(dir, 'shahbaa-math-questions.pdf'), format: 'A4', printBackground: true, preferCSSPageSize: true });
+  await p.pdf({ path: path.join(dir, 'shahbaa-math-bw.pdf'), format: 'A4', printBackground: true, preferCSSPageSize: true });
   const pages = await p.$$('.page');
   for (let i = 0; i < pages.length; i++) await pages[i].screenshot({ path: path.join(dir, `preview-${i + 1}.png`) });
   await b.close();
