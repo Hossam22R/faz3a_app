@@ -36,6 +36,16 @@ const css = fs.readFileSync(path.join(__dirname, 'weird.js'), 'utf8').split('<st
 .f{width:46px;border:4px solid #0f172a;border-radius:24px 24px 8px 8px;background:#FDE68A;display:flex;align-items:flex-end;justify-content:center;font-size:20px;font-weight:900;padding-bottom:4px}
 .f.dn{background:#F43F5E;color:#fff;height:70px !important}
 .gap{width:30px}
+.shop{width:100%;border-collapse:separate;border-spacing:0;border:4px solid #0f172a;border-radius:14px;overflow:hidden;font-size:27px}
+.shop th{background:#DCFCE7;font-weight:900;padding:6px;border-bottom:4px solid #0f172a}
+.shop td{height:58px;border-bottom:2px dashed #94A3B8;padding:0 12px;background:#fff}
+.shop td+td,.shop th+th{border-right:4px solid #0f172a;width:34%}
+.shop tr.tot td{background:#F0FDF4;font-weight:900;border-bottom:none;border-top:4px solid #0f172a}
+.k2{display:inline-flex;width:38px;height:38px;border-radius:50%;background:#16A34A;color:#fff;align-items:center;justify-content:center;font-weight:900;font-size:22px}
+.rows2{display:flex;flex-direction:column;gap:12px;font-size:26px;font-weight:800;line-height:2}
+.rows2 b{color:#16A34A}
+.sm2{display:inline-block;width:150px;height:50px;border:4px dashed #16A34A;border-radius:10px;background:#fff;vertical-align:middle}
+.sm2.w{width:170px}
 .tri{display:flex;align-items:center;justify-content:center;gap:24px}
 .ans2{display:flex;align-items:center;justify-content:center;gap:14px;font-size:34px;font-weight:900}
 .ans2 span{width:140px;height:64px;border:4px dashed #F43F5E;border-radius:12px;background:#fff}
@@ -63,12 +73,14 @@ const html = `<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>
 <div class="rules">أكملُ المربّعَ بالأعداد<br><b>١ و ٣ و ٧ و ٩</b><br>حتّى يكونَ مجموعُ كلِّ<br>صفٍّ وعمودٍ وقُطرٍ = <b>١٥</b> ✨</div></div>
 </div></div>
 
-<div class="q" style="--c:#F43F5E"><div class="qh"><b>🔺</b><h2>التحدّي ٣: كم مثلّثاً ترى؟</h2><i>+٣٠ XP</i></div><div class="qb">
-<div class="p">أنظرُ جيّداً… ليسَ الجوابُ ٤ كما يظنُّ أغلبُ الناس! 👀 أعدُّ المثلّثاتِ الصغيرةَ والكبيرةَ معاً.</div>
-<div class="tri"><svg viewBox="0 0 600 340" width="560" height="318"><path d="M300 20 L40 320 L560 320 Z" fill="#FFF1F2" stroke="#0f172a" stroke-width="7" stroke-linejoin="round"/>${[170, 300, 430].map(x => `<path d="M300 20 L${x} 320" stroke="#0f172a" stroke-width="6"/>`).join('')}</svg>
-<div class="rules">💡 طريقةُ البطل:<br>أعدُّ المثلّثاتِ <b>الصغيرة</b> أوّلاً،<br>ثمّ كلَّ <b>اثنين</b> معاً،<br>ثمّ <b>ثلاثة</b>، ثمّ <b>الكبير</b>.</div></div>
-<div class="ans2">عددُ المثلّثات = <span></span></div>
-<div class="bonus">🏆 <b>للكبار (٥ و٦):</b> لو رسمنا خطّاً أفقيّاً في منتصفِ الشكلِ يقطعُ الخطوطَ كلَّها، كم مثلّثاً يصبح؟ ……………</div>
+<div class="q" style="--c:#16A34A"><div class="qh"><b>🛒</b><h2>التحدّي ٣: مهمّةٌ في السوق</h2><i>+٣٠ XP</i></div><div class="qb">
+<div class="p">أذهبُ مع أهلي إلى السوق، أو آخذُ <em>فاتورةً حقيقيّةً</em> من البيت، وأكتبُ ٤ أغراضٍ وأسعارَها بالدينار:</div>
+<table class="shop"><tr><th>الغرض</th><th>السعر (دينار)</th></tr>${[1, 2, 3, 4].map(i => `<tr><td><span class="k2">${ar(i)}</span></td><td></td></tr>`).join('')}<tr class="tot"><td>المجموع ➕</td><td></td></tr></table>
+<div class="rows2">
+<div>💵 دفعنا للبائعِ ورقةً نقديّةً قيمتُها <span class="sm2"></span> دينار، فكم <b>الباقي</b>؟ <span class="sm2"></span></div>
+<div>🏷️ أغلى غرض: <span class="sm2 w"></span> وأرخصُ غرض: <span class="sm2 w"></span></div><div>➖ الفرقُ بينَ سعرَيهما: <span class="sm2"></span> دينار</div>
+</div>
+<div class="bonus">🏆 <b>للكبار (٥ و٦):</b> لو اشترينا من كلِّ غرضٍ <b>٣ قطع</b> بدلَ واحدة، كم يصبحُ المجموع؟ وهل يكفي مبلغُ ١٠٠٬٠٠٠ دينار لشرائها؟</div>
 </div></div>
 
 <div class="q" style="--c:#7C3AED"><div class="qh"><b>🔮</b><h2>لغزُ الكبار (٥ و ٦): العددُ ١٠٨٩</h2><i>+٤٠ XP</i></div><div class="qb">
