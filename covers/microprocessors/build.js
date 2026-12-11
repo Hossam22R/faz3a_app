@@ -13,7 +13,6 @@ const FX = B + W / 2, SX = B + W + S / 2, BX = B + W + S + W / 2;   // مراك�
 const SAFE = 12;
 
 const TEACHER_URL = 'https://wa.me/qr/RV54F2FZLW5IE1?s=r';     // مستخرج من صورة الباركود المرسلة
-const WISAL_URL = 'https://wa.me/9647744482082';                // واتساب المطبعة ٠٧٧٤٤٤٨٢٠٨٢
 const YEAR = '2026 – 2027';                                      // أرقام إنكليزية حسب طلب صاحب العمل
 const TEACHER_NAME = 'الدكتورة المهندسة ورود الساعدي';
 
@@ -163,18 +162,14 @@ ${T(fL + SAFE + 11, TH - B - SAFE + 0.5, 2.6, 'تواصل مع المدرّسة'
  ${i < 3 ? `<line x1="${BX - 52}" y1="${144.5 + i * 12}" x2="${BX + 52}" y2="${144.5 + i * 12}" stroke="#334155" stroke-width=".25" stroke-dasharray="1 1"/>` : ''}`).join('')}
 </g>
 <!-- الباركودان -->
-${qr(TEACHER_URL, BX - 12, 193, 24)}
-${T(BX, 222.5, 3.4, 'تواصل مع مدرّسة المادة', '#a5f3fc', 700)}
-${T(BX, 228.5, 2.8, 'امسح الرمز بكاميرا الهاتف للتواصل عبر واتساب', '#94a3b8', 600)}
+${qr(TEACHER_URL, BX - 13, 203, 26)}
+${T(BX, 234.5, 3.6, 'تواصل مع مدرّسة المادة', '#a5f3fc', 700)}
+${T(BX, 240.5, 2.9, 'امسح الرمز بكاميرا الهاتف للتواصل عبر واتساب', '#94a3b8', 600)}
 <!-- باركود المطبعة صغير بجانب اسمها -->
-<!-- المطبعة: سطر صغير مع الشعار وباركود صغير -->
-<circle cx="${BX + 38}" cy="262" r="6.5" fill="#F4E8CB" stroke="#D4A646" stroke-width=".45"/>
-<image href="${logo}" x="${BX + 38 - 5}" y="${262 - 4.8}" width="10" height="9.6"/>
-<text x="${BX + 29}" y="261" font-size="4" font-weight="800" fill="#e2e8f0" text-anchor="start">مطبعة مؤسسة وصال التعليمية</text>
-<text x="${BX + 29}" y="266.5" font-size="2.7" font-weight="600" fill="#93c5fd" text-anchor="start">طباعة الملازم المدرسية بجودة عالية · لجميع المراحل والمواد</text>
-${qr(WISAL_URL, BX - 64, 256, 12)}
-${T(BX - 58, 271.3, 2.1, 'واتساب المطبعة', '#94a3b8', 600)}
-${T(BX, TH - B - SAFE + 1, 3, 'تصميم منصة وصال التعليمية · ٠٧٧٤٤٤٨٢٠٨٢', '#64748b', 700)}
+<!-- عبارة التصميم فقط: صغيرة مع الشعار أسفل الظهر -->
+<circle cx="${BX + 21}" cy="${TH - B - SAFE - 1.2}" r="3.6" fill="#F4E8CB" stroke="#D4A646" stroke-width=".3"/>
+<image href="${logo}" x="${BX + 21 - 2.8}" y="${TH - B - SAFE - 1.2 - 2.7}" width="5.6" height="5.4"/>
+<text x="${BX + 16}" y="${TH - B - SAFE}" font-size="3.2" font-weight="700" fill="#94a3b8" text-anchor="start">تصميم مؤسسة وصال التعليمية</text>
 </svg>`;
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
