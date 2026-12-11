@@ -5,8 +5,9 @@ const { chromium } = require('playwright');
 
 const AB = 'ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي'.split(' ');
 const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
-const val = w => [...w].reduce((s, ch) => s + AB.indexOf(ch) + 1, 0);
-if (val('علي') !== 69) throw new Error('weight check');
+const val = w => [...w.replace(/[أإآء]/g, 'ا')].reduce((s, ch) => s + (ch === 'ة' ? 3 : AB.indexOf(ch) + 1), 0);
+const PAIRS = [['🐘 فيل', '🐜 نملة'], ['🦁 أسد', '🐱 قطة'], ['🌊 بحر', '🏞️ نهر'], ['🐋 حوت', '🐟 سمكة']];
+if (val('قلم') !== 68 || val('نملة') !== 75 || val('فيل') !== 71) throw new Error('weight check');
 
 const html = `<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap');
@@ -40,6 +41,11 @@ body{margin:0;font-family:Cairo}
 .wex{font-size:28px;font-weight:800;text-align:center;background:#F0FDF4;border-radius:12px;padding:6px}
 .wex b{color:#16A34A}
 .rows{display:flex;flex-direction:column;gap:10px}
+.prs{display:grid;grid-template-columns:1fr;gap:10px;padding:0 60px}
+.pr{display:flex;align-items:center;gap:8px;background:#F0FDF4;border:3px solid #16A34A;border-radius:14px;padding:8px 10px}
+.pr .w{flex:1;font-size:28px;font-weight:900;text-align:center;white-space:nowrap}
+.pr .sum{width:120px;height:58px;border:4px dashed #16A34A;border-radius:10px;background:#fff;flex:none}
+.pr .vs{font-size:30px}
 .r{display:flex;align-items:center;gap:12px;font-size:27px;font-weight:800}
 .r .lb{width:200px;flex:none;white-space:nowrap}.r .nm{flex:1.2;height:62px;border-bottom:4px dashed #94A3B8}.r .eq{font-size:30px}.r .sum{width:150px;height:62px;border:4px dashed #16A34A;border-radius:12px}
 .hand{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -62,13 +68,15 @@ body{margin:0;font-family:Cairo}
 <div class="bonus">🏆 <b>للأبطالِ الكبار (٥ و٦):</b> هل تُصدّقُ أنّ هناك <b>جملةً</b> كاملةً تُقرأُ من الجهتين؟ «ساكب كاس» 🥤 جرّبْ قراءتَها حرفاً حرفاً من اليسار!</div>
 </div></div>
 
-<div class="q" style="--c:#16A34A"><div class="qh"><b>⚖️</b><h2>التحدّي ٢: كم يزنُ اسمُك؟</h2><i>+٣٠ XP</i></div><div class="qb">
-<div class="p">لكلِّ حرفٍ رقمُه في الترتيبِ الهجائيّ. أجمعُ أرقامَ حروفِ الاسمِ فأعرفُ <em>وزنَه</em>!</div>
+<div class="q" style="--c:#16A34A"><div class="qh"><b>⚖️</b><h2>التحدّي ٢: ميزانُ الكلمات</h2><i>+٣٠ XP</i></div><div class="qb">
+<div class="p">لكلِّ حرفٍ رقمُه في الترتيبِ الهجائيّ. أجمعُ أرقامَ حروفِ الكلمةِ فأعرفُ <em>وزنَها</em>!</div>
 <div class="abc">${AB.map((c, i) => `<div><b>${c}</b><span>${ar(i + 1)}</span></div>`).join('')}</div>
 <div class="nt">💡 الهمزةُ بكلِّ أشكالِها (أ إ آ ء) = ١ · التاءُ المربوطةُ (ة) = ٣ · الألفُ المقصورةُ (ى) = ٢٨</div>
-<div class="wex">مثال: علي = ع (${ar(18)}) + ل (${ar(23)}) + ي (${ar(28)}) = <b>${ar(val('علي'))}</b></div>
-<div class="rows">${['اسمي', 'اسمُ أبي', 'اسمُ أمّي', 'اسمُ أخي/أختي'].map(t => `<div class="r"><span class="lb">${t}:</span><span class="nm"></span><span class="eq">=</span><span class="sum"></span></div>`).join('')}</div>
-<div class="p">🏋️ مَن صاحبُ <em>الاسمِ الأثقل</em> في عائلتي؟ ……………………</div>
+<div class="wex">مثال: قلم = ق (${ar(21)}) + ل (${ar(23)}) + م (${ar(24)}) = <b>${ar(val('قلم'))}</b></div>
+<div class="p">🤔 أُخمّنُ أوّلاً: أيُّهما <em>أثقلُ بالحروف</em>؟ ثمّ أحسبُ وأتأكّد!</div>
+<div class="prs">${PAIRS.map(([a, b]) => `<div class="pr"><span class="w">${a}</span><span class="sum"></span><span class="vs">⚖️</span><span class="sum"></span><span class="w">${b}</span></div>`).join('')}</div>
+<div class="p">😲 ماذا اكتشفت؟ هل الأكبرُ حجماً أثقلُ دائماً؟ ……………………………………</div>
+<div class="bonus">🏆 <b>تحدٍّ إضافيّ:</b> أبحثُ عن أثقلِ كلمةٍ من ثلاثةِ حروف… مَن يجدُ الأثقلَ في الصفّ؟</div>
 </div></div>
 
 <div class="q" style="--c:#8B5CF6"><div class="qh"><b>✋</b><h2>التحدّي ٣: اليدُ الأخرى</h2><i>+٣٠ XP</i></div><div class="qb">
