@@ -127,7 +127,6 @@ ${T(FX, 272.5, 6, TEACHER_NAME, '#fff', 800)}
 <!-- باركود المدرّس على الواجهة -->
 ${qr(TEACHER_URL, fL + SAFE, TH - B - SAFE - 26, 22)}
 ${T(fL + SAFE + 11, TH - B - SAFE + 0.5, 2.6, 'تواصل مع المدرّسة', '#a5f3fc', 700)}
-${T(FX + 10, TH - B - SAFE - 1, 3.4, 'مطبعة مؤسسة وصال التعليمية', '#94a3b8', 700)}
 
 <!-- ===== الكعب ===== -->
 <rect x="${fR}" y="0" width="${S}" height="${TH}" fill="#030916"/>
@@ -140,7 +139,6 @@ ${T(FX + 10, TH - B - SAFE - 1, 3.4, 'مطبعة مؤسسة وصال التعل�
  <text x="40" y="2.1" font-size="5.4" font-weight="900" fill="#2dd4f5" text-anchor="middle">المعالجات الدقيقة</text>
  <text x="-18" y="1.6" font-size="3.6" font-weight="700" fill="#fff" text-anchor="middle">الثالث المهني</text>
  <text x="-50" y="1.6" font-size="3.4" font-weight="700" fill="#67e8f9" text-anchor="middle" direction="ltr">${YEAR}</text>
- <text x="-100" y="1.4" font-size="3" font-weight="700" fill="#94a3b8" text-anchor="middle">مطبعة وصال</text>
 </g>
 
 <!-- ===== الظهر ===== -->
@@ -169,13 +167,13 @@ ${qr(TEACHER_URL, BX - 12, 193, 24)}
 ${T(BX, 222.5, 3.4, 'تواصل مع مدرّسة المادة', '#a5f3fc', 700)}
 ${T(BX, 228.5, 2.8, 'امسح الرمز بكاميرا الهاتف للتواصل عبر واتساب', '#94a3b8', 600)}
 <!-- باركود المطبعة صغير بجانب اسمها -->
-${qr(WISAL_URL, BX - 72, 254, 13)}
-${T(BX - 65.5, 270.5, 2.3, 'واتساب المطبعة', '#94a3b8', 600)}
-<!-- المطبعة -->
-<circle cx="${BX}" cy="245" r="10" fill="#F4E8CB" stroke="#D4A646" stroke-width=".6"/>
-<image href="${logo}" x="${BX - 7.7}" y="${245 - 7.4}" width="15.4" height="14.8"/>
-${T(BX, 264, 6.2, 'مطبعة مؤسسة وصال التعليمية', '#fff', 900)}
-${T(BX, 271, 3.8, 'طباعة الملازم المدرسية بجودة عالية · لجميع المراحل والمواد', '#93c5fd', 600)}
+<!-- المطبعة: سطر صغير مع الشعار وباركود صغير -->
+<circle cx="${BX + 38}" cy="262" r="6.5" fill="#F4E8CB" stroke="#D4A646" stroke-width=".45"/>
+<image href="${logo}" x="${BX + 38 - 5}" y="${262 - 4.8}" width="10" height="9.6"/>
+<text x="${BX + 29}" y="261" font-size="4" font-weight="800" fill="#e2e8f0" text-anchor="start">مطبعة مؤسسة وصال التعليمية</text>
+<text x="${BX + 29}" y="266.5" font-size="2.7" font-weight="600" fill="#93c5fd" text-anchor="start">طباعة الملازم المدرسية بجودة عالية · لجميع المراحل والمواد</text>
+${qr(WISAL_URL, BX - 64, 256, 12)}
+${T(BX - 58, 271.3, 2.1, 'واتساب المطبعة', '#94a3b8', 600)}
 ${T(BX, TH - B - SAFE + 1, 3, 'تصميم منصة وصال التعليمية · ٠٧٧٤٤٤٨٢٠٨٢', '#64748b', 700)}
 </svg>`;
 
