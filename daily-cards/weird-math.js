@@ -12,6 +12,8 @@ const SQ = [[2, 7, 6], [9, 5, 1], [4, 3, 8]];
 const sums = [...SQ.map(r => r[0] + r[1] + r[2]), ...[0, 1, 2].map(c => SQ[0][c] + SQ[1][c] + SQ[2][c]), SQ[0][0] + SQ[1][1] + SQ[2][2], SQ[0][2] + SQ[1][1] + SQ[2][0]];
 if (sums.some(s => s !== 15)) throw new Error('square');
 const GIVEN = [[0, 0], [0, 2], [1, 1], [2, 0], [2, 2]];
+// المثلّثات: ٥ خطوطٍ من الرأس إلى القاعدة ← C(5,2) = ١٠؛ ومع خطٍّ أفقيّ ← ٢٠
+const C2 = n => n * (n - 1) / 2; if (C2(5) !== 10) throw new Error('tri');
 const t1089 = n => { const rv = x => +String(x).padStart(3, '0').split('').reverse().join(''); const d = Math.abs(n - rv(n)); return d + rv(d); };
 for (let n = 100; n <= 999; n++) { const s = String(n); if (s[0] !== s[2] && t1089(n) !== 1089) throw new Error('1089 ' + n); }
 
@@ -34,6 +36,9 @@ const css = fs.readFileSync(path.join(__dirname, 'weird.js'), 'utf8').split('<st
 .f{width:46px;border:4px solid #0f172a;border-radius:24px 24px 8px 8px;background:#FDE68A;display:flex;align-items:flex-end;justify-content:center;font-size:20px;font-weight:900;padding-bottom:4px}
 .f.dn{background:#F43F5E;color:#fff;height:70px !important}
 .gap{width:30px}
+.tri{display:flex;align-items:center;justify-content:center;gap:24px}
+.ans2{display:flex;align-items:center;justify-content:center;gap:14px;font-size:34px;font-weight:900}
+.ans2 span{width:140px;height:64px;border:4px dashed #F43F5E;border-radius:12px;background:#fff}
 .mul{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .mul div{display:flex;align-items:center;justify-content:center;gap:10px;font-size:38px;font-weight:900;background:#FFF1F2;border:3px solid #F43F5E;border-radius:14px;padding:6px}
 .mul span{width:90px;height:56px;border:4px dashed #F43F5E;border-radius:10px;background:#fff}
@@ -58,11 +63,12 @@ const html = `<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>
 <div class="rules">أكملُ المربّعَ بالأعداد<br><b>١ و ٣ و ٧ و ٩</b><br>حتّى يكونَ مجموعُ كلِّ<br>صفٍّ وعمودٍ وقُطرٍ = <b>١٥</b> ✨</div></div>
 </div></div>
 
-<div class="q" style="--c:#F43F5E"><div class="qh"><b>🖐️</b><h2>التحدّي ٣: جدولُ ٩ في أصابعي</h2><i>+٣٠ XP</i></div><div class="qb">
-<div class="p">أفتحُ أصابعي العشرة. لأحسبَ <em>٩ × ٤</em> أُنزلُ الإصبعَ الرابع: الأصابعُ قبلَه = <b>عشرات</b> (٣)، والأصابعُ بعدَه = <b>آحاد</b> (٦)… إذن ٩ × ٤ = <em>٣٦</em> 🤯</div>
-${hands}
-<div class="p">الآن دوري! أحسبُ بأصابعي:</div>
-<div class="mul">${[3, 7, 8].map(n => `<div>٩ × ${ar(n)} =<span></span></div>`).join('')}</div>
+<div class="q" style="--c:#F43F5E"><div class="qh"><b>🔺</b><h2>التحدّي ٣: كم مثلّثاً ترى؟</h2><i>+٣٠ XP</i></div><div class="qb">
+<div class="p">أنظرُ جيّداً… ليسَ الجوابُ ٤ كما يظنُّ أغلبُ الناس! 👀 أعدُّ المثلّثاتِ الصغيرةَ والكبيرةَ معاً.</div>
+<div class="tri"><svg viewBox="0 0 600 340" width="560" height="318"><path d="M300 20 L40 320 L560 320 Z" fill="#FFF1F2" stroke="#0f172a" stroke-width="7" stroke-linejoin="round"/>${[170, 300, 430].map(x => `<path d="M300 20 L${x} 320" stroke="#0f172a" stroke-width="6"/>`).join('')}</svg>
+<div class="rules">💡 طريقةُ البطل:<br>أعدُّ المثلّثاتِ <b>الصغيرة</b> أوّلاً،<br>ثمّ كلَّ <b>اثنين</b> معاً،<br>ثمّ <b>ثلاثة</b>، ثمّ <b>الكبير</b>.</div></div>
+<div class="ans2">عددُ المثلّثات = <span></span></div>
+<div class="bonus">🏆 <b>للكبار (٥ و٦):</b> لو رسمنا خطّاً أفقيّاً في منتصفِ الشكلِ يقطعُ الخطوطَ كلَّها، كم مثلّثاً يصبح؟ ……………</div>
 </div></div>
 
 <div class="q" style="--c:#7C3AED"><div class="qh"><b>🔮</b><h2>لغزُ الكبار (٥ و ٦): العددُ ١٠٨٩</h2><i>+٤٠ XP</i></div><div class="qb">
