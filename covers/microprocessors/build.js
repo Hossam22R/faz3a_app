@@ -14,6 +14,7 @@ const SAFE = 12;
 
 const TEACHER_URL = 'https://wa.me/qr/RV54F2FZLW5IE1?s=r';     // مستخرج من صورة الباركود المرسلة
 const WISAL_URL = 'https://wa.me/9647744482082';                // واتساب المطبعة ٠٧٧٤٤٤٨٢٠٨٢
+const YEAR = '2026 – 2027';                                      // أرقام إنكليزية حسب طلب صاحب العمل
 const TEACHER_NAME = 'الدكتورة المهندسة ورود الساعدي';
 
 // باركود متّجه (مربعات) داخل بطاقة بيضاء
@@ -118,7 +119,7 @@ ${T(FX, 238.5, 5, 'تجميع وصيانة الحاسوب وشبكات الحا�
 <g>
  <rect x="${FX - 24}" y="245" width="48" height="12" rx="2" fill="none" stroke="#22d3ee" stroke-width=".55"/>
  <rect x="${FX - 22.8}" y="246.2" width="45.6" height="9.6" rx="1.4" fill="#0b1a33" stroke="#22d3ee" stroke-opacity=".45" stroke-width=".3"/>
- ${T(FX, 253.4, 5.6, '٢٠٢٦ – ٢٠٢٧', '#a5f3fc', 800)}
+ ${T(FX, 253.4, 5.6, YEAR, '#a5f3fc', 800, 'direction="ltr"')}
 </g>
 ${T(FX, 265, 3.6, 'إعداد', '#67e8f9', 700)}
 ${T(FX, 272.5, 6, TEACHER_NAME, '#fff', 800)}
@@ -138,7 +139,7 @@ ${T(FX + 10, TH - B - SAFE - 1, 3.4, 'مطبعة مؤسسة وصال التعل�
  <!-- يُقرأ من الأسفل إلى الأعلى بإمالة الرأس يميناً: العنوان ← الصف ← السنة ← المطبعة -->
  <text x="40" y="2.1" font-size="5.4" font-weight="900" fill="#2dd4f5" text-anchor="middle">المعالجات الدقيقة</text>
  <text x="-18" y="1.6" font-size="3.6" font-weight="700" fill="#fff" text-anchor="middle">الثالث المهني</text>
- <text x="-50" y="1.6" font-size="3.4" font-weight="700" fill="#67e8f9" text-anchor="middle">٢٠٢٦ – ٢٠٢٧</text>
+ <text x="-50" y="1.6" font-size="3.4" font-weight="700" fill="#67e8f9" text-anchor="middle" direction="ltr">${YEAR}</text>
  <text x="-100" y="1.4" font-size="3" font-weight="700" fill="#94a3b8" text-anchor="middle">مطبعة وصال</text>
 </g>
 
@@ -158,17 +159,18 @@ ${T(FX + 10, TH - B - SAFE - 1, 3.4, 'مطبعة مؤسسة وصال التعل�
 <g>
  <rect x="${BX - 66}" y="127" width="132" height="56" rx="3" fill="#0a1730" stroke="#22d3ee" stroke-width=".5"/>
  <rect x="${BX - 64.6}" y="128.4" width="129.2" height="53.2" rx="2.2" fill="none" stroke="#22d3ee" stroke-opacity=".3" stroke-width=".25"/>
- ${[['المادة', 'المعالجات الدقيقة'], ['الصف', 'الثالث المهني'], ['السنة الدراسية', '٢٠٢٦ – ٢٠٢٧'], ['إعداد', TEACHER_NAME]].map(([k, v], i) => `
+ ${[['المادة', 'المعالجات الدقيقة'], ['الصف', 'الثالث المهني'], ['السنة الدراسية', YEAR], ['إعداد', TEACHER_NAME]].map(([k, v], i) => `
  <text x="${BX + 55}" y="${140 + i * 12}" font-size="4.2" font-weight="700" fill="#67e8f9" text-anchor="start">${k}</text>
- <text x="${BX + 23}" y="${140 + i * 12}" font-size="5.2" font-weight="800" fill="#fff" text-anchor="start">${v}</text>
+ <text x="${BX + 23}" y="${140 + i * 12}" font-size="5.2" font-weight="800" fill="#fff" ${v === YEAR ? 'direction="ltr" text-anchor="end"' : 'text-anchor="start"'}>${v}</text>
  ${i < 3 ? `<line x1="${BX - 52}" y1="${144.5 + i * 12}" x2="${BX + 52}" y2="${144.5 + i * 12}" stroke="#334155" stroke-width=".25" stroke-dasharray="1 1"/>` : ''}`).join('')}
 </g>
 <!-- الباركودان -->
-${qr(TEACHER_URL, BX + 8, 193, 24)}
-${T(BX + 20, 222.5, 3.4, 'مدرّسة المادة', '#a5f3fc', 700)}
-${qr(WISAL_URL, BX - 32, 193, 24)}
-${T(BX - 20, 222.5, 3.4, 'مطبعة وصال', '#a5f3fc', 700)}
+${qr(TEACHER_URL, BX - 12, 193, 24)}
+${T(BX, 222.5, 3.4, 'تواصل مع مدرّسة المادة', '#a5f3fc', 700)}
 ${T(BX, 228.5, 2.8, 'امسح الرمز بكاميرا الهاتف للتواصل عبر واتساب', '#94a3b8', 600)}
+<!-- باركود المطبعة صغير بجانب اسمها -->
+${qr(WISAL_URL, BX - 72, 254, 13)}
+${T(BX - 65.5, 270.5, 2.3, 'واتساب المطبعة', '#94a3b8', 600)}
 <!-- المطبعة -->
 <circle cx="${BX}" cy="245" r="10" fill="#F4E8CB" stroke="#D4A646" stroke-width=".6"/>
 <image href="${logo}" x="${BX - 7.7}" y="${245 - 7.4}" width="15.4" height="14.8"/>
