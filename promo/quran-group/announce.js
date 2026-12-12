@@ -39,7 +39,7 @@ h1{text-align:center;font-weight:900;font-size:110px;line-height:1.1;margin-top:
 <h1>حَفَظة</h1>
 <div class="sch">ابتدائيّة براعم كربلاء الأهليّة</div>
 <div class="ay">﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾</div>
-<div class="welcome" style="margin-top:34px;font-size:32px">أبناءنا الأعزّاء 🌿<br>يسرّنا أن نعلن أنّه <b>غداً الأحد</b> سيكون معكم</div>
+<div class="welcome" style="margin-top:34px;font-size:32px">أبناءنا الأعزّاء 🌿<br>يسرّنا أن نعلن أنّه <b>غداً</b> سيكون معكم</div>
 <div class="tch"><div class="ic">📖</div><div class="tl">معلّم حفظ القرآن الكريم</div><div class="nm">الأستاذ نبيل</div></div>
 <div class="msg">سيتابع تلاوتكم ويستمع إلى بصماتكم ويرشدكم في الحفظ والتجويد،<br>فكونوا على استعداد، وأحسنوا الاستماع إليه 🤍</div>
 <div class="sig">مدير المدرسة · حسام الجنابي</div>
