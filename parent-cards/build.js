@@ -39,8 +39,20 @@ const WRITE = {
   pdf: i => `handwriting/output/write${i}`, pages: [64, 64, 64, 64],
   blurb: i => WB[i], tiles: i => WT[i],
 };
+const ML = require(path.join(ROOT, 'math-levels/src/cover')).LEVELS;
+const MATH = {
+  series: 'أحسب بثقة', kind: 'سلسلة علاج الضعف في الرياضيات', icon: '🔢',
+  goals: ['يفهم العدد من ٠ إلى ٢٠ ويجمع ويطرح حتى ١٠', 'يجمع ويطرح حتى ١٠٠ مع الحمل والاستلاف', 'يضرب ويقسم بالفهم لا بالحفظ الأعمى', 'يتقن الأعداد الكبيرة والعمليّات والكسور'],
+  outs: ['يعرف الكمية دون عدّ، ويعدّ ويقارن حتى ٢٠، ويكوّن العدد ويحلّله، ويجمع ويطرح حتى ١٠ بإطار العشرة وخطّ الأعداد.',
+    'يفهم العشرات والآحاد، ويتنقّل في لوحة المئة، ويجمع ويطرح حتى ١٠٠ مع الحمل والاستلاف، ويحلّ المسائل اللفظيّة.',
+    'يفهم معنى الضرب بالمجموعات والمصفوفات، ويتقن جداول الضرب بالاستراتيجيّات، ويقسم ويربط القسمة بالضرب.',
+    'يقرأ الأعداد حتى ١٠٠٠٠ ويقرّبها، ويجمع ويطرح ويضرب عموديّاً بفهم، ويقسم مع الباقي، ويقارن الكسور على خطّ الأعداد.'],
+  who: ['للتلاميذ المتعثّرين في الرياضيات من الصفّ الأول إلى الرابع', 'بعد إتقان المستوى الأول', 'بعد إتقان المستوى الثاني', 'بعد إتقان المستوى الثالث'],
+  pdf: i => `math-levels/output/math${i}`, pages: [96, 96, 96, 96],
+  blurb: i => ML[i].blurb, tiles: i => ML[i].tiles, sky: i => ML[i].sky,
+};
 const card = (S, i, img) => {
-  const [c0, c1, c2, c3] = RL[i].sky;
+  const [c0, c1, c2, c3] = S.sky ? S.sky(i) : RL[i].sky;
   return `<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
 *{box-sizing:border-box;margin:0;padding:0}
@@ -83,7 +95,7 @@ h1{font-size:92px;font-weight:900;line-height:1.15;margin-top:6px;text-shadow:0 
 };
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1350 } });
-  for (const [S, tag] of [[READ, 'read'], [WRITE, 'write']]) for (let i = 0; i < 4; i++) {
+  for (const [S, tag] of (process.argv[2] ? [[MATH, 'math']] : [[READ, 'read'], [WRITE, 'write'], [MATH, 'math']])) for (let i = 0; i < 4; i++) {
     const img = thumb(path.join(ROOT, S.pdf(i + 1) + '-cover.pdf'), `${tag}${i + 1}`);
     await p.setContent(card(S, i, img), { waitUntil: 'networkidle' });
     const bad = await p.evaluate(() => {
