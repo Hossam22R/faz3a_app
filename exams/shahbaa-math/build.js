@@ -67,7 +67,7 @@ header{flex:none;border:.5mm solid #333;border-radius:3mm;overflow:hidden}
 .col+.col{border-right:.35mm solid #bbb}
 .sub{font-size:12pt;font-weight:800}
 .fn{display:flex;flex-direction:column}
-.ft{display:flex;align-items:center;gap:3mm;font-size:13pt}
+.ft{display:flex;align-items:center;gap:3mm;font-size:13pt;direction:ltr}
 .k{display:inline-flex;align-items:center;justify-content:center;width:6mm;height:6mm;border:.35mm solid #444;border-radius:50%;font-size:9.5pt;font-weight:800;flex:none}
 .m{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .gv{display:flex;flex-wrap:wrap;gap:3mm 5mm;padding:1.5mm 5mm 0}
@@ -75,7 +75,7 @@ header{flex:none;border:.5mm solid #333;border-radius:3mm;overflow:hidden}
 .gl:after{content:':'}
 .gc .m{direction:ltr;unicode-bidi:isolate}
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
-.tr{display:flex;align-items:center;gap:3mm;font-size:13pt;height:12mm}
+.tr{display:flex;align-items:center;gap:3mm;font-size:13pt;height:12mm;direction:ltr}
 .tr i{flex:1;border-bottom:.35mm dotted #555;height:7mm}
 .lines{background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--h) - .3mm),#c4c4c4 calc(var(--h) - .3mm),#c4c4c4 var(--h));flex:none}
 .q.grow .lines:last-child,.q.grow2 .lines:last-child{flex:1;height:auto !important}
