@@ -13,9 +13,9 @@ const p1 = `
 <header>
   <div class="hr"><div class="sc">إعداديّة الشهباء للبنات</div><span>اسم الطالبة: <i style="width:70mm"></i></span><span>الشعبة: <i style="width:22mm"></i></span></div>
 </header>
-${Q('١', 'اذكري التحويلات الهندسيّة لكلّ دالّة:', `<div class="cols">
-  <div class="col"><div class="sub">أ)</div>${fn('١', 'y = -x - 5')}${fn('٢', 'y = |x - 7|')}</div>
-  <div class="col"><div class="sub">ب)</div>${fn('١', 'y = |x| - 5')}${fn('٢', 'y = (x + 2)^2')}</div>
+${Q('١', 'أجيبي عمّا يأتي:', `<div class="cols">
+  <div class="col"><div class="sub">أ) اذكري التحويلات الهندسيّة لكلّ دالّة:</div>${fn('١', 'y = -x^2 - 5')}${fn('٢', 'y = |x - 7|')}</div>
+  <div class="col"><div class="sub">ب) جدي المجال والمدى لكلّ دالّة:</div>${fn('١', 'y = |x| - 5')}${fn('٢', 'y = (x + 2)^2')}</div>
 </div>`)}
 ${Q('٢', 'أجيبي عمّا يأتي:', `<div class="cols">
   <div class="col"><div class="sub">أ) جدي النسب المثلّثيّة:</div>
@@ -28,7 +28,7 @@ ${Q('٣', 'سُلّمٌ كهربائيٌّ في أحد المراكز التجا
 `;
 
 const p2 = `
-${Q('٤', 'زاويةٌ مركزيّة طول قوسها <b class="ltr">12 cm</b>، وطول نصف قطر دائرتها <b class="ltr">16 cm</b>. فما قياسها الدائري؟', lines(6), 'grow')}
+${Q('٤', 'زاويةٌ مركزيّة طول قوسها <b class="ltr">12 cm</b>، وطول نصف قطر دائرتها <b class="ltr">16 cm</b>. فما قياسها الستّيني؟', lines(6), 'grow')}
 ${Q('٥', 'حُلّي المثلّث <b class="ltr">ABC</b> القائم الزاوية في <b class="ltr">B</b>، وكان فيه <b class="ltr">AB = 8 cm</b> و <b class="ltr">AC = 16 cm</b>.', lines(11), 'grow2')}
 <div class="end">مع تمنيّاتي لكنّ بالنجاح والتوفيق · المدرّسة مروة الشمري</div>
 `;
