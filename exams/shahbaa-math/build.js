@@ -7,6 +7,8 @@ const { chromium } = require('playwright');
 const lines = (n, h = 11) => `<div class="lines" style="height:${n * h}mm;--h:${h}mm"></div>`;
 const m = t => `<span class="m" data-tex="${t}"></span>`;
 const Q = (no, title, body, cls = '') => `<section class="q ${cls}"><div class="qh"><span class="qn">س${no}</span><span class="qt">${title}</span><span class="dg">الدرجة: ……</span></div><div class="qb">${body}</div></section>`;
+// معطيات السؤال في سطر مستقلّ: العنوان عربيّ خالص، والقيم رياضيّة منفصلة (لا خلط للاتجاهين في سطر واحد)
+const given = rows => `<div class="gv">${rows.map(([l, t]) => `<span class="gc">${l ? `<span class="gl">${l}</span>` : ''}${m(t)}</span>`).join('')}</div>`;
 const fn = (k, tex, n = 2) => `<div class="fn"><div class="ft"><span class="k">${k}</span>${m(tex)}</div>${lines(n, 9)}</div>`;
 
 const p1 = `
@@ -23,13 +25,13 @@ ${Q('٢', 'أجيبي عمّا يأتي:', `<div class="cols">
   </div>
   <div class="col"><div class="sub">ب) حوّلي الزاوية إلى القياس الدائري:</div><div class="ft"><span class="k">١</span>${m('10^\\circ')}</div>${lines(4, 9)}</div>
 </div>`)}
-${Q('٣', 'سُلّمٌ كهربائيٌّ في أحد المراكز التجاريّة طوله <b class="ltr">20 m</b>، يصنع زاويةً مع الأرض (خطّ أفقيّ) مقدارها <b class="ltr">30°</b>. جدي ارتفاع السلّم عن الأرض.', lines(4), 'grow')}
+${Q('٣', 'سُلّمٌ كهربائيٌّ في أحد المراكز التجاريّة يصنع زاويةً مع الأرض (خطّ أفقيّ). جدي ارتفاع السلّم عن الأرض إذا علمتِ أنّ:', given([['طول السلّم', '20\\,\\text{m}'], ['زاويته مع الأرض', '30^\\circ']]) + lines(4), 'grow')}
 
 `;
 
 const p2 = `
-${Q('٤', 'زاويةٌ مركزيّة طول قوسها <b class="ltr">12 cm</b>، وطول نصف قطر دائرتها <b class="ltr">16 cm</b>. فما قياسها الستّيني؟', lines(6), 'grow')}
-${Q('٥', 'حُلّي المثلّث <b class="ltr">ABC</b> القائم الزاوية في <b class="ltr">B</b>، وكان فيه <b class="ltr">AB = 8 cm</b> و <b class="ltr">AC = 16 cm</b>.', lines(11), 'grow2')}
+${Q('٤', 'زاويةٌ مركزيّة في دائرة، جدي قياسها الستّيني إذا علمتِ أنّ:', given([['طول قوسها', '12\\,\\text{cm}'], ['نصف قطر الدائرة', '16\\,\\text{cm}']]) + lines(6), 'grow')}
+${Q('٥', 'حُلّي المثلّث القائم الزاوية الآتي:', given([['المثلّث', '\\triangle ABC'], ['القائمة في', 'B'], ['', 'AB = 8\\,\\text{cm}'], ['', 'AC = 16\\,\\text{cm}']]) + lines(11), 'grow2')}
 <div class="end">مع تمنيّاتي لكنّ بالنجاح والتوفيق · المدرّسة مروة الشمري</div>
 `;
 
@@ -68,6 +70,10 @@ header{flex:none;border:.5mm solid #333;border-radius:3mm;overflow:hidden}
 .ft{display:flex;align-items:center;gap:3mm;font-size:13pt}
 .k{display:inline-flex;align-items:center;justify-content:center;width:6mm;height:6mm;border:.35mm solid #444;border-radius:50%;font-size:9.5pt;font-weight:800;flex:none}
 .m{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.gv{display:flex;flex-wrap:wrap;gap:3mm 5mm;padding:1.5mm 5mm 0}
+.gc{display:inline-flex;align-items:center;gap:2mm;border:.35mm solid #000;border-radius:2mm;padding:.6mm 3mm;font-size:12pt;font-weight:700}
+.gl:after{content:':'}
+.gc .m{direction:ltr;unicode-bidi:isolate}
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .tr{display:flex;align-items:center;gap:3mm;font-size:13pt;height:12mm}
 .tr i{flex:1;border-bottom:.35mm dotted #555;height:7mm}
