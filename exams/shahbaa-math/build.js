@@ -11,9 +11,7 @@ const fn = (k, tex, n = 2) => `<div class="fn"><div class="ft"><span class="k">$
 
 const p1 = `
 <header>
-  <div class="hr"><div class="sc">إعداديّة الشهباء للبنات</div><div class="sb">الرياضيّات · الرابع العلمي</div><div class="tc">المدرّسة: مروة الشمري</div></div>
-  <div class="fields"><span>اسم الطالبة: <i style="width:62mm"></i></span><span>الصفّ والشعبة: <i style="width:30mm"></i></span><span>التاريخ: <i style="width:26mm"></i></span><span>الدرجة: <i style="width:18mm"></i></span></div>
-  <div class="note">أجيبي عن الأسئلة الآتية في المكان المخصّص تحت كلّ سؤال.</div>
+  <div class="hr"><div class="sc">إعداديّة الشهباء للبنات</div><span>اسم الطالبة: <i style="width:70mm"></i></span><span>الشعبة: <i style="width:22mm"></i></span></div>
 </header>
 ${Q('١', 'اذكري التحويلات الهندسيّة لكلّ دالّة:', `<div class="cols">
   <div class="col"><div class="sub">أ)</div>${fn('١', 'y = -x - 5')}${fn('٢', 'y = |x - 7|')}</div>
@@ -44,9 +42,10 @@ const html = `<!doctype html><html dir="rtl"><head><meta charset="utf-8">
 body{margin:0;font-family:Cairo;color:#222}
 .page{width:210mm;height:297mm;box-sizing:border-box;padding:11mm 12mm;display:flex;flex-direction:column;gap:4.5mm;page-break-after:always;overflow:hidden}
 .page:last-child{page-break-after:auto}
-header{flex:none;border:.6mm solid #333;border-radius:3mm;overflow:hidden}
-.hr{display:flex;align-items:center;justify-content:space-between;background:#2b2b2b;color:#fff;padding:2.5mm 6mm}
-.sc{font-size:17pt;font-weight:900}.sb{font-size:14pt;font-weight:800;background:#fff;color:#222;border-radius:2mm;padding:0 5mm}.tc{font-size:12.5pt;font-weight:700}
+header{flex:none;border:.5mm solid #333;border-radius:3mm;overflow:hidden}
+.hr{display:flex;align-items:flex-end;justify-content:space-between;padding:2.5mm 5mm;font-size:12pt;font-weight:700}
+.hr i{display:inline-block;border-bottom:.35mm dotted #555;vertical-align:bottom;height:5mm}
+.sc{font-size:16pt;font-weight:900;white-space:nowrap}.sb{font-size:14pt;font-weight:800;background:#fff;color:#222;border-radius:2mm;padding:0 5mm}.tc{font-size:12.5pt;font-weight:700}
 .fields{display:flex;justify-content:space-between;padding:3mm 6mm 1.5mm;font-size:11.5pt;font-weight:700}
 .fields i{display:inline-block;border-bottom:.35mm dotted #555;vertical-align:bottom;height:5mm}
 .note{padding:0 6mm 2.5mm;font-size:10.5pt;font-weight:600;color:#555}
@@ -56,7 +55,7 @@ header{flex:none;border:.6mm solid #333;border-radius:3mm;overflow:hidden}
 .qb:has(.draw) .lines{flex:1;height:auto !important}
 .qb .draw{align-self:flex-start;margin-top:2mm}
 .qh{display:flex;align-items:flex-start;gap:3mm;background:#fff;border-bottom:.45mm solid #333;padding:1.8mm 4mm}
-.qn{flex:none;background:#2b2b2b;color:#fff;font-weight:900;font-size:13pt;border-radius:1.5mm;padding:0 3mm;line-height:1.6}
+.qn{flex:none;background:#fff;color:#000;border:.45mm solid #000;font-weight:900;font-size:13pt;border-radius:1.5mm;padding:0 3mm;line-height:1.6}
 .qt{flex:1;font-size:12.5pt;font-weight:700;line-height:1.75}
 .qt b{font-weight:800}
 .dg{flex:none;font-size:10pt;font-weight:700;color:#666;line-height:2.2}
