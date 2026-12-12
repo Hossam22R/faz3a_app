@@ -1,4 +1,4 @@
-// أسئلة الرياضيّات — المدرّسة مروة الشمري، إعداديّة الشهباء للبنات (الإجابة على ورقة الأسئلة)
+// أسئلة الرياضيّات (الرابع العلمي) — المدرّسة مروة الشمري، إعداديّة الشهباء للبنات (الإجابة على ورقة الأسئلة)
 // التشغيل: node exams/shahbaa-math/build.js → exams/shahbaa-math/shahbaa-math-bw.pdf + معاينات PNG
 const fs = require('fs');
 const path = require('path');
@@ -7,11 +7,11 @@ const { chromium } = require('playwright');
 const lines = (n, h = 11) => `<div class="lines" style="height:${n * h}mm;--h:${h}mm"></div>`;
 const m = t => `<span class="m" data-tex="${t}"></span>`;
 const Q = (no, title, body, cls = '') => `<section class="q ${cls}"><div class="qh"><span class="qn">س${no}</span><span class="qt">${title}</span><span class="dg">الدرجة: ……</span></div><div class="qb">${body}</div></section>`;
-const fn = (k, tex, n = 4) => `<div class="fn"><div class="ft"><span class="k">${k}</span>${m(tex)}</div>${lines(n, 9)}</div>`;
+const fn = (k, tex, n = 2) => `<div class="fn"><div class="ft"><span class="k">${k}</span>${m(tex)}</div>${lines(n, 9)}</div>`;
 
 const p1 = `
 <header>
-  <div class="hr"><div class="sc">إعداديّة الشهباء للبنات</div><div class="sb">أسئلة مادّة الرياضيّات</div><div class="tc">المدرّسة: مروة الشمري</div></div>
+  <div class="hr"><div class="sc">إعداديّة الشهباء للبنات</div><div class="sb">الرياضيّات · الرابع العلمي</div><div class="tc">المدرّسة: مروة الشمري</div></div>
   <div class="fields"><span>اسم الطالبة: <i style="width:62mm"></i></span><span>الصفّ والشعبة: <i style="width:30mm"></i></span><span>التاريخ: <i style="width:26mm"></i></span><span>الدرجة: <i style="width:18mm"></i></span></div>
   <div class="note">أجيبي عن الأسئلة الآتية في المكان المخصّص تحت كلّ سؤال.</div>
 </header>
@@ -23,15 +23,15 @@ ${Q('٢', 'أجيبي عمّا يأتي:', `<div class="cols">
   <div class="col"><div class="sub">أ) جدي النسب المثلّثيّة:</div>
     ${[['١', '\\cos\\frac{\\pi}{6}'], ['٢', '\\sin\\frac{\\pi}{3}'], ['٣', '\\cos\\frac{\\pi}{4}'], ['٤', '\\tan\\frac{\\pi}{3}']].map(([k, t]) => `<div class="tr"><span class="k">${k}</span><span class="ltr">${m(t + ' =')}</span><i></i></div>`).join('')}
   </div>
-  <div class="col"><div class="sub">ب) حوّلي الزاوية إلى القياس الدائري:</div><div class="ft"><span class="k">١</span>${m('10^\\circ')}</div>${lines(8, 9)}</div>
+  <div class="col"><div class="sub">ب) حوّلي الزاوية إلى القياس الدائري:</div><div class="ft"><span class="k">١</span>${m('10^\\circ')}</div>${lines(4, 9)}</div>
 </div>`)}
+${Q('٣', 'سُلّمٌ كهربائيٌّ في أحد المراكز التجاريّة طوله <b class="ltr">20 m</b>، يصنع زاويةً مع الأرض (خطّ أفقيّ) مقدارها <b class="ltr">30°</b>. جدي ارتفاع السلّم عن الأرض.', lines(4), 'grow')}
 
 `;
 
 const p2 = `
-${Q('٣', 'سُلّمٌ كهربائيٌّ في أحد المراكز التجاريّة طوله <b class="ltr">20 m</b>، ويصنع مع الأرض (خطّ أفقيّ) زاويةً قياسها <b class="ltr">30°</b>. جدي ارتفاع السلّم عن الأرض.', `${lines(4)}<div class="draw">الرسم</div>`, 'grow')}
-${Q('٤', 'زاويةٌ مركزيّة طول قوسها <b class="ltr">12 cm</b>، وطول نصف قطر دائرتها <b class="ltr">16 cm</b>. فما قياسها الدائري؟', lines(6), 'grow g9')}
-${Q('٥', 'حُلّي المثلّث <b class="ltr">ABC</b> القائم الزاوية في <b class="ltr">B</b>، وكان فيه <b class="ltr">AB = 8 cm</b> و <b class="ltr">AC = 16 cm</b>.', `${lines(11)}<div class="draw tall">الرسم</div>`, 'grow2')}
+${Q('٤', 'زاويةٌ مركزيّة طول قوسها <b class="ltr">12 cm</b>، وطول نصف قطر دائرتها <b class="ltr">16 cm</b>. فما قياسها الدائري؟', lines(6), 'grow')}
+${Q('٥', 'حُلّي المثلّث <b class="ltr">ABC</b> القائم الزاوية في <b class="ltr">B</b>، وكان فيه <b class="ltr">AB = 8 cm</b> و <b class="ltr">AC = 16 cm</b>.', lines(11), 'grow2')}
 <div class="end">مع تمنيّاتي لكنّ بالنجاح والتوفيق · المدرّسة مروة الشمري</div>
 `;
 
@@ -70,7 +70,7 @@ header{flex:none;border:.6mm solid #333;border-radius:3mm;overflow:hidden}
 .k{display:inline-flex;align-items:center;justify-content:center;width:6mm;height:6mm;border:.35mm solid #444;border-radius:50%;font-size:9.5pt;font-weight:800;flex:none}
 .m{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
-.tr{display:flex;align-items:center;gap:3mm;font-size:13pt;height:18mm}
+.tr{display:flex;align-items:center;gap:3mm;font-size:13pt;height:12mm}
 .tr i{flex:1;border-bottom:.35mm dotted #555;height:7mm}
 .lines{background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--h) - .3mm),#c4c4c4 calc(var(--h) - .3mm),#c4c4c4 var(--h));flex:none}
 .q.grow .lines:last-child,.q.grow2 .lines:last-child{flex:1;height:auto !important}
