@@ -3,6 +3,8 @@
 const path = require('path');
 const { chromium } = require('playwright');
 
+// وسائطُ اختياريّة: node opener2.js "العنوان" "الزرّ" اسم-الملف
+const [TITLE = 'واجبُ اليوم', GO = 'يلّا نبدأ يا أبطال! 🚀', OUT = 'opener-daily'] = process.argv.slice(2);
 const AR = [['📖', 'قراءة وفهم'], ['✍️', 'إملاء'], ['🧩', 'قواعد'], ['🖊️', 'تعبير']];
 const MA = [['➕', 'جمع وطرح'], ['✖️', 'ضرب'], ['➗', 'قسمة · ٥ و٦'], ['🛒', 'مسألة من حياتي']];
 const col = (t, ic, c, L) => `<div class="col" style="--c:${c}"><div class="h">${ic} ${t}</div>${L.map(([i, s]) => `<div class="r"><i>${i}</i><b>${s}</b></div>`).join('')}</div>`;
@@ -28,10 +30,10 @@ body{margin:0}
 .nt b{color:#DC2626}
 </style></head><body><div class="p">
 <div class="sch">نجومُ براعم كربلاء ⭐</div>
-<div class="t1">واجبُ اليوم</div>
+<div class="t1">${TITLE}</div>
 <div class="d">📚 عربيّةٌ + رياضيّات</div>
 <div class="cols">${col('العربيّة', '📗', '#16A34A', AR)}${col('الرياضيّات', '📘', '#EA580C', MA)}</div>
-<div class="go">يلّا نبدأ يا أبطال! 🚀</div>
+<div class="go">${GO}</div>
 <div class="nt">أختارُ بطاقةَ صفّي، وأحلُّ في دفتري بخطٍّ مرتّب<br>وأرسلُ صورةَ الحلِّ للمشرف 📸 · <b>الحلولُ تُنشرُ مساءً</b></div>
 </div></body></html>`;
 
@@ -42,7 +44,7 @@ body{margin:0}
   await p.evaluate(() => document.fonts.ready);
   const bad = await p.evaluate(() => { const r = document.querySelector('.p').getBoundingClientRect(); return [...document.querySelectorAll('.nt,.go,.cols,.r b')].filter(e => e.getBoundingClientRect().bottom > r.bottom - 20 || e.scrollWidth > e.clientWidth + 1).map(e => e.className || e.textContent); });
   if (bad.length) console.log('OVERFLOW', bad);
-  await p.screenshot({ path: path.join(__dirname, 'out', 'opener-daily.png') });
+  await p.screenshot({ path: path.join(__dirname, 'out', `${OUT}.png`) });
   await b.close();
   console.log('ok');
 })();
