@@ -23,7 +23,7 @@ const block = (title, tag, R, cls) => `<section class="blk ${cls}"><div class="b
 const html = `<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1527px;overflow:hidden}
-body{font-family:Cairo;background:linear-gradient(165deg,#1E2F4A,#16233a 60%,#101a2c);color:#F1E4C3;padding:46px 54px 34px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+body{font-family:Cairo;background:linear-gradient(165deg,#1E2F4A,#16233a 60%,#101a2c);color:#F1E4C3;padding:46px 54px 52px;display:flex;flex-direction:column;position:relative;overflow:hidden}
 .frame{position:absolute;inset:22px;border:3px solid #E8C370;border-radius:34px}.frame:after{content:'';position:absolute;inset:9px;border:1.5px solid #E8C37066;border-radius:27px}
 .arc{position:absolute;width:760px;height:760px;border-radius:50%;border:2px solid #E8C37022;top:-420px;left:-200px}
 .arc.b{width:560px;height:560px;top:auto;bottom:-330px;left:auto;right:-160px}
@@ -47,6 +47,7 @@ h1 span{color:#E8C370}
 .sb small{display:block;font-size:17px;line-height:1.1;font-weight:700;color:#7A1212}
 .ic{flex:none;width:40px;height:40px;border-radius:50%;background:#F6E3A1;display:flex;align-items:center;justify-content:center;font-size:21px}
 .foot{margin-top:auto;text-align:center;font-size:22px;font-weight:700;color:#DCE9D5;padding-top:14px}
+.foot .mgr{display:block;font-size:19px;font-weight:700;color:#E8C370;opacity:.9;margin-top:2px}
 .foot b{display:block;color:#F6E3A1;font-size:27px;font-weight:900}
 </style></head><body><div class="frame"></div><div class="arc"></div><div class="arc b"></div>
 <div class="sch">ابتدائيّة براعم كربلاء الأهليّة</div>
@@ -54,7 +55,7 @@ h1 span{color:#E8C370}
 <div class="sub"><span>الفصل الأوّل</span><span style="direction:ltr">2026 / 2027</span></div>
 ${block('الأوّل · الثاني · الثالث', 'الصفوف', LOW, 'low')}
 ${block('الرابع · الخامس · السادس', 'الصفوف', HIGH, 'high')}
-<div class="foot">نتمنّى لأبنائنا التوفيق والنجاح 🌿<b>إدارة ابتدائيّة براعم كربلاء الأهليّة</b></div>
+<div class="foot">نتمنّى لأبنائنا التوفيق والنجاح 🌿<b>إدارة ابتدائيّة براعم كربلاء الأهليّة</b><span class="mgr">مدير المدرسة · حسام الجنابي</span></div>
 </body></html>`;
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1527 } });
