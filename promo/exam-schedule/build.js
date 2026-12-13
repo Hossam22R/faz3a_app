@@ -2,20 +2,20 @@
 const { chromium } = require('playwright');
 const path = require('path');
 const LOW = [ // الأول والثاني والثالث
-  ['الأحد', '20 / 12', 'اللغة العربية', '📖'],
-  ['الاثنين', '21 / 12', 'العلوم', '🔬'],
-  ['الثلاثاء', '22 / 12', 'اللغة الإنكليزية', '🔤'],
-  ['الأربعاء', '23 / 12', 'التربية الإسلامية + التربية الفنية', '🕌'],
-  ['الخميس', '24 / 12', 'الرياضيات', '➗'],
+  ['الأحد', '20 / 12 / 2026', 'اللغة العربية', '📖'],
+  ['الاثنين', '21 / 12 / 2026', 'العلوم', '🔬'],
+  ['الثلاثاء', '22 / 12 / 2026', 'اللغة الإنكليزية', '🔤'],
+  ['الأربعاء', '23 / 12 / 2026', 'التربية الإسلامية + التربية الفنية', '🕌'],
+  ['الخميس', '24 / 12 / 2026', 'الرياضيات', '➗'],
 ];
 const HIGH = [ // الرابع والخامس والسادس
-  ['الثلاثاء', '15 / 12', 'التربية الإسلامية', '🕌', 'للصفّين الرابع والخامس'],
-  ['الخميس', '17 / 12', 'اللغة العربية', '📖'],
-  ['الأحد', '20 / 12', 'اللغة الإنكليزية', '🔤'],
-  ['الاثنين', '21 / 12', 'التربية الفنية', '🎨'],
-  ['الثلاثاء', '22 / 12', 'الرياضيات', '➗'],
-  ['الخميس', '24 / 12', 'العلوم', '🔬'],
-  ['الأحد', '27 / 12', 'الاجتماعيات', '🌍'],
+  ['الثلاثاء', '15 / 12 / 2026', 'التربية الإسلامية', '🕌', 'للصفّين الرابع والخامس'],
+  ['الخميس', '17 / 12 / 2026', 'اللغة العربية', '📖'],
+  ['الأحد', '20 / 12 / 2026', 'اللغة الإنكليزية', '🔤'],
+  ['الاثنين', '21 / 12 / 2026', 'التربية الفنية', '🎨'],
+  ['الثلاثاء', '22 / 12 / 2026', 'الرياضيات', '➗'],
+  ['الخميس', '24 / 12 / 2026', 'العلوم', '🔬'],
+  ['الأحد', '27 / 12 / 2026', 'الاجتماعيات', '🌍'],
 ];
 const rows = R => R.map(([d, dt, s, ic, note]) => `<div class="r"><div class="day">${d}</div><div class="dt">${dt}</div><div class="sb"><span class="ic">${ic}</span><span>${s}${note ? `<small>${note}</small>` : ''}</span></div></div>`).join('');
 const block = (title, tag, R, cls) => `<section class="blk ${cls}"><div class="bh"><span class="tg">${tag}</span><b>${title}</b></div>
@@ -38,11 +38,11 @@ h1 span{color:#E8C370}
 .bh b{font-size:30px;font-weight:900}
 .tg{background:#1E2F4A;color:#F6E3A1;border-radius:14px;padding:2px 18px;font-size:24px;font-weight:800}
 .low .tg{background:#1F3B2D}
-.th,.r{display:grid;grid-template-columns:200px 170px 1fr;align-items:center}
+.th,.r{display:grid;grid-template-columns:170px 230px 1fr;align-items:center}
 .th{font-size:19px;font-weight:800;color:#8A6F45;padding:0 18px 4px}
 .r{background:#FBF5E6;border:2px solid #E8D5AE;border-radius:16px;padding:3px 18px;margin-top:6px;min-height:50px}
 .day{font-size:26px;font-weight:900;color:#7A1212}
-.dt{font-size:25px;font-weight:800;direction:ltr;text-align:right;letter-spacing:1px}
+.dt{font-size:24px;font-weight:800;direction:ltr;text-align:right;letter-spacing:.5px}
 .sb{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:800;line-height:1.25}
 .sb small{display:block;font-size:17px;line-height:1.1;font-weight:700;color:#7A1212}
 .ic{flex:none;width:40px;height:40px;border-radius:50%;background:#F6E3A1;display:flex;align-items:center;justify-content:center;font-size:21px}
