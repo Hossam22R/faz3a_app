@@ -113,8 +113,8 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${TW}mm" height="${T
 </g>
 <line x1="${FX - 30}" y1="219" x2="${FX + 30}" y2="219" stroke="#22d3ee" stroke-width=".5" stroke-opacity=".7"/>
 <circle cx="${FX}" cy="219" r="1.1" fill="#67e8f9"/>
-${T(FX, 230, 8, 'الحاسوب وتقنية المعلومات', '#fff', 800)}
-${T(FX, 238.5, 5, 'تجميع وصيانة الحاسوب وشبكات الحاسوب', '#93c5fd', 600)}
+${T(FX, 229.5, 6.4, 'مادة المعالجات الدقيقة - قسم تجميع وصيانة الحاسوب', '#fff', 800)}
+${T(FX, 238.5, 5.4, 'المرحلة الثالثة · المهني', '#93c5fd', 700)}
 <g>
  <rect x="${FX - 24}" y="245" width="48" height="12" rx="2" fill="none" stroke="#22d3ee" stroke-width=".55"/>
  <rect x="${FX - 22.8}" y="246.2" width="45.6" height="9.6" rx="1.4" fill="#0b1a33" stroke="#22d3ee" stroke-opacity=".45" stroke-width=".3"/>
