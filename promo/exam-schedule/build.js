@@ -17,7 +17,7 @@ const HIGH = [ // الرابع والخامس والسادس
   ['الخميس', '24 / 12 / 2026', 'العلوم', '🔬'],
   ['الأحد', '27 / 12 / 2026', 'الاجتماعيات', '🌍'],
 ];
-const rows = R => R.map(([d, dt, s, ic, note]) => `<div class="r"><div class="day">${d}</div><div class="dt">${dt}</div><div class="sb"><span class="ic">${ic}</span><span>${s}${note ? `<small>${note}</small>` : ''}</span></div></div>`).join('');
+const rows = R => R.map(([d, dt, s, ic, note]) => `<div class="r"><div class="day">${d}</div><div class="dt">${dt.split(' / ').map(x => `<span>${x}</span>`).join('<i>/</i>')}</div><div class="sb"><span class="ic">${ic}</span><span>${s}${note ? `<small>${note}</small>` : ''}</span></div></div>`).join('');
 const block = (title, tag, R, cls) => `<section class="blk ${cls}"><div class="bh"><span class="tg">${tag}</span><b>${title}</b></div>
 <div class="th"><div>اليوم</div><div>التاريخ</div><div>المادة</div></div>${rows(R)}</section>`;
 const html = `<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><style>
@@ -42,7 +42,7 @@ h1 span{color:#E8C370}
 .th{font-size:19px;font-weight:800;color:#8A6F45;padding:0 18px 4px}
 .r{background:#FBF5E6;border:2px solid #E8D5AE;border-radius:16px;padding:3px 18px;margin-top:6px;min-height:50px}
 .day{font-size:26px;font-weight:900;color:#7A1212}
-.dt{font-size:24px;font-weight:800;direction:ltr;text-align:right;letter-spacing:.5px}
+.dt{font-size:24px;font-weight:800;display:flex;gap:7px;direction:rtl}.dt i{font-style:normal;color:#8A6F45}
 .sb{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:800;line-height:1.25}
 .sb small{display:block;font-size:17px;line-height:1.1;font-weight:700;color:#7A1212}
 .ic{flex:none;width:40px;height:40px;border-radius:50%;background:#F6E3A1;display:flex;align-items:center;justify-content:center;font-size:21px}
