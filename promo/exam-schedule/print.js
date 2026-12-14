@@ -17,12 +17,12 @@ const A = copy('الأوّل · الثاني · الثالث', LOW), B = copy('�
 const html = `<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap');
 @page{size:A4;margin:0}body{margin:0;font-family:Cairo;color:#000}
-.pg{width:210mm;height:297mm;display:flex;flex-direction:column;background:#fff}
+.pg{width:210mm;height:297mm;display:flex;flex-direction:column;background:#fff;position:relative;overflow:hidden}
 .row{display:flex;height:148.5mm}.vcut{width:0;border-left:.3mm dashed #000}
 .cp{width:105mm;height:148.5mm;box-sizing:border-box;padding:7mm 7mm 6mm;position:relative;display:flex;flex-direction:column}
 .fr{position:absolute;inset:3.5mm;border:.6mm solid #000;border-radius:3mm;pointer-events:none}
 .fr::after{content:"";position:absolute;inset:1mm;border:.2mm solid #000;border-radius:2.2mm}
-.cut{height:0;border-top:.3mm dashed #000;position:relative}
+.cut{position:absolute;left:0;right:0;top:148.5mm;height:0;border-top:.3mm dashed #000;z-index:2}
 .cut span{position:absolute;left:50%;top:-2.6mm;transform:translateX(-50%);background:#fff;padding:0 2mm;font-size:8pt;font-weight:700}
 .hd{text-align:center;padding-top:1mm}
 .sc{font-size:9pt;font-weight:800}
