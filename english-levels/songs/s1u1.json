@@ -2,6 +2,7 @@
   "id": "s1u1",
   "title": "Hello, hello, hello to you!",
   "station": 1, "unit": 1,
+  "moves": "يلوّحون بأيديهم ويبتسمون في البيت الثالث، ويعدّون على أصابعهم في «one, two, three».",
   "bpm": 96,
   "chords": ["C", "C", "G7", "G7", "C", "C", "G7", "C"],
   "lines": [

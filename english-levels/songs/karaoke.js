@@ -11,7 +11,7 @@ const page = (cur, count) => `<!doctype html><html><head><meta charset="utf-8">
 *{margin:0;box-sizing:border-box}body{width:1280px;height:720px;background:linear-gradient(160deg,#1e3a8a,#312e81);font-family:Arial;color:#fff;padding:34px 50px}
 h1{font:900 30px Cairo;direction:rtl;display:flex;justify-content:space-between;opacity:.9}
 .ln{display:flex;flex-wrap:nowrap;gap:0;align-items:center;margin:26px 0;min-height:96px}
-.s{font-size:48px;font-weight:700;padding:6px 7px;margin-left:14px;border-radius:14px;color:rgba(255,255,255,.55);transition:none}
+.s{white-space:nowrap;font-size:48px;font-weight:700;padding:6px 7px;margin-left:14px;border-radius:14px;color:rgba(255,255,255,.55);transition:none}
 .s.join{margin-left:-13px}.s.done{color:#fff}
 .s.cur{color:#fff;transform:scale(1.18);box-shadow:0 6px 0 rgba(0,0,0,.3)}
 .cnt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 260px Arial;color:#FDE68A;text-shadow:0 10px 0 rgba(0,0,0,.3)}
@@ -27,7 +27,7 @@ ${song.lines.map((l, li) => `<div class="ln">${l.map((e, i) => {
 ${count ? `<div class="cnt">${count}</div>` : ''}</body></html>`;
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1280, height: 720 } });
-  const shot = async (html, f) => { await p.setContent(html, { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: path.join(tmp, f) }); };
+  const shot = async (html, f) => { await p.setContent(html, { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready); await p.evaluate(() => document.querySelectorAll('.ln').forEach(l => { let f = 48; while (l.scrollWidth > l.clientWidth && f > 26) { f -= 2; l.querySelectorAll('.s').forEach(s => s.style.fontSize = f + 'px'); } })); await p.screenshot({ path: path.join(tmp, f) }); };
   for (let c = 1; c <= 4; c++) await shot(page(-1, c), `c${c}.png`);
   for (let k = 0; k < ev.length; k++) await shot(page(k), `e${k}.png`);
   await shot(page(ev.length), 'end.png');
