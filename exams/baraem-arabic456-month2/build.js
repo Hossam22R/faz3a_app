@@ -270,3 +270,5 @@ ${S[g].join('')}
   }
   await b.close(); console.log('ok');
 })();
+// بعد البناء: دمج مواد كل صف في ملف واحد
+// for g in 4 5 6; do pdfunite arabic$g-summary.pdf arabic$g-month2.pdf arabic$g-key.pdf arabic$g-all.pdf; done
