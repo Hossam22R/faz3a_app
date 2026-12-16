@@ -50,8 +50,8 @@ const P = [null,
 ];
 const L = 'abc';
 
-const part1 = () => `<div class="sub">A. Listen and circle. <i dir="rtl">استمع وضع دائرة حول الصورة</i></div>
-<div class="lg">${LISTEN.map(([, o], i) => `<div class="li"><b>${i + 1}</b>${o.map((x, k) => `<div class="pc"><span class="lt">${L[k]}</span>${x}</div>`).join('')}</div>`).join('')}</div>
+const part1 = () => `<div class="sub">A. Read and circle the picture. <i dir="rtl">اقرأ الكلمة وضع دائرة حول صورتها</i></div>
+<div class="lg">${LISTEN.map(([w, o], i) => `<div class="li"><b>${i + 1}</b><span class="rw">${w}</span>${o.map((x, k) => `<div class="pc"><span class="lt">${L[k]}</span>${x}</div>`).join('')}</div>`).join('')}</div>
 <div class="sub">B. Look and circle the word. <i dir="rtl">انظر وضع دائرة حول الكلمة</i></div>
 <div class="lw">${LOOK.map(([p, o], i) => `<div class="wi"><b>${i + 6}</b>${img(p)}<div class="ws">${o.map(w => `<span>${w}</span>`).join('')}</div></div>`).join('')}</div>`;
 const partN = n => `<div class="sub">Circle the correct answer. <i dir="rtl">ضع دائرة حول الإجابة الصحيحة</i></div>
@@ -77,15 +77,14 @@ const teacher = `<div class="pg tp" dir="rtl">
 <table class="rt"><tr><th>النتيجة</th><th>المحطّة</th></tr>
 ${[['أقلّ من ٧ في الجزء ١', 1], ['نجح في ١ ولم ينجح في ٢', 2], ['نجح في ١–٢ ولم ينجح في ٣', 3], ['نجح في ١–٣ ولم ينجح في ٤', 4], ['نجح في ١–٤ ولم ينجح في ٥', 5], ['نجح في ١–٥ (أو في الكلّ)', 6]].map(([a, s]) => `<tr><td>${a}</td><td><span class="chip" style="background:${COL[s - 1]}">المحطّة ${ORD[s - 1]} · ${SNAME[s - 1]}</span></td></tr>`).join('')}</table>
 <p class="nt">مثال: تلميذ في الرابع حصل على ٩، ٨، ٥، ٦، ٢ ← نجح في ١ و٢ ولم ينجح في ٣ ← <b>المحطّة الثالثة</b>، حتى لو كانت درجته في الجزء ٤ أعلى من الجزء ٣.</p>
-<h3>إجراء الجزء ١ (استماع)</h3>
-<ul><li>اقرأ كلّ كلمة مرّتين بوضوح، ولا تشِر إلى الصورة ولا تترجم: <b dir="ltr">1. cat &nbsp; 2. banana &nbsp; 3. red &nbsp; 4. six &nbsp; 5. tree</b></li>
-<li>للصفّين الأوّل والثاني: اقرأ جمل الجزء ٢ بصوت عالٍ مرّتين، بالإنكليزيّة فقط.</li></ul>
+<h3>الإجراء</h3>
+<ul><li>الاختبار تحريريّ بالكامل: يقرأ التلميذ ويجيب وحده، والمعلّم يراقب فقط ولا يقرأ الأسئلة ولا يترجمها.</li>
+<li>يُشرح للتلاميذ بالعربيّة قبل البدء: ضع دائرة حول إجابة واحدة، واترك ما لا تعرفه.</li></ul>
 <h3>مفتاح الإجابة</h3>
 <div class="keys" dir="ltr">${[1, 2, 3, 4, 5, 6].map(n => `<div class="k" style="--c:${COL[n - 1]}"><b>Part ${n}</b><span>${key(n)}</span></div>`).join('')}</div>
 <h3>ملاحظات</h3>
 <ul><li>درجة النجاح ٧/١٠ قابلة للتعديل بعد التجربة الأولى إذا تكدّس التلاميذ في محطّة واحدة.</li>
-<li>التلميذ الذي يقع على الحدّ (٦ أو ٧) يُراقَب أسبوعين، ويُنقل بقرار المعلّم إن لزم.</li>
-<li>الاختبار مكتوب فقط، ولا يقيس المحادثة. يُستحسن سؤال شفهيّ قصير للحالات المتردّدة: <span dir="ltr">What's your name? How old are you? What did you do yesterday?</span></li></ul>
+<li>التلميذ الذي يقع على الحدّ (٦ أو ٧) يُراقَب أسبوعين، ويُنقل بقرار المعلّم إن لزم.</li></ul>
 </div>`;
 
 const record = `<div class="pg tp" dir="rtl">
@@ -107,7 +106,7 @@ body{font-family:Fredoka,Cairo;color:#1f2937}
 .pn{font-size:13pt;font-weight:700}.pd{flex:1;font-size:11pt;font-weight:500;opacity:.9}.sc{background:#fff;color:var(--c);border-radius:1.5mm;padding:0 2.5mm;font-size:10.5pt;font-weight:700}
 .sub{font-size:11.5pt;font-weight:600;margin-top:1.6mm}.sub i{font-family:Cairo;font-style:normal;font-size:9.5pt;color:#64748b;margin-left:2mm}
 .lg{display:grid;grid-template-columns:1fr;gap:1.2mm;margin-top:1mm}
-.li{display:flex;align-items:center;gap:6mm}.li>b{width:6mm;font-size:12pt}
+.li{display:flex;align-items:center;gap:6mm}.li>b{width:6mm;font-size:12pt}.rw{width:24mm;font-size:15pt;font-weight:700;color:#C62828}
 .pc{display:flex;align-items:center;gap:1.5mm;width:38mm}.pc img{height:12mm;width:20mm;object-fit:contain}.lt{font-weight:700;color:#64748b}
 .sw{display:inline-block;width:14mm;height:10mm;border-radius:2mm;border:.4mm solid #333}.dg{display:inline-flex;width:14mm;height:12mm;align-items:center;justify-content:center;font-size:22pt;font-weight:700}
 .lw{display:grid;grid-template-columns:repeat(5,1fr);gap:2mm;margin-top:1mm}
