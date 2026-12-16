@@ -9,7 +9,8 @@ const K = require('./s1kit');
 const ST = K.ST, M = K.D.META;
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'output'), TMP = path.join(ROOT, 'build');
-const HUE = { 1: 188, 2: 220, 3: 145, 4: 275, 5: 25, 6: 340 }[ST], DARK = '2,33,43';
+// ألوان الأغلفة: ١ أحمر، ٢ أزرق، ٣ أخضر، ٤ فيروزي، ٥ برتقالي، ٦ بنّي — [الدرجة، التشبّع، الإضاءة]
+const TONE = { 1: [355, 1.4, 1.6], 2: [220, 1.2, 1.3], 3: [140, 1.2, 1.3], 4: [182, 1.3, 1.45], 5: [28, 1.6, 1.9], 6: [28, 0.75, 1.15] }[ST], DARK = '2,33,43';
 const GOLD = '#E9C46A', CREAM = '#F5EBD0';
 const FONT = K.CSS.match(/@font-face[^}]+}/g).join('');
 const img = f => 'data:image/jpeg;base64,' + fs.readFileSync(f).toString('base64');
@@ -90,7 +91,7 @@ function back(B, thumbs) {
 if (ST >= 2) BOOKS.forEach(B => Object.assign(B, BOOKS2[B.key], { 3: BOOKS3, 4: BOOKS4, 5: BOOKS5, 6: BOOKS6 }[ST]?.[B.key] || {}));
 (async () => {
   fs.mkdirSync(TMP, { recursive: true });
-  for (const side of ['front', 'back']) execSync(`python3 ${AR}/src/recolor.py ${AR}/art/covers/level1-formal-${side}.jpg ${TMP}/s${ST}-${side}.jpg ${HUE} 1.0`);
+  for (const side of ['front', 'back']) execSync(`python3 ${__dirname}/recolor2.py ${AR}/art/covers/level1-formal-${side}.jpg ${TMP}/s${ST}-${side}.jpg ${TONE.join(' ')}`);
   const b = await chromium.launch();
   for (const B of BOOKS) {
     const thumbs = B.thumbs.map(pn => { const base = path.join(TMP, `${B.key}-th-${pn}`); execSync(`pdftoppm -r 70 -png -f ${pn} -l ${pn} -singlefile ${path.join(OUT, B.file + '.pdf')} ${base}`); return 'data:image/png;base64,' + fs.readFileSync(base + '.png').toString('base64'); });
