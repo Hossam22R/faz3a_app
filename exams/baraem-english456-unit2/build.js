@@ -120,7 +120,6 @@ const S = {
     box('Numbers', 'الأعداد', li(['7 seven · 8 eight · 70 seventy · 300 three hundred · 400 four hundred · 600 six hundred · 700 seven hundred · 800 eight hundred · 1,000 one thousand', `${ex('It\'s 10 × 100. → 1,000')} · ${ex('It\'s the days in a week. → 7')}`])),
     box('Capital letters', 'الحروف الكبيرة', li([`Names, countries, cities and languages start with a capital letter, and <b>I</b> is always capital.`, `${ex('my name is lixin. i\'m from china. → My name is Lixin. I\'m from China.')}`, `${ex('i speak arabic and kurdish. → I speak Arabic and Kurdish.')}`, `<b>Look, say, cover, write, check:</b> from · about · that · say`])),
     box('Information file', 'ملفّ المعلومات', t2(['', 'Iraq', 'The United States'], [['summer', '40°C', '27°C'], ['winter', '24°C', '11°C'], ['population in the capital city', '7.7 million', '700,000']])),
-    box('Story time: The lion and the mouse', 'قصّة للقراءة', li(['A little mouse helps a big lion. Kindness can make friends, even if you are small.'])),
   ],
   5: [
     box('Reading: Butterflies', 'قطعة الفراشات', li([`Butterflies are insects. They have <b>four wings</b>. egg → caterpillar → adult butterfly.`, `Most caterpillars eat <b>plants</b>. Most butterflies eat <b>nectar</b> (like honey) from flowers.`])),
