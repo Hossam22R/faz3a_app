@@ -23,86 +23,85 @@ const match = (L, R) => `<div class="mt"><div>${L.map((x, i) => `<div>${i + 1}. 
 const only5 = ' <b>(5 only)</b>';
 const EX = {
   4: [
-    ['Read the passage', 20, passage('My name is Rami. I\'m ten. I\'m from Iraq and I live in Karbala. I speak Arabic. Iraq is a big country. It has two big rivers, the Tigris and the Euphrates. It has high mountains and a big desert. Iraq has big cities and small villages. In summer, the weather is very hot. In winter, it is cold and rainy.')
-      + part('A.', 'Write <b>Yes</b> or <b>No</b>:' + only5, 10, ol(['Rami is from England.', 'Rami lives in Karbala.', 'Iraq is a small country.', 'Iraq has two big rivers.', 'Iraq has high mountains.', 'In summer, the weather is cold.'], 2))
-      + part('B.', 'Answer the questions:', 10, ol(['What language does Rami speak?', 'What is the weather like in winter?']))],
+    ['Read the passages', 20, passage('Iraq is a big country. It has high mountains and dry desert. It has big rivers. Iraq has big cities and small villages. In summer, the weather is very hot.')
+      + part('A.', 'Write <b>Yes</b> or <b>No</b>:' + only5, 10, ol(['Iraq is a small country.', 'Iraq has big cities.', 'Iraq has small villages.', 'Iraq has high mountains.', 'Iraq has dry desert.', 'In summer, the weather is cold.'], 2))
+      + passage('My name\'s Anna. I am 9. I am from Russia. I live with my mum and dad.')
+      + part('B.', 'Write <b>Yes</b> or <b>No</b>:', 10, ol(['Her name is Anna.', 'She is from Iraq.', 'She is 9.', 'She is from Russia.', 'She lives with her mum and dad.'], 2))],
     ['Grammar', 20,
       part('A.', 'Choose the correct answer:' + only5, 10, ol([
         ch(`I go to school ${blank} bus.`, ['by', 'in']), ch(`Pedro and Alex ${blank} from Brazil.`, ['is', 'are']),
-        ch(`${blank} is your birthday?`, ['What', 'When']), ch(`School starts ${blank} 8 o'clock.`, ['at', 'on']),
-        ch(`${blank} are you from?`, ['Where', 'Whose']), ch(`Iraq is ${blank} than England in summer.`, ['hot', 'hotter'])], 2))
+        ch(`I go to school ${blank} 8 o'clock.`, ['at', 'on']), ch(`${blank} are you from?`, ['Where', 'Whose']),
+        ch(`My name ${blank} Lixin.`, ['is', 'are']), ch(`Iraq is ${blank} than the United States in the summer.`, ['hot', 'hotter'])], 2))
       + part('B.', 'Match the questions in list A with the answers in list B:' + only5, 10, match(
         ['What\'s the capital of England?', 'What language do you speak?', 'What\'s the weather like?', 'Where do you live?', 'How many pupils are in your school?', 'How do you go to school?'],
-        ['There are 400 pupils.', 'It\'s hot and dry.', 'I go by bus.', 'It\'s London.', 'I speak Arabic.', 'I live in Baghdad.']))],
+        ['It\'s cold and wet.', 'I go by bus.', 'There are 400 pupils.', 'It\'s London.', 'I live in Brazil.', 'English.']))],
     ['Vocabulary', 20,
-      part('A.', 'Circle the odd one out:' + only5, 10, ol(['countries: Iraq – Baghdad – China – Brazil', 'weather: hot – cold – green – rainy', 'geography: river – science – desert – village', 'size: big – dry – small – long', 'school subjects: Arabic – Maths – China – English', 'countries: England – Russia – America – London']))
-      + part('B.', 'Write the numbers in words:' + only5, 10, `<div class="wd">${['7', '70', '400', '800', '1,000', '8'].map(n => `<span>${n} = ${blank}</span>`).join('')}</div>`)],
+      part('A.', 'Read and circle the odd one out:', 10, ol(['countries: Iraq – Baghdad – China – America', 'weather: hot – cold – mild – green', 'geography: science – river – village – desert', 'size: long – big – dry – small', 'school subjects: RE – China – Arabic – history']))
+      + part('B.', 'Write the numbers in words:' + only5, 10, `<div class="wd">${['7', '8', '70', '400', '800', '1,000'].map(n => `<span>${n} = ${blank}</span>`).join('')}</div>`)],
     ['Words', 20,
-      part('A.', 'Complete with: <b>river · mountain · desert · village · capital</b>', 10, ol([`A ${blank} is very high.`, `A ${blank} is long and has a lot of water.`, `A ${blank} is very hot and dry.`, `A ${blank} is small. There are not many people.`, `Baghdad is the ${blank} of Iraq.`]))
-      + part('B.', 'Write the missing letters:' + only5, 10, `<div class="wd">${['Engl_nd', 'Ch_na', 'riv_r', 'm_untain', 'Bra_il', 'L_ndon'].map(n => `<span>${n}</span>`).join('')}</div>`)],
-    ['Rewrite the sentences with capital letters and punctuation', 10, ol(['london is the capital of england', 'ali is from iraq and he speaks arabic'])],
-    ['Writing: complete about yourself', 10, ol([`My name is ${blank}.`, `I'm from ${blank}.`, `I live in ${blank}.`, `I speak ${blank}.`, `I go to school by ${blank}.`], 1)],
+      part('A.', 'Complete with: <b>river · mountains · England · desert · village</b>', 10, ol([`The Tigris is a long ${blank}.`, `Iraq has high ${blank}.`, `London is the capital of ${blank}.`, `The ${blank} is very hot and dry.`, `A ${blank} is small. A city is big.`]))
+      + part('B.', 'Write the missing letters:' + only5, 10, `<div class="wd">${['fr_m', 'ab_ut', 'th_t', 's_y', 'Engl_nd', 'Ch_na'].map(n => `<span>${n}</span>`).join('')}</div>`)],
+    ['Rewrite the sentences with capital letters', 20, ol(['my name is lixin. i\'m from china.', 'london is the capital of england.', 'i speak arabic and kurdish.', 'ali is from iraq.'])],
   ],
   5: [
     ['Read the passages', 20, passage('Butterflies are insects. They have four wings. Before you see a butterfly, it starts its life as an egg, and then it changes into a caterpillar. After that, the caterpillar slowly changes into a beautiful adult butterfly. Most caterpillars eat plants and most butterflies eat the nectar (like honey) from flowers.')
       + part('A.', 'Write <b>True</b> or <b>False</b>:' + only5, 10, ol(['Butterflies are insects.', 'They have two wings.', 'A butterfly starts its life as an egg.', 'The caterpillar changes into a bee.', 'Most caterpillars eat plants.', 'Most butterflies eat nectar from flowers.'], 2))
-      + passage('Mr Hadi gets up at six thirty. He has breakfast at seven o\'clock. He opens the zoo at eight o\'clock. He feeds the animals at eleven fifteen. He gets home at five forty-five.')
-      + part('B.', 'Answer the questions:', 10, ol(['What time does Mr Hadi get up?', 'When does he feed the animals?']))],
+      + passage('Dolphins live in most seas around the world. Dolphins can live for a long time, more than 40 years. Dolphins are very intelligent and social animals. Social means that they live in groups with other dolphins, just like a family. Dolphins have their own language and like to speak to each other. Dolphins are very playful. People can swim with dolphins because they are usually friendly to humans.')
+      + part('B.', 'Write <b>Yes</b> or <b>No</b>:' + only5, 10, ol(['Dolphins are very intelligent and social animals.', 'They can live for more than 40 years.', 'They live in groups, just like a family.', 'Dolphins can\'t speak to each other.', 'Dolphins are playful animals.', 'They are unfriendly to humans.'], 2))],
     ['Grammar', 20,
       part('A.', 'Choose the correct answer:' + only5, 10, ol([
-        ch(`${blank} time is it?`, ['What', 'When']), ch(`Mr Hadi ${blank} breakfast at 7:00.`, ['have', 'has']),
-        ch(`He ${blank} the animals at eleven fifteen.`, ['feed', 'feeds']), ch(`She cleans the house ${blank} Sunday.`, ['in', 'on']),
-        ch(`${blank} she cook on Monday?`, ['Do', 'Does']), ch(`${blank} legs do spiders have?`, ['How many', 'What'])], 2))
+        ch(`${blank} time is it?`, ['What', 'When']), ch(`Mr Hadi ${blank} breakfast at 7 o'clock.`, ['have', 'has']),
+        ch(`He ${blank} the zoo at 8 o'clock.`, ['opens', 'open']), ch(`Does she cook ${blank} Sunday?`, ['at', 'on']),
+        ch(`${blank} legs do ladybirds have?`, ['How many', 'How much']), ch(`Dolphins can ${blank}.`, ['swimming', 'swim'])], 2))
       + part('B.', 'Match the questions in list A with the answers in list B:' + only5, 10, match(
-        ['How many wings do flies have?', 'Where do ants live?', 'What\'s a lion like?', 'When does she wash clothes?', 'Does she cook on Sunday?', 'What time do you get up?'],
-        ['On Wednesday.', 'At 6:30.', 'They have two wings.', 'No, she doesn\'t.', 'In a colony.', 'It\'s dangerous.']))],
+        ['What time is it?', 'Does she cook on Sunday?', 'When does she wash clothes?', 'What does she do on Tuesday?', 'What time do you get up?', 'How many legs do spiders have?'],
+        ['She sees her friends.', 'They have eight legs.', 'It\'s twelve o\'clock.', 'I get up at 7 o\'clock.', 'Yes, she does.', 'On Wednesday.']))],
     ['Vocabulary', 20,
-      part('A.', 'Match the verbs in list A with the words in list B:' + only5, 10, match(['wash', 'cook', 'watch', 'help', 'see', 'go'], ['TV', 'shopping', 'clothes', 'friends', 'dinner', 'with homework']))
-      + part('B.', 'Complete with: <b>dangerous · friendly · greedy · intelligent · lazy · playful</b>' + only5, 10, ol([`A shark is ${blank}.`, `A dolphin is very ${blank}.`, `A dog is ${blank}.`, `A mouse is ${blank}.`, `A panda is ${blank}.`, `A monkey is ${blank}.`], 2))],
+      part('A.', 'Complete with: <b>feeds · negative · greedy · finish · playful</b>', 10, ol([`Children ${blank} school at twelve thirty.`, `My little brother ate all my sweets. He is ${blank}.`, `A cat is a ${blank} animal.`, `Mr Hadi ${blank} the animals at eleven thirty.`, `"Dangerous" is a ${blank} adjective.`]))
+      + part('B.', 'Match the animals with the adjectives:' + only5, 10, match(['A horse is', 'A shark is', 'A cat is', 'A panda is', 'A dog is', 'A monkey is'], ['lazy.', 'friendly.', 'fast.', 'intelligent.', 'playful.', 'dangerous.']))],
     ['Spelling', 20,
-      part('A.', 'Fill in the blanks with the missing words:' + only5, 10, ol(['7:45 seven forty-five ; 1:15 ' + blank, 'greed, greedy ; laze, ' + blank, 'go shopping ; watch ' + blank, 'Sunday, Monday, ' + blank, 'he is, he\'s ; it is, ' + blank, 'bird, birds ; leg, ' + blank], 2))
-      + part('B.', 'Write the missing letters:' + only5, 10, `<div class="wd">${['butt_rfly', 'cat_rpillar', 'p_rrot', 'd_ve', 'sh_rk', 'el_phant'].map(n => `<span>${n}</span>`).join('')}</div>`)],
-    ['Rewrite the sentence with capital letters and punctuation', 10, ol(['does she cook on sunday yes she does'])],
-    ['Writing', 10, '<div class="pb">Write <b>four</b> sentences about your day. Use: get up – have breakfast – go to school – go to bed.</div>'],
+      part('A.', 'Write the missing letters:' + only5, 10, `<div class="wd">${['sh_rk', 'p_rrot', 'l_dybird', 'sn_ke', 'fr_g', 'col_ny'].map(n => `<span>${n}</span>`).join('')}</div>`)
+      + part('B.', 'Match the verbs in list A with the words in list B:' + only5, 10, match(['clean', 'help', 'watch', 'cook', 'see', 'wash'], ['TV', 'clothes', 'friends', 'the house', 'dinner', 'with the homework']))],
+    ['Time and punctuation', 20,
+      part('A.', 'Write the time in words:' + only5, 10, `<div class="wd">${['7:00', '6:30', '11:15', '12:00', '7:30', '12:30'].map(n => `<span>${n} = ${blank}</span>`).join('')}</div>`)
+      + part('B.', 'Rewrite the sentence with capital letters and punctuation:', 10, ol(['does she cook on sunday yes she does']))],
   ],
   6: [
-    ['Read the passages', 20, passage('I\'m a doctor. I\'m a heart doctor (or surgeon). I work in a hospital. I wear a uniform. I look after my patients, and I try to make them better. I get up very early because I usually do operations in the mornings. Today is Saturday and it\'s my weekend. I\'m not working in the hospital. I\'m spending time with my family. We are shopping in the mall. My daughter is buying a thick sweater. I\'m buying comfortable shoes for work.')
-      + part('A.', 'Write <b>True</b> or <b>False</b>:' + only5, 10, ol(['A surgeon is a doctor who does operations.', 'Today she is shopping with friends.', 'She wears a uniform at work.', 'She usually does operations in the morning.', 'She is shopping for a white coat.', 'Her daughter is buying a thick sweater.'], 1))
-      + part('B.', 'From your book (History of paper), write <b>True</b> or <b>False</b>:' + only5, 10, ol(['The Ancient Egyptians didn\'t know how to make paper.', 'Conserve means to look after.', 'Only three things are made from paper.', 'Paper can be made from many different things.', 'Most paper is made from wood.', 'In the classroom, we write on paper.'], 1))],
+    ['Read the passage', 20, passage('I\'m a doctor. I am a heart doctor (or surgeon). From Sunday to Thursday, I work in a hospital. I wear a uniform. I look after my patients, and try to make them better. I get up very early because I usually do operations in the mornings. Today is Saturday, and it\'s my weekend. I\'m not working in the hospital. I\'m spending time with my family. We are shopping in the mall. My daughter is buying a thick sweater. I\'m buying comfortable shoes for work.')
+      + part('A.', 'Write <b>Yes</b> or <b>No</b>:' + only5, 10, ol(['A surgeon is a doctor who does operations.', 'She usually does operations in the mornings.', 'She wears a uniform at work.', 'Today she is shopping with friends.', 'She is shopping for a white coat for work.', 'Her daughter is buying a thick sweater.'], 1))
+      + part('B.', 'From your book (History of paper), write <b>True</b> or <b>False</b>:' + only5, 10, ol(['The Ancient Egyptians didn\'t know how to make paper.', 'Only three things are made from paper.', 'Paper can be made from many different things.', 'Conserve means to look after.', 'Most paper is made from wood.', 'The Ancient Egyptians made the first paper from papyrus plants.'], 1))],
     ['Grammar', 20,
       part('A.', 'Choose the correct answer:' + only5, 10, ol([
-        ch('Wool', ['come from', 'comes from']) + ' cashmere goats.', 'I often ' + ch('', ['work', 'am working']) + ' for many hours.',
-        'I like bananas, ' + ch('', ['and', 'but']) + ' I don\'t like apples.', 'I have ' + ch('', ['two', 'too']) + ' brothers.',
-        'There is a ' + ch('', ['big black leather', 'leather black big']) + ' sofa.', ch('', ['This', 'These']) + ' shirts are too small.'], 1))
+        'Can I ' + ch('', ['help', 'helping']) + ' you?', 'I ' + ch('', ['shop', 'am shopping']) + ' for some comfortable shoes for work.',
+        'Lots of boots are made of leather, ' + ch('', ['and', 'but']) + ' some are made of rubber.', 'I have ' + ch('', ['two', 'to']) + ' uncles.',
+        'She is wearing a ' + ch('', ['white denim', 'denim white']) + ' jacket.', ch('', ['This', 'These']) + ' shirts are too small.'], 1))
       + part('B.', 'Match the questions in list A with the answers in list B:' + only5, 10, match(
-        ['What are the jeans made of?', 'What\'s the jug made of?', 'Where\'s the play area?', 'What phone would you like?', 'Do you want rain boots or leather ones?', 'Can I help you?'],
-        ['It\'s made of glass.', 'Leather boots, please.', 'They\'re made of denim.', 'Yes, please. I\'m looking for some boots.', 'It\'s on the ground floor.', 'I\'d like a foldable phone.']))],
+        ['What is the jug made of?', 'What are the boots made of?', 'Can I help you?', 'What size are you?', 'What phone would you like?', 'Where is children\'s fashion?'],
+        ['Size 40.', 'It\'s on the first floor.', 'It is made of glass.', 'I\'d like a foldable phone.', 'They are made of leather.', 'Yes, please.']))],
     ['Vocabulary', 20,
-      part('A.', 'Complete with: <b>money · floor · tree · plant · papyrus · cows</b>' + only5, 10, ol([`Rubber comes from a ${blank}.`, `Children's fashion is on the first ${blank}.`, `Some ${blank} is made from cotton mixed with other materials.`, `Most leather comes from ${blank}.`, `Cotton comes from a ${blank}.`, `The Ancient Egyptians made paper from ${blank}.`]))
-      + part('B.', 'Choose the correct material:' + only5, 10, ol([ch('A bottle is made of', ['glass', 'wool']), ch('Shoes are made of', ['leather', 'glass']), ch('A saucepan is made of', ['metal', 'wool']), ch('A pot is made from', ['clay', 'leather']), ch('Jeans are made of', ['denim', 'metal']), ch('Bands are made of', ['rubber', 'wood'])], 2))],
+      part('A.', 'Complete with: <b>papyrus · clay · plant · cows · floor · money</b>' + only5, 10, ol([`The Ancient Egyptians made paper from ${blank}.`, `Cups and plates are made from ${blank}.`, `Cotton comes from a ${blank}.`, `Most leather comes from ${blank}.`, `Men's fashion is on the first ${blank}.`, `Some ${blank} is made from cotton mixed with other materials.`]))
+      + part('B.', 'Where do I go? Choose from: <b>children\'s fashion · home cooking · café · men\'s fashion · IT and computing</b>', 10, ol(['I need a new dress and a coat for school.', 'I want to look for a saucepan.', 'I want to have an orange juice.', 'I want to buy a T-shirt.', 'My dad wants to buy a smartphone.']))],
     ['Spelling and punctuation', 20,
-      part('A.', 'Fill in the blanks with the missing words:' + only5, 10, ol(['hard × soft ; thick × ' + blank, 'long × short ; cheap × ' + blank, 'I am, I\'m ; she is, ' + blank, 'this, these ; that, ' + blank, 'key, keys ; man, ' + blank, 'read, reading ; shop, ' + blank], 2))
+      part('A.', 'Fill in the blanks with the missing words:' + only5, 10, ol(['big × small ; plain × ' + blank, 'this, that ; these, ' + blank, 'play, playing ; shop, ' + blank, '1st floor, first floor ; 2nd, ' + blank, 'jug, glass ; towel, ' + blank, 'saucepan, metal ; boots, ' + blank], 2))
       + part('B.', 'Rewrite the sentence with capital letters and punctuation:', 10, ol(['can i help you yes please']))],
-    ['Writing', 20, '<div class="pb">Write about <b>yourself and your family</b> (five sentences): your name, age, family members, their jobs, and what you like.</div>'],
+    ['Writing', 20, '<div class="pb">Write about <b>yourself and your family</b> (five sentences): your name, your age, your family, their jobs and what you like.</div>'],
   ],
 };
 const KEY = {
-  4: ['A. 1) No 2) Yes 3) No 4) Yes 5) Yes 6) No (any five)<br>B. 1) He speaks Arabic. 2) It is cold and rainy.',
-    'A. 1) by 2) are 3) When 4) at 5) Where 6) hotter<br>B. 1-d 2-e 3-b 4-f 5-a 6-c',
-    'A. 1) Baghdad 2) green 3) science 4) dry 5) China 6) London<br>B. seven · seventy · four hundred · eight hundred · one thousand · eight',
-    'A. 1) mountain 2) river 3) desert 4) village 5) capital<br>B. England · China · river · mountain · Brazil · London',
-    '1) London is the capital of England.<br>2) Ali is from Iraq and he speaks Arabic.',
-    'Any correct answers, e.g. My name is Zahra. I\'m from Iraq. I live in Karbala. I speak Arabic. I go to school by bus. (2 marks each)'],
-  5: ['A. 1) True 2) False 3) True 4) False 5) True 6) True (any five)<br>B. 1) He gets up at six thirty. 2) He feeds the animals at eleven fifteen.',
-    'A. 1) What 2) has 3) feeds 4) on 5) Does 6) How many<br>B. 1-c 2-e 3-f 4-a 5-d 6-b',
-    'A. 1-c (wash clothes) 2-e (cook dinner) 3-a (watch TV) 4-f (help with homework) 5-d (see friends) 6-b (go shopping)<br>B. 1) dangerous 2) intelligent 3) friendly 4) greedy 5) lazy 6) playful',
-    'A. 1) one fifteen 2) lazy 3) TV 4) Tuesday 5) it\'s 6) legs<br>B. butterfly · caterpillar · parrot · dove · shark · elephant',
-    'Does she cook on Sunday? Yes, she does.',
-    'Four correct sentences with the right verb form, e.g. I get up at six o\'clock. I have breakfast at seven. (2.5 marks each)'],
-  6: ['A. 1) True 2) False 3) True 4) True 5) False 6) True (any five)<br>B. 1) False 2) True 3) False 4) True 5) True 6) True (any five)',
-    'A. 1) comes from 2) work 3) but 4) two 5) big black leather 6) These<br>B. 1-c 2-a 3-e 4-f 5-b 6-d',
-    'A. 1) tree 2) floor 3) money 4) cows 5) plant 6) papyrus<br>B. 1) glass 2) leather 3) metal 4) clay 5) denim 6) rubber',
-    'A. 1) thin 2) expensive 3) she\'s 4) those 5) men 6) shopping<br>B. Can I help you? Yes, please.',
+  4: ['A. 1) No 2) Yes 3) Yes 4) Yes 5) Yes 6) No (any five)<br>B. 1) Yes 2) No 3) Yes 4) Yes 5) Yes',
+    'A. 1) by 2) are 3) at 4) Where 5) is 6) hotter<br>B. 1-d 2-f 3-a 4-e 5-c 6-b',
+    'A. 1) Baghdad 2) green 3) science 4) dry 5) China<br>B. seven · eight · seventy · four hundred · eight hundred · one thousand',
+    'A. 1) river 2) mountains 3) England 4) desert 5) village<br>B. from · about · that · say · England · China',
+    '1) My name is Lixin. I\'m from China.<br>2) London is the capital of England.<br>3) I speak Arabic and Kurdish.<br>4) Ali is from Iraq. (5 marks each)'],
+  5: ['A. 1) True 2) False 3) True 4) False 5) True 6) True (any five)<br>B. 1) Yes 2) Yes 3) Yes 4) No 5) Yes 6) No (any five)',
+    'A. 1) What 2) has 3) opens 4) on 5) How many 6) swim<br>B. 1-c 2-e 3-f 4-a 5-d 6-b',
+    'A. 1) finish 2) greedy 3) playful 4) feeds 5) negative<br>B. horse – fast (c) · shark – dangerous (f) · cat – playful (e) · panda – lazy (a) · dog – friendly (b) · monkey – intelligent (d)',
+    'A. shark · parrot · ladybird · snake · frog · colony<br>B. clean the house (d) · help with the homework (f) · watch TV (a) · cook dinner (e) · see friends (c) · wash clothes (b)',
+    'A. seven o\'clock · six thirty · eleven fifteen · twelve o\'clock · seven thirty · twelve thirty<br>B. Does she cook on Sunday? Yes, she does.'],
+  6: ['A. 1) Yes 2) Yes 3) Yes 4) No 5) No 6) Yes (any five)<br>B. 1) False 2) False 3) True 4) True 5) True 6) True (any five)',
+    'A. 1) help 2) am shopping 3) but 4) two 5) white denim 6) These<br>B. 1-c 2-e 3-f 4-a 5-d 6-b',
+    'A. 1) papyrus 2) clay 3) plant 4) cows 5) floor 6) money<br>B. 1) children\'s fashion 2) home cooking 3) café 4) men\'s fashion 5) IT and computing',
+    'A. 1) colourful 2) those 3) shopping 4) second floor 5) cotton 6) leather<br>B. Can I help you? Yes, please.',
     'Five correct sentences (4 marks each: meaning, grammar, spelling, punctuation).'],
 };
 
@@ -115,58 +114,55 @@ const ex = t => `<span class="ex">${t}</span>`;
 
 const S = {
   4: [
-    box('Countries & capitals', 'البلدان والعواصم', t2(['Country', 'Capital', 'Language'], [['Iraq', 'Baghdad', 'Arabic, Kurdish'], ['England', 'London', 'English'], ['China', 'Beijing', 'Chinese'], ['Russia', 'Moscow', 'Russian'], ['Brazil', 'Brasília', 'Portuguese'], ['America', 'Washington', 'English']])),
-    box('Questions & answers', 'الأسئلة وأجوبتها', t2(['Question', 'Answer'], [['Where are you from?', 'I\'m from Iraq.'], ['Where do you live?', 'I live in Karbala.'], ['What language do you speak?', 'I speak Arabic.'], ['What\'s the capital of England?', 'It\'s London.'], ['What\'s the weather like?', 'It\'s hot and dry.'], ['How do you go to school?', 'I go by bus.'], ['How many pupils are in your school?', 'There are 400 pupils.'], ['What\'s the number?', 'It\'s 700.']])),
-    box('Grammar', 'القواعد', li([`<b>is</b> (one) / <b>are</b> (two or more): ${ex('Ali is from Iraq. Pedro and Alex are from Brazil.')}`, `<b>by</b> + bus / car / bike: ${ex('I go to school by bus.')} · <b>at</b> + time: ${ex('at 8 o\'clock')}`,
-      `<b>Where</b> ${ar('أين')} · <b>When</b> ${ar('متى')} · <b>What</b> ${ar('ما')} · <b>Whose</b> ${ar('لِمَن')}: ${ex('Where are you from? When is your birthday?')}`, `Compare: adjective + <b>er</b> + than: ${ex('Iraq is hotter than the United States in summer.')}`])),
-    box('Vocabulary', 'المفردات', li([`<b>Weather:</b> hot ${ar('حار')} · cold ${ar('بارد')} · mild ${ar('معتدل')} · rainy ${ar('ممطر')} · wet ${ar('رطب')} · dry ${ar('جاف')}`,
-      `<b>Geography:</b> river ${ar('نهر')} · mountain ${ar('جبل')} · desert ${ar('صحراء')} · village ${ar('قرية')} · city ${ar('مدينة')} · lake ${ar('بحيرة')}`,
-      `<b>Size:</b> big · small · large · long · high`, `<b>Numbers:</b> 70 seventy · 100 one hundred · 400 four hundred · 800 eight hundred · 1,000 one thousand`, `<b>Key words:</b> from · about · that · say`])),
-    box('Capital letters', 'الحروف الكبيرة', li([`Start every sentence with a capital letter and end it with <b>.</b> or <b>?</b>`, `Names, countries, cities and languages: ${ex('Lixin, China, London, Arabic, English')} · and always <b>I</b>.`, ex('my name is lixin. → My name is Lixin.')])),
-    box('Story: The lion and the mouse', 'قصّة للقراءة', li(['A little mouse helps a big lion. Kindness can make friends, even if you are small.'])),
+    box('Questions & answers', 'الأسئلة وأجوبتها', t2(['Question', 'Answer'], [['What\'s the capital of England?', 'It\'s London.'], ['What\'s the capital of Iraq?', 'It\'s Baghdad.'], ['What language do you speak?', 'English. / I speak Arabic.'], ['What\'s the weather like?', 'It\'s cold and wet.'], ['Where do you live?', 'I live in Brazil.'], ['Where are you from?', 'I\'m from Iraq.'], ['How many pupils are in your school?', 'There are 400 pupils.'], ['How do you go to school?', 'I go by bus.'], ['What\'s the number?', 'It\'s 300.']])),
+    box('Grammar', 'القواعد', li([`<b>is</b> (one) / <b>are</b> (two or more): ${ex('My name is Lixin. Pedro and Alex are from Brazil.')}`, `<b>by</b> bus · <b>at</b> 8 o'clock · <b>Where</b> are you from?`, `Compare: ${ex('Iraq is hotter than the United States in the summer.')}`])),
+    box('Word groups', 'مجموعات الكلمات', t2(['Group', 'Words'], [['countries', 'Iraq, England, China, America, Brazil, Russia'], ['weather', 'hot, cold, mild, rainy, wet, dry'], ['geography', 'river, mountain, desert, village, city'], ['size', 'big, small, large, long'], ['school subjects', 'Maths, Science, English, Arabic, RE, history'], ['languages', 'Arabic, Kurdish, English']])),
+    box('Numbers', 'الأعداد', li(['7 seven · 8 eight · 70 seventy · 300 three hundred · 400 four hundred · 600 six hundred · 700 seven hundred · 800 eight hundred · 1,000 one thousand', `${ex('It\'s 10 × 100. → 1,000')} · ${ex('It\'s the days in a week. → 7')}`])),
+    box('Capital letters', 'الحروف الكبيرة', li([`Names, countries, cities and languages start with a capital letter, and <b>I</b> is always capital.`, `${ex('my name is lixin. i\'m from china. → My name is Lixin. I\'m from China.')}`, `${ex('i speak arabic and kurdish. → I speak Arabic and Kurdish.')}`, `<b>Look, say, cover, write, check:</b> from · about · that · say`])),
+    box('Information file', 'ملفّ المعلومات', t2(['', 'Iraq', 'The United States'], [['summer', '40°C', '27°C'], ['winter', '24°C', '11°C'], ['population in the capital city', '7.7 million', '700,000']])),
+    box('Story time: The lion and the mouse', 'قصّة للقراءة', li(['A little mouse helps a big lion. Kindness can make friends, even if you are small.'])),
   ],
   5: [
-    box('Telling the time', 'الساعة', li([`<b>What time is it?</b> ${ex('It\'s seven o\'clock (7:00). It\'s seven fifteen (7:15). It\'s seven thirty (7:30). It\'s seven forty-five (7:45).')}`, `<b>at</b> + time: ${ex('at six thirty')} · <b>on</b> + day: ${ex('on Sunday')}`])),
-    box('Present simple', 'المضارع البسيط', li([`He / She / It / Mr Hadi + verb + <b>s</b>: ${ex('He gets up. He opens the zoo. He feeds the animals. He has breakfast.')}`, `I / You / We / They + verb: ${ex('I get up at 6:30. They live in a colony.')}`,
-      `<b>Does</b> + he / she: ${ex('Does she cook on Sunday? Yes, she does. / No, she doesn\'t.')}`, `<b>Do</b> + I / you / they: ${ex('Do you like animals? Yes, I do.')}`])),
-    box('Question words', 'أدوات الاستفهام', t2(['Word', 'Example'], [['What time', 'What time do you get up? At 6:30.'], ['When', 'When does she wash clothes? On Wednesday.'], ['How many', 'How many legs do spiders have? Eight.'], ['What … like?', 'What\'s a lion like? It\'s dangerous.'], ['Where', 'Where do ants live? In a colony.']])),
-    box('Mr Hadi\'s day · The week', 'يوم السيد هادي والأسبوع', li([`gets up 6:30 → has breakfast 7:00 → leaves the house 7:30 → opens the zoo 8:00 → cleans the cages 10:30 → feeds the animals 11:15 → closes the zoo 5:15 → gets home 5:45`,
-      `wash clothes ${ar('يغسل الملابس')} · cook dinner ${ar('يطبخ العشاء')} · help with homework ${ar('يساعد في الواجب')} · see friends ${ar('يرى الأصدقاء')} · go shopping ${ar('يتسوّق')} · watch TV ${ar('يشاهد التلفاز')}`])),
-    box('Animals & adjectives', 'الحيوانات والصفات', li([`dangerous ${ar('خطير')}: shark, lion · friendly ${ar('ودود')}: dog · greedy ${ar('طمّاع')}: mouse · intelligent ${ar('ذكي')}: dolphin · lazy ${ar('كسول')}: panda · playful ${ar('لعوب')}: monkey · gentle ${ar('لطيف')} · fast ${ar('سريع')}: horse`,
-      `Word building: greed → greedy · laze → lazy · play → playful · friend → friendly · danger → dangerous`])),
-    box('Insects & birds', 'الحشرات والطيور', li([`<b>Butterflies:</b> insects, 4 wings, egg → caterpillar → adult butterfly; caterpillars eat plants, butterflies eat nectar.`, `<b>Flies:</b> 2 wings, carry disease · <b>Ants:</b> live in a colony · <b>Spiders:</b> 8 legs (not insects) · <b>Bees:</b> make honey.`, `<b>The dove:</b> a medium-sized bird, the symbol of peace; eats seeds and fruit; young doves are called squabs.`])),
+    box('Reading: Butterflies', 'قطعة الفراشات', li([`Butterflies are insects. They have <b>four wings</b>. egg → caterpillar → adult butterfly.`, `Most caterpillars eat <b>plants</b>. Most butterflies eat <b>nectar</b> (like honey) from flowers.`])),
+    box('Reading: Dolphins', 'قطعة الدلافين', li([`Dolphins live in most seas. They can live <b>more than 40 years</b>.`, `They are <b>intelligent</b> and <b>social</b> (they live in groups, like a family). They have their own language. They are <b>playful</b> and usually <b>friendly</b> to humans.`])),
+    box('Present simple', 'المضارع البسيط', li([`He / She / Mr Hadi + verb + <b>s</b>: ${ex('Mr Hadi gets up at six thirty. He leaves the house at seven thirty. He opens the zoo at 8 o\'clock. He has breakfast at 7 o\'clock.')}`, `I / You / They + verb: ${ex('I get up at 7 o\'clock. I have breakfast.')}`,
+      `<b>Does</b> she…? ${ex('Does she cook on Sunday? Yes, she does.')} · <b>Do</b> you…? ${ex('What time do you get up?')}`, `<b>can</b> + verb: ${ex('Dolphins can swim.')} · <b>Let's</b> + verb: ${ex('Let\'s play a game.')}`,
+      `<b>is</b> / <b>has</b> (one): ${ex('A horse is fast. It has small eyes.')} · <b>are</b> (many): ${ex('Some ants are dangerous.')} · <b>These</b> are very small.`])),
+    box('Questions & answers', 'الأسئلة وأجوبتها', t2(['Question', 'Answer'], [['What time is it?', 'It\'s twelve o\'clock.'], ['When does she wash clothes?', 'On Wednesday.'], ['What does she do on Tuesday?', 'She sees her friends.'], ['How many legs do ladybirds have?', 'They have six legs.'], ['How many legs do spiders have?', 'They have eight legs.'], ['Are all spiders dangerous?', 'No, they aren\'t.'], ['Where do bees get nectar from?', 'From flowers. They make honey. (buzz, buzz)'], ['What do horses eat?', 'They eat grass. They are fast.']])),
+    box('Adjectives · Verbs', 'الصفات والأفعال', li([`horse – fast · shark – dangerous · cat – playful · panda – lazy · dog – friendly · monkey – intelligent · greedy ${ar('طمّاع')} · "dangerous" is a negative adjective`, `clean the house · help with the homework · watch TV · cook dinner · see friends · wash clothes · feed the animals · finish school`])),
+    box('Spelling', 'الإملاء', li(['shark · parrot · ladybird · snake · frog · hen · bee · flies · dove · colony · lazy · playful · intelligent · dangerous · clean · cook · wash clothes', `Time: 7:00 seven o'clock · 6:30 six thirty · 11:15 eleven fifteen · 12:30 twelve thirty`])),
   ],
   6: [
-    box('Materials: made of / comes from', 'المواد', li([`<b>is made of</b> (one) · <b>are made of</b> (plural): ${ex('A jug is made of glass. Jeans are made of denim.')}`, `<b>comes from</b> (nature): ${ex('Wool comes from sheep and goats. Rubber comes from a tree. Cotton comes from a plant. Most leather comes from cows.')}`,
-      `glass ${ar('زجاج')}: jug, bottle, window · leather ${ar('جلد')}: shoes, boots, bags · metal ${ar('معدن')}: saucepan, key, knife · rubber ${ar('مطّاط')}: bands, tyres, rain boots, gloves · wool ${ar('صوف')}: sweater · cotton ${ar('قطن')}: T-shirt, towels · denim ${ar('جينز')}: jeans · clay ${ar('طين')}: pot`])),
-    box('Grammar', 'القواعد', li([`<b>Simple</b> (usually, often) / <b>Continuous</b> (now, today): ${ex('I often work for many hours. Today I\'m spending time with my family.')}`, `<b>This</b> + one · <b>These</b> + plural (near) · <b>That</b> / <b>Those</b> (far): ${ex('These shirts are too small.')}`,
-      `<b>two</b> ${ar('اثنان')} · <b>to</b> ${ar('إلى')} · <b>too</b> ${ar('جدّاً / أيضاً')}: ${ex('I have two brothers. I go to school. This car is too expensive.')}`, `<b>and</b> (same idea) · <b>but</b> (opposite idea): ${ex('I like bananas, but I don\'t like apples.')}`,
-      `Order: size + colour + material + noun: ${ex('a big black leather sofa')}`])),
-    box('At the mall', 'في المول', li([`ground floor ${ar('الطابق الأرضي')}: play area · first floor: children's fashion · home cooking · café · IT and computing`, `${ex('Can I help you? Yes, please. I\'m looking for some boots.')} · ${ex('What phone would you like? I\'d like a foldable phone.')} · ${ex('Where\'s the play area? It\'s on the ground floor.')}`])),
-    box('Opposites · Spelling', 'المتضادّات والإملاء', li([`hard × soft · thick × thin · cheap × expensive · long × short · plain × colourful · light × heavy`, `I am → I'm · she is → she's · key → keys · man → men · this → these · that → those · read → reading · shop → shopping`])),
-    box('Reading', 'القطع', li([`<b>The doctor:</b> a heart doctor (surgeon), works in a hospital, wears a uniform, does operations in the mornings; on Saturday she is shopping in the mall with her family.`, `<b>History of paper:</b> the Ancient Egyptians made paper from papyrus; paper can be made from many things; most paper is made from wood; conserve = look after.`, `<b>Materials:</b> the word cotton comes from the Arabic word «kutun»; cashmere is soft, expensive wool from goats.`])),
+    box('It\'s made of', 'المواد', li([`glass jug · leather boots · woollen sweater · cotton T-shirt · denim jeans · wooden spoon · metal saucepan · rubber rain boots`, `<b>is</b> (one) / <b>are</b> (jeans, shoes, boots, gloves, trousers, trainers): ${ex('A T-shirt is made of cotton. Keys are made of metal. Jeans are made of denim.')}`,
+      `${ex('What is the jug made of? It is made of glass.')} · ${ex('What are the boots made of? They are made of leather.')}`, `metal: clock, key, knife · leather: sofa, football, shoes · glass: doors, bottle · rubber: toy duck, bands · denim: jacket, trainers · wood: bat, ladder, pencil case · cotton: towels, dress, baseball cap`])),
+    box('comes from / made from', 'الطبيعة والصناعة', li([`<b>comes from</b> (nature): ${ex('Cotton comes from a plant. Wood comes from trees. Rubber comes from a tree. Wool comes from sheep, goats and rabbits. Most leather comes from cows.')}`, `<b>is / are made from</b> (people make it): ${ex('Paper is made from wood. Cups and plates are made from clay.')}`, `Questions: ${ex('Does rubber come from a tree? Is paper made from wood?')}`])),
+    box('Grammar', 'القواعد', li([`Order: size + colour + material + noun: ${ex('a big green leather sofa · a white denim jacket · colourful cotton towels')}`, `<b>This / That</b> + is (one) · <b>These / Those</b> + are (many): ${ex('These shirts are too small. That is a very nice dress.')}`,
+      `<b>to</b> + place / verb · <b>too</b> + adjective · <b>two</b> + plural: ${ex('I\'m going to school. This computer is too expensive. I have two uncles.')}`, `<b>and</b> (same idea) · <b>but</b> (opposite): ${ex('I ate chicken for lunch and I had it for dinner, too. I speak English, but I can\'t speak French.')}`,
+      `Present simple (usually, often) / continuous (now, today): ${ex('I often work for many hours. What are we doing now? I am shopping for some comfortable shoes.')}`, `+ing: shop → shopping · get → getting · come → coming · take → taking · play → playing`])),
+    box('At the mall · Can I help you?', 'في المول', li([`ground floor: play area · first floor: children's fashion, men's fashion · home cooking · café · IT and computing · women's fashion`, `${ex('Can I help you? Yes, please.')} · ${ex('What size are you? Size 40.')} · ${ex('What phone would you like? I\'d like a foldable phone.')}`, `1st first · 2nd second · 3rd third · 4th fourth`])),
+    box('Opposites', 'المتضادّات', li([`hard × soft · plain × colourful · cheap × expensive · thick × thin · long × short · small × big`])),
+    box('Reading', 'القطع', li([`<b>A doctor\'s blog:</b> a heart doctor (surgeon); from Sunday to Thursday she works in a hospital; she wears a uniform; she does operations in the mornings; on Saturday she is shopping in the mall with her family.`, `<b>History of paper:</b> the Ancient Egyptians made the first paper from papyrus; paper can be made from many different things; most paper is made from wood; conserve = look after.`])),
+    box('Writing model', 'نموذج الكتابة', li([ex('My name is Ali. I\'m 12 years old. I live in Karbala with my family. My father is a teacher and my mother is a nurse. I have two brothers and one sister. I love my family.')])),
   ],
 };
 
 const P = {
   4: [['Choose is / are:', [`China ${blank} a big country.`, `Sara and Huda ${blank} from Iraq.`, `London ${blank} the capital of England.`], ['is', 'are', 'is']],
-    ['Choose Where / When / What:', [`${blank} do you live?`, `${blank} is your birthday?`, `${blank} language do you speak?`], ['Where', 'When', 'What']],
     ['Write the capital:', ['Iraq → ____', 'England → ____'], ['Baghdad', 'London']],
-    ['Write in words:', ['70 = ____', '400 = ____', '1,000 = ____'], ['seventy', 'four hundred', 'one thousand']],
-    ['Odd one out:', ['river – desert – cold – mountain', 'Iraq – China – Arabic – Brazil'], ['cold', 'Arabic']],
-    ['Rewrite correctly:', ['i speak arabic and kurdish', 'i live in america'], ['I speak Arabic and Kurdish.', 'I live in America.']]],
-  5: [['Choose the correct verb:', ['He (get / gets) up at six thirty.', 'I (have / has) lunch at one o\'clock.', 'She (clean / cleans) the house on Tuesday.'], ['gets', 'have', 'cleans']],
-    ['Do or Does?', [`${blank} she wash clothes on Monday?`, `${blank} you like dolphins?`], ['Does', 'Do']],
-    ['Write the time in words:', ['6:30 → ____', '11:15 → ____', '5:45 → ____'], ['six thirty', 'eleven fifteen', 'five forty-five']],
-    ['Complete the adjective:', ['danger → ____', 'friend → ____', 'play → ____'], ['dangerous', 'friendly', 'playful']],
-    ['Answer:', ['How many wings do butterflies have?', 'Where do ants live?'], ['They have four wings.', 'They live in a colony.']],
-    ['Rewrite correctly:', ['what time do you get up', 'mrs rana cleans the house on monday'], ['What time do you get up?', 'Mrs Rana cleans the house on Monday.']]],
-  6: [['made of or comes from?', [`Wool ${blank} sheep.`, `A window is ${blank} glass.`, `Cotton ${blank} a plant.`], ['comes from', 'made of', 'comes from']],
-    ['Choose the correct word:', ['This car is (to / too) expensive.', '(That / Those) boots are nice.', 'I\'m going (to / two) the mall.'], ['too', 'Those', 'to']],
-    ['and or but?', ['I like tea, (and / but) I like coffee.', 'The job is difficult, (and / but) I love it.'], ['and', 'but']],
-    ['Simple or continuous?', ['I usually (get / am getting) up early.', 'Look! She (buys / is buying) a sweater.'], ['get', 'is buying']],
-    ['Put in order:', ['a (wooden / small / brown) table', 'a (cotton / colourful) towel'], ['a small brown wooden table', 'a colourful cotton towel']],
-    ['Rewrite correctly:', ['its saturday and we are at the mall'], ['It\'s Saturday and we are at the mall.']]],
+    ['Write in words:', ['300 = ____', '600 = ____', '700 = ____'], ['three hundred', 'six hundred', 'seven hundred']],
+    ['Add a word to each group:', ['countries: Iraq, England, ____', 'weather: hot, cold, ____', 'geography: river, mountain, ____'], ['China', 'rainy', 'desert']],
+    ['Rewrite correctly:', ['i\'m razan. i\'m from iraq.', 'i live in america, and i speak english.'], ['I\'m Razan. I\'m from Iraq.', 'I live in America, and I speak English.']]],
+  5: [['Choose the correct answer:', ['I get up (at / on) 7 o\'clock.', 'I am going home now (on / by) bus.', 'Let\'s (play / plays) a game.', 'She sees (his / her) friends on Tuesday.'], ['at', 'by', 'play', 'her']],
+    ['Choose the correct answer:', ['A horse (is / are) fast.', 'It (has / have) small eyes.', 'The horse (eat / eats) grass.', 'Some ants (is / are) dangerous.'], ['is', 'has', 'eats', 'are']],
+    ['Choose the correct answer:', ['(This / These) are very small.', 'Butterflies are insects. (It / They) are beautiful.', 'Most ants live together (in / on) a colony.'], ['These', 'They', 'in']],
+    ['Answer:', ['Where do bees get nectar from?', 'What food do bees make from nectar?', 'What sound do bees make?'], ['From flowers.', 'They make honey.', 'A buzz, buzz sound.']],
+    ['Rewrite correctly:', ['what time do you get up', 'mr hadi opens the zoo at eight oclock'], ['What time do you get up?', 'Mr Hadi opens the zoo at eight o\'clock.']]],
+  6: [['Circle the correct tense:', ['I (work / am working) with a small team of other doctors and nurses.', 'My daughter (buys / is buying) a thick sweater.', 'When I feel tired, I (read / am reading) or watch TV.'], ['work', 'is buying', 'read']],
+    ['Write and or but:', ['I have a brother, ____ I don\'t have a sister.', 'Mariam speaks English ____ she speaks French, too.', 'The TV is on, ____ we\'re not watching it.'], ['but', 'and', 'but']],
+    ['Change into questions:', ['Rubber comes from a tree.', 'Paper is usually made from cotton.'], ['Does rubber come from a tree?', 'Is paper usually made from cotton?']],
+    ['comes from or is / are made of:', [`Wool ${blank} sheep.`, `Shoes ${blank} leather.`, `Oil ${blank} the ground.`], ['comes from', 'are made of', 'comes from']],
+    ['Put in order:', ['I bought a (metal big black / big black metal) watch.', 'There are (small black woollen / woollen black small) gloves.'], ['big black metal', 'small black woollen']],
+    ['Rewrite correctly:', ['mum can we make a pizza', 'hi ammar are you ok'], ['Mum, can we make a pizza?', 'Hi, Ammar. Are you OK?']]],
 };
 
 // ───────── PAGES ─────────
@@ -175,7 +171,9 @@ const BASE = `${FONTS}@page{size:A4;margin:0}*{box-sizing:border-box;margin:0;pa
 body{font-family:Cairo;color:#1f2937;direction:ltr}
 .ar{font-family:Cairo;font-weight:700;color:#64748b;font-size:.92em}
 .pg{width:210mm;min-height:297mm;padding:9mm 11mm;display:flex;flex-direction:column;break-after:page}
-.pg:last-child{break-after:auto}`;
+.pg:last-child{break-after:auto}
+.by{margin-top:auto;padding-top:1.5mm;text-align:center;font-family:Cairo;font-size:6.5pt;font-weight:600;color:#9ca3af;direction:rtl}`;
+const BY = '<div class="by">إعداد: حسام الجنابي – مدير المدرسة</div>';
 
 const EXCSS = `
 .hd{direction:rtl;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border:.6mm solid #000;border-radius:3mm;padding:2.5mm 5mm;font-size:11pt;font-weight:700;line-height:1.6;color:#000}
@@ -185,13 +183,13 @@ const EXCSS = `
 .qh{display:flex;align-items:center;gap:3mm;font-size:12.5pt;font-weight:800}
 .qn{border:.45mm solid #000;border-radius:2mm;padding:0 2.5mm;font-weight:900}
 .qt{flex:1}.qm{font-size:10pt;font-weight:700;border:.3mm dashed #000;border-radius:1.5mm;padding:0 2mm;white-space:nowrap}
-.ps{margin:1.5mm 0;padding:1.5mm 3mm;border-left:1mm solid #000;background:#f3f4f6;font-size:12pt;font-weight:600;line-height:1.75}
+.ps{margin:1.2mm 0;padding:1.2mm 3mm;border-left:1mm solid #000;background:#f3f4f6;font-size:11.5pt;font-weight:600;line-height:1.62}
 .pt{display:flex;gap:2mm;margin-top:1mm;font-size:12pt;font-weight:600;line-height:1.8}.pl{flex:none}.pb{flex:1;font-size:12pt;font-weight:600;line-height:1.8}
 .pm{font-size:10pt;font-weight:700}
-.ol{margin:.3mm 0 0 6mm;display:grid;gap:0 8mm;font-size:12pt;font-weight:600;line-height:1.85}.ol.c2{grid-template-columns:1fr 1fr}
+.ol{margin:.3mm 0 0 6mm;display:grid;gap:0 8mm;font-size:11.5pt;font-weight:600;line-height:1.68}.ol.c2{grid-template-columns:1fr 1fr}
 .op{font-weight:800;white-space:nowrap}
-.mt{display:grid;grid-template-columns:1fr 1fr;gap:6mm;font-size:12pt;font-weight:600;line-height:1.85;margin-top:.5mm}
-.wd{display:grid;grid-template-columns:repeat(3,1fr);gap:0 6mm;font-size:12.5pt;font-weight:700;line-height:1.9}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:6mm;font-size:11.5pt;font-weight:600;line-height:1.68;margin-top:.5mm}
+.wd{display:grid;grid-template-columns:repeat(3,1fr);gap:0 6mm;font-size:12pt;font-weight:700;line-height:1.75}
 .tb{border-collapse:collapse;width:60%;margin:1.5mm auto 0;text-align:center;font-size:12pt}.tb th,.tb td{border:.35mm solid #000;padding:.4mm 2mm}.tb th{background:#eee}
 .end{text-align:center;font-size:11pt;font-weight:700;margin-top:3mm;border-top:.4mm solid #000;padding-top:2mm;color:#000}
 .k{display:flex;gap:3mm;border:.4mm solid #000;border-radius:2.5mm;padding:2mm 4mm;margin-top:2.4mm;font-size:11.5pt;font-weight:600;line-height:1.8;color:#000;break-inside:avoid}.k b{flex:none;font-weight:900}
@@ -199,9 +197,9 @@ const EXCSS = `
 const header = (g, title) => `<div class="hd"><div>إدارة ابتدائيّة<br>براعم كربلاء الأهليّة</div><div class="c"><b>${title}</b>للعام الدراسي 2026 – 2027</div><div class="l">المادة: اللغة الإنكليزيّة<br>الصف: ${NAME[g]} الابتدائي</div></div>`;
 const examPage = g => `<div class="pg">${header(g, 'امتحان الشهر الثاني · الوحدة الثانية')}<div class="note">Answer the following questions on the answer sheet.</div>
 ${EX[g].map(([t, m, b], i) => `<section class="q"><div class="qh"><span class="qn">Q${i + 1}</span><span class="qt">${t}</span><span class="qm">${m} marks</span></div>${b}</section>`).join('')}
-<div class="end">Good luck!</div></div>`;
+<div class="end">Good luck!</div>${BY}</div>`;
 const keyPage = g => `<div class="pg">${header(g, 'الإجابة النموذجيّة')}${KEY[g].map((k, i) => `<div class="k"><b>Q${i + 1} (${EX[g][i][1]})</b><div>${k}</div></div>`).join('')}
-<div class="sig"><span>المجموع: ١٠٠ درجة</span><span>توقيع المعلّم: ..................</span><span>توقيع المدقّق: ..................</span></div></div>`;
+<div class="sig"><span>المجموع: ١٠٠ درجة</span><span>توقيع المعلّم: ..................</span><span>توقيع المدقّق: ..................</span></div>${BY}</div>`;
 
 const SUMCSS = g => `
 .top{display:flex;justify-content:space-between;align-items:center;background:${C[g]};color:#fff;border-radius:4mm;padding:3mm 6mm}
@@ -228,11 +226,11 @@ li b{color:${C[g]};font-weight:800}
 .t ol li{padding-left:1mm}.t ol li:before{display:none}.t ol{list-style:decimal}
 .t.ans ol li{color:#065f46;font-weight:700}`;
 const top = (g, h, sub) => `<div class="top"><div><h1>${h}</h1><small>${sub}</small></div><div class="s">ابتدائيّة براعم كربلاء الأهليّة<br>العام الدراسي 2026 – 2027</div></div>`;
-const sumPage = g => `<div class="pg">${top(g, 'English Summary', `Unit 2 · ${EN[g]} · ملخّص الإنكليزي · الصف ${NAME[g]}`)}${S[g].join('')}<div class="ft">Revise with your English book · بالتوفيق</div></div>`;
+const sumPage = g => `<div class="pg">${top(g, 'English Summary', `Unit 2 · ${EN[g]} · ملخّص الإنكليزي · الصف ${NAME[g]}`)}${S[g].join('')}<div class="ft">Revise with your English book · بالتوفيق</div>${BY}</div>`;
 const pracPage = (g, ans) => `<div class="pg">${top(g, ans ? 'Practice — Answers' : 'Practice Sheet', `Unit 2 · ${EN[g]} · ${ans ? 'حلول ورقة التدريب' : 'ورقة تدريب'} · الصف ${NAME[g]}`)}
 <div class="tip">${ans ? 'قارن إجاباتك وصحّح أخطاءك' : 'أحلّ في دفتري من دون النظر إلى الملخّص'}</div>
 <div class="list">${P[g].map(([t, it, a], i) => `<div class="t${ans ? ' ans' : ''}"><div class="h"><em>${i + 1}</em>${t}</div><ol>${(ans ? a.map((x, k) => `${it[k].replace(/_+/g, '…')} → <b>${x}</b>`) : it).map(x => `<li>${x}</li>`).join('')}</ol></div>`).join('')}</div>
-<div class="ft">${ans ? 'Well done!' : 'Answers will be sent later · بالتوفيق'}</div></div>`;
+<div class="ft">${ans ? 'Well done!' : 'Answers will be sent later · بالتوفيق'}</div>${BY}</div>`;
 
 (async () => {
   for (const g of [4, 5, 6]) if (sum(EX[g].map(q => q[1])) !== 100) throw `grade ${g} total ${sum(EX[g].map(q => q[1]))}`;
