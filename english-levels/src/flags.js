@@ -17,7 +17,7 @@ const flag = (m, c) => `<div class="pg" style="--c:${c}">
   <div class="sleeve"><span>يُطوى هنا حول العصا ✂</span></div>
   <div class="fl">
     <div class="stripes"></div>
-    ${star(18, 16, 9, .9)}${star(30, 30, 5, .7)}${star(222, 150, 8, .85)}${star(236, 136, 5, .6)}${star(214, 20, 6, .7)}
+    ${star(18, 16, 9, .9)}${star(30, 30, 5, .7)}${star(222, 150, 8, .85)}${star(236, 136, 5, .6)}${star(244, 16, 6, .7)}
     <div class="top"><span class="en">English Stations</span><i>·</i><span>محطّات الإنكليزيّة</span></div>
     <div class="mid">
       <img class="hd" src="${HEADS[0]}">
@@ -54,7 +54,24 @@ body{font-family:Cairo;direction:rtl}
 .ord{position:relative;background:${GOLD};color:#1f2937;border-radius:20mm;padding:0 12mm;font-size:30pt;font-weight:900;line-height:1.6}
 .bot{position:relative;display:flex;gap:4mm;align-items:center;font-size:17pt;font-weight:700;margin-top:2mm;opacity:.95}`;
 
+// نسخة القماش: ٩٠×٦٠ سم (نسبة العلم ٣:٢)، بلا شريط الطيّ (المطبعة تخيط جيب العصا)، تُصمَّم على ٣٠٠×٢٠٠ مم وتُكبَّر ×٣
+const FABRIC = process.argv.includes('--fabric');
 (async () => {
+  if (FABRIC) {
+    const fcss = css.replace('@page{size:297mm 210mm;margin:0}', '@page{size:900mm 600mm;margin:0}')
+      .replace('.pg{width:297mm;height:210mm;', '.pg{zoom:3;width:300mm;height:200mm;')
+      + '.sleeve{display:none}.fl:before{inset:9mm}.fl:after{inset:12mm}';
+    const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>${fcss}</style></head><body>${ST.map((m, i) => flag(m, COL[i])).join('')}</body></html>`;
+    const D = path.join(OUT, 'fabric-90x60cm'); fs.mkdirSync(D, { recursive: true });
+    const b = await chromium.launch();
+    const p = await b.newPage({ viewport: { width: 3402, height: 2268 }, deviceScaleFactor: 1.5625 });
+    await p.setContent(html, { waitUntil: 'networkidle' });
+    await p.evaluate(() => document.fonts.ready);
+    await p.pdf({ path: path.join(D, 'station-flags-90x60cm.pdf'), width: '900mm', height: '600mm', printBackground: true });
+    const els = await p.$$('.pg');
+    for (let i = 0; i < els.length; i++) await els[i].screenshot({ path: path.join(D, `flag-station${i + 1}-90x60cm.png`) });
+    await b.close(); console.log('fabric', els.length); return;
+  }
   const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>${css}</style></head><body>${ST.map((m, i) => flag(m, COL[i])).join('')}</body></html>`;
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1123, height: 794 } });
