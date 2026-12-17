@@ -7,8 +7,8 @@ const ART = path.join(__dirname, '..', 'art');
 const OUT = path.join(__dirname, '..', 'output', 'flags'); fs.mkdirSync(OUT, { recursive: true });
 const img = p => `data:image/webp;base64,${fs.readFileSync(path.join(ART, p + '.webp')).toString('base64')}`;
 const ST = [1, 2, 3, 4, 5, 6].map(n => require(`./s${n}data.js`).META);
-// ألوان المحطّات كما في بطاقات التعريف وبوسترات الافتتاح (META.col): أحمر، أزرق، أخضر، بنفسجي، برتقالي، وردي
-const COL = ST.map(m => m.col);
+// ألوان الباج نفسها (أحمر، أزرق، أخضر، فيروزي، برتقالي، بنّي) بدرجات أغمق وأقوى للقماش
+const COL = ['#B71C1C', '#0D3B8C', '#1B5E20', '#006B6E', '#D35400', '#5A3A1E'];
 const GOLD = '#E9C46A';
 const HEADS = [img('s1/head-adam'), img('s1/head-noor')];
 const star = (x, y, s, o = 1) => `<svg class="st" style="left:${x}mm;top:${y}mm;width:${s}mm;height:${s}mm;opacity:${o}" viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z" fill="${GOLD}"/></svg>`;
