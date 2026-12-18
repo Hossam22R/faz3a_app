@@ -165,6 +165,92 @@ const P = {
     ['Rewrite correctly:', ['mum can we make a pizza', 'hi ammar are you ok'], ['Mum, can we make a pizza?', 'Hi, Ammar. Are you OK?']]],
 };
 
+// ───────── MOCK EXAM (نموذج أسئلة متكامل للمراجعة في البيت · أسئلة مختلفة عن الامتحان) ─────────
+const MOCK = {
+  4: [
+    ['Read the passages', 20, passage('My name\'s Huda. I\'m from Iraq. I live in a small village with my family. I go to school by bus. In winter, the weather is cold.')
+      + part('A.', 'Write <b>Yes</b> or <b>No</b>:', 10, ol(['Huda is from Iraq.', 'She lives in a big city.', 'She lives with her family.', 'She goes to school by car.', 'In winter, the weather is cold.'], 2))
+      + passage('England is a country. London is the capital of England. In England, the weather is often cold and wet. England has big cities and small villages.')
+      + part('B.', 'Write <b>Yes</b> or <b>No</b>:', 10, ol(['England is a country.', 'Baghdad is the capital of England.', 'The weather is often hot and dry.', 'England has big cities.', 'England has small villages.'], 2))],
+    ['Grammar', 20,
+      part('A.', 'Choose the correct answer:', 10, ol([
+        ch(`Sara and Huda ${blank} from Iraq.`, ['is', 'are']), ch(`I go to school ${blank} car.`, ['by', 'at']),
+        ch(`School starts ${blank} 8 o'clock.`, ['at', 'by']), ch(`${blank} do you live?`, ['Where', 'Whose']),
+        ch(`Iraq is ${blank} than England in the summer.`, ['hot', 'hotter'])], 2))
+      + part('B.', 'Match the questions in list A with the answers in list B:', 10, match(
+        ['Where are you from?', 'What\'s the capital of Iraq?', 'Where do you live?', 'What language do you speak?', 'How do you go to school?'],
+        ['I live in Karbala.', 'I go by car.', 'I\'m from Iraq.', 'I speak Arabic.', 'It\'s Baghdad.']))],
+    ['Vocabulary', 20,
+      part('A.', 'Read and circle the odd one out:', 10, ol(['countries: England – Brazil – London – Russia', 'weather: rainy – wet – dry – village', 'geography: mountain – river – desert – Maths', 'size: big – small – long – cold', 'school subjects: English – Science – Arabic – Iraq']))
+      + part('B.', 'Write the numbers in words:', 10, `<div class="wd">${['300', '600', '700', '70', '1,000'].map(n => `<span>${n} = ${blank}</span>`).join('')}</div>`)],
+    ['Words', 20,
+      part('A.', 'Complete with: <b>capital · hot · Arabic · river · village</b>', 10, ol([`Baghdad is the ${blank} of Iraq.`, `In summer, Iraq is very ${blank}.`, `I speak ${blank}.`, `The Euphrates is a long ${blank}.`, `My grandfather lives in a small ${blank}.`]))
+      + part('B.', 'Write the missing letters:', 10, `<div class="wd">${['c_ty', 'r_ver', 'd_sert', 'm_untain', 'Engl_sh'].map(n => `<span>${n}</span>`).join('')}</div>`)],
+    ['Rewrite the sentences with capital letters', 20, ol(['my name is ali. i\'m from iraq.', 'baghdad is the capital of iraq.', 'i live in karbala.', 'pedro and alex are from brazil.'])],
+  ],
+  5: [
+    ['Read the passages', 20, passage('Bees are insects. They have six legs and four wings. Bees get nectar from flowers, and they make honey from nectar. Bees live together in a colony. They make a buzz, buzz sound.')
+      + part('A.', 'Write <b>True</b> or <b>False</b>:' + only5, 10, ol(['Bees are insects.', 'Bees have eight legs.', 'Bees get nectar from flowers.', 'Bees make honey from nectar.', 'Bees live alone.', 'Bees make a buzz, buzz sound.'], 2))
+      + passage('Mr Hadi works at the zoo. He gets up at six thirty. He has breakfast at 7 o\'clock. He opens the zoo at 8 o\'clock. He feeds the animals at eleven thirty.')
+      + part('B.', 'Write <b>Yes</b> or <b>No</b>:', 10, ol(['Mr Hadi works at a school.', 'He gets up at six thirty.', 'He has breakfast at 8 o\'clock.', 'He opens the zoo at 8 o\'clock.', 'He feeds the animals at eleven thirty.'], 2))],
+    ['Grammar', 20,
+      part('A.', 'Choose the correct answer:' + only5, 10, ol([
+        ch(`${blank} she wash clothes on Monday?`, ['Do', 'Does']), ch(`I get up ${blank} seven o'clock.`, ['at', 'on']),
+        ch(`A cat ${blank} playful.`, ['is', 'are']), ch(`Spiders ${blank} eight legs.`, ['have', 'has']),
+        ch(`Let's ${blank} TV.`, ['watch', 'watches']), ch(`Monkeys can ${blank}.`, ['climb', 'climbing'])], 2))
+      + part('B.', 'Match the questions in list A with the answers in list B:', 10, match(
+        ['When does Mr Hadi open the zoo?', 'What time is it?', 'How many legs do ladybirds have?', 'What does she do on Monday?', 'Are all spiders dangerous?'],
+        ['It\'s six thirty.', 'No, they aren\'t.', 'At 8 o\'clock.', 'She cleans the house.', 'They have six legs.']))],
+    ['Vocabulary', 20,
+      part('A.', 'Complete with: <b>intelligent · lazy · colony · nectar · friendly</b>', 10, ol([`A monkey is ${blank}.`, `A panda is ${blank}.`, `Ants live together in a ${blank}.`, `Butterflies eat ${blank} from flowers.`, `A dog is ${blank} to people.`]))
+      + part('B.', 'Match the verbs in list A with the words in list B:', 10, match(['feed', 'finish', 'have', 'get', 'watch'], ['up', 'school', 'TV', 'the animals', 'breakfast']))],
+    ['Spelling', 20,
+      part('A.', 'Write the missing letters:' + only5, 10, `<div class="wd">${['b_e', 'd_ve', 'h_n', 'sp_der', 'butt_rfly', 'f_ies'].map(n => `<span>${n}</span>`).join('')}</div>`)
+      + part('B.', 'Put the words in order to make sentences:', 10, ol(['up / I / get / at 7 o\'clock', 'the zoo / opens / Mr Hadi', 'can / dolphins / swim', 'has / a horse / small eyes', 'on Sunday / cooks / she']))],
+    ['Time and punctuation', 20,
+      part('A.', 'Write the time in words:' + only5, 10, `<div class="wd">${['8:00', '9:30', '10:15', '1:00', '5:30', '11:30'].map(n => `<span>${n} = ${blank}</span>`).join('')}</div>`)
+      + part('B.', 'Rewrite the sentence with capital letters and punctuation:', 10, ol(['when does mr hadi feed the animals']))],
+  ],
+  6: [
+    ['Read the passage', 20, passage('My name is Zainab. Today is Friday, and I\'m at the mall with my mum. We are in home cooking. Mum is buying a metal saucepan and a glass jug. Then we are going to children\'s fashion on the first floor. I\'m buying a white cotton T-shirt and woollen gloves for winter. My shoes are made of leather.')
+      + part('A.', 'Write <b>Yes</b> or <b>No</b>:' + only5, 10, ol(['Zainab is at the mall with her dad.', 'Mum is buying a metal saucepan.', 'The jug is made of glass.', 'Children\'s fashion is on the first floor.', 'Zainab is buying a woollen T-shirt.', 'Her shoes are made of leather.'], 1))
+      + passage('Wool comes from sheep, goats and rabbits. Cotton comes from a plant. Rubber comes from a tree. Paper is made from wood. Cups and plates are made from clay.')
+      + part('B.', 'Write <b>True</b> or <b>False</b>:', 10, ol(['Wool comes from sheep.', 'Cotton comes from cows.', 'Rubber comes from a tree.', 'Paper is made from glass.', 'Cups and plates are made from clay.'], 1))],
+    ['Grammar', 20,
+      part('A.', 'Choose the correct answer:', 10, ol([
+        ch('', ['This', 'These']) + ' jug is made of glass.', 'This computer is ' + ch('', ['to', 'too']) + ' expensive.',
+        'Look! Mum ' + ch('', ['buys', 'is buying']) + ' a saucepan now.', 'I like jeans, ' + ch('', ['and', 'but']) + ' I don\'t like shorts.',
+        'We have a ' + ch('', ['green big leather', 'big green leather']) + ' sofa.'], 1))
+      + part('B.', 'Match the questions in list A with the answers in list B:', 10, match(
+        ['What is the spoon made of?', 'What are the rain boots made of?', 'Where does cotton come from?', 'Where is the play area?', 'What size are you?'],
+        ['It comes from a plant.', 'Size 38.', 'It is made of wood.', 'It\'s on the ground floor.', 'They are made of rubber.']))],
+    ['Vocabulary', 20,
+      part('A.', 'Complete with: <b>sheep · wood · denim · glass · rubber · clay</b>' + only5, 10, ol([`Jeans are made of ${blank}.`, `Wool comes from ${blank}.`, `Paper is made from ${blank}.`, `This jug is made of ${blank}.`, `Rain boots are made of ${blank}.`, `Cups and plates are made from ${blank}.`]))
+      + part('B.', 'Write the opposite:', 10, `<div class="wd">${['hard ×', 'cheap ×', 'thick ×', 'long ×', 'plain ×'].map(n => `<span>${n} ${blank}</span>`).join('')}</div>`)],
+    ['Spelling and punctuation', 20,
+      part('A.', 'Fill in the blanks with the missing words:' + only5, 10, ol(['get, getting ; come, ' + blank, 'play, playing ; take, ' + blank, 'spoon, wood ; saucepan, ' + blank, 'jeans, denim ; T-shirt, ' + blank, 'that, those ; this, ' + blank, 'thin × thick ; small × ' + blank], 2))
+      + part('B.', 'Rewrite the sentence with capital letters and punctuation:', 10, ol(['what size are you size 40']))],
+    ['Writing', 20, '<div class="pb">Write five sentences about <b>your clothes</b>: what you are wearing today, the colours, and what they are made of.</div>'],
+  ],
+};
+const MOCKKEY = {
+  4: ['A. 1) Yes 2) No 3) Yes 4) No 5) Yes<br>B. 1) Yes 2) No 3) No 4) Yes 5) Yes',
+    'A. 1) are 2) by 3) at 4) Where 5) hotter<br>B. 1-c 2-e 3-a 4-d 5-b',
+    'A. 1) London 2) village 3) Maths 4) cold 5) Iraq<br>B. three hundred · six hundred · seven hundred · seventy · one thousand',
+    'A. 1) capital 2) hot 3) Arabic 4) river 5) village<br>B. city · river · desert · mountain · English',
+    '1) My name is Ali. I\'m from Iraq.<br>2) Baghdad is the capital of Iraq.<br>3) I live in Karbala.<br>4) Pedro and Alex are from Brazil. (5 marks each)'],
+  5: ['A. 1) True 2) False 3) True 4) True 5) False 6) True (any five)<br>B. 1) No 2) Yes 3) No 4) Yes 5) Yes',
+    'A. 1) Does 2) at 3) is 4) have 5) watch 6) climb (any five)<br>B. 1-c 2-a 3-e 4-d 5-b',
+    'A. 1) intelligent 2) lazy 3) colony 4) nectar 5) friendly<br>B. feed the animals (d) · finish school (b) · have breakfast (e) · get up (a) · watch TV (c)',
+    'A. bee · dove · hen · spider · butterfly · flies (any five)<br>B. I get up at 7 o\'clock. · Mr Hadi opens the zoo. · Dolphins can swim. · A horse has small eyes. · She cooks on Sunday.',
+    'A. eight o\'clock · nine thirty · ten fifteen · one o\'clock · five thirty · eleven thirty (any five)<br>B. When does Mr Hadi feed the animals?'],
+  6: ['A. 1) No 2) Yes 3) Yes 4) Yes 5) No 6) Yes (any five)<br>B. 1) True 2) False 3) True 4) False 5) True',
+    'A. 1) This 2) too 3) is buying 4) but 5) big green leather<br>B. 1-c 2-e 3-a 4-d 5-b',
+    'A. 1) denim 2) sheep 3) wood 4) glass 5) rubber 6) clay (any five)<br>B. soft · expensive · thin · short · colourful',
+    'A. 1) coming 2) taking 3) metal 4) cotton 5) these 6) big (any five)<br>B. What size are you? Size 40.',
+    'Five correct sentences (4 marks each: meaning, grammar, spelling, punctuation). Example: I am wearing a blue cotton T-shirt. My jeans are made of denim.'],
+};
+
 // ───────── PAGES ─────────
 const FONTS = `@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Fredoka:wght@500;600;700&display=swap');`;
 const BASE = `${FONTS}@page{size:A4;margin:0}*{box-sizing:border-box;margin:0;padding:0}
@@ -195,10 +281,10 @@ const EXCSS = `
 .k{display:flex;gap:3mm;border:.4mm solid #000;border-radius:2.5mm;padding:2mm 4mm;margin-top:2.4mm;font-size:11.5pt;font-weight:600;line-height:1.8;color:#000;break-inside:avoid}.k b{flex:none;font-weight:900}
 .sig{direction:rtl;display:flex;justify-content:space-between;margin-top:3mm;font-size:10.5pt;font-weight:700;border-top:.4mm solid #000;padding-top:2mm}`;
 const header = (g, title) => `<div class="hd"><div>إدارة ابتدائيّة<br>براعم كربلاء الأهليّة</div><div class="c"><b>${title}</b>للعام الدراسي 2026 – 2027</div><div class="l">المادة: اللغة الإنكليزيّة<br>الصف: ${NAME[g]} الابتدائي</div></div>`;
-const examPage = g => `<div class="pg">${header(g, 'امتحان الشهر الثاني · الوحدة الثانية')}<div class="note">Answer the following questions on the answer sheet.</div>
-${EX[g].map(([t, m, b], i) => `<section class="q"><div class="qh"><span class="qn">Q${i + 1}</span><span class="qt">${t}</span><span class="qm">${m} marks</span></div>${b}</section>`).join('')}
+const examPage = (g, data = EX[g], title = 'امتحان الشهر الثاني · الوحدة الثانية', note = 'Answer the following questions on the answer sheet.') => `<div class="pg">${header(g, title)}<div class="note">${note}</div>
+${data.map(([t, m, b], i) => `<section class="q"><div class="qh"><span class="qn">Q${i + 1}</span><span class="qt">${t}</span><span class="qm">${m} marks</span></div>${b}</section>`).join('')}
 <div class="end">Good luck!</div>${BY}</div>`;
-const keyPage = g => `<div class="pg">${header(g, 'الإجابة النموذجيّة')}${KEY[g].map((k, i) => `<div class="k"><b>Q${i + 1} (${EX[g][i][1]})</b><div>${k}</div></div>`).join('')}
+const keyPage = (g, data = EX[g], key = KEY[g], title = 'الإجابة النموذجيّة') => `<div class="pg">${header(g, title)}${key.map((k, i) => `<div class="k"><b>Q${i + 1} (${data[i][1]})</b><div>${k}</div></div>`).join('')}
 <div class="sig"><span>المجموع: ١٠٠ درجة</span><span>توقيع المعلّم: ..................</span><span>توقيع المدقّق: ..................</span></div>${BY}</div>`;
 
 const SUMCSS = g => `
@@ -235,6 +321,7 @@ const pracPage = (g, ans) => `<div class="pg">${top(g, ans ? 'Practice — Answe
 <div class="ft">${ans ? 'Well done!' : 'Answers will be sent later · بالتوفيق'}</div>${BY}</div>`;
 
 (async () => {
+  for (const g of [4, 5, 6]) if (sum(MOCK[g].map(q => q[1])) !== 100) throw `mock ${g}`;
   for (const g of [4, 5, 6]) if (sum(EX[g].map(q => q[1])) !== 100) throw `grade ${g} total ${sum(EX[g].map(q => q[1]))}`;
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 794, height: 1123 }, deviceScaleFactor: 2 });
   const render = async (name, css, body, png) => {
@@ -249,6 +336,8 @@ const pracPage = (g, ans) => `<div class="pg">${top(g, ans ? 'Practice — Answe
     await render(`english${g}-practice-ans`, SUMCSS(g), pracPage(g, true), true);
     await render(`english${g}-month2`, EXCSS, examPage(g), true);
     await render(`english${g}-key`, EXCSS, keyPage(g), false);
+    await render(`english${g}-mock`, EXCSS, examPage(g, MOCK[g], 'نموذج أسئلة للمراجعة · الوحدة الثانية', 'Practice at home: answer in your notebook, then check the answers.'), false);
+    await render(`english${g}-mock-ans`, EXCSS, keyPage(g, MOCK[g], MOCKKEY[g], 'حلول نموذج المراجعة'), false);
     const full = path.join(OUT, `${NAME[g]} - الإنكليزي - الملف الكامل.pdf`);
     execSync(`pdfunite ${['summary', 'practice', 'practice-ans', 'month2', 'key'].map(k => `english${g}-${k}.pdf`).join(' ')} "${full}"`, { cwd: OUT });
   }
