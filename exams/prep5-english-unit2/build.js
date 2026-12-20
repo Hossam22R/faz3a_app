@@ -14,7 +14,7 @@ const exq = a => `<div class="exq"><span dir="rtl">كيف يأتي في الام
 
 /* ============================ الملخّص ============================ */
 const SUM = `
-<header class="hd"><div><h1>English · Unit 2 Summary</h1><p>5th Preparatory · 2nd Month Exam</p></div>
+<header class="hd"><div><h1>English · Unit 2 Summary</h1><p>5th Preparatory · 2nd Month Exam · with Arabic translation</p></div>
 <div dir="rtl" class="hr"><b>ملخّص الوحدة الثانية</b><br>القواعد · المفردات · نصوص الكتاب · الأدب · الإنشاء</div></header>
 
 ${box('<span dir="rtl">شكل الامتحان كما تكرّر في نماذج المدارس</span>', tbl([
@@ -34,121 +34,121 @@ ${box('1) Past Simple <span dir="rtl">الماضي البسيط</span>', rule('�
   ['get', 'got', 'say', 'said', 'tell', 'told'],
   ['think', 'thought', 'break', 'broke', 'see', 'saw'],
   ['call', 'called', 'start', 'started', 'receive', 'received'],
-], 'six') + ex(['My parents <u>gave</u> me a mobile phone for my birthday.', 'I <u>called</u> my mother from the bus and <u>told</u> her I\'d be late.', 'He <u>didn\'t like</u> the photo. He <u>said</u> it was too close.']))}
+], 'six') + ex(['My parents <u>gave</u> me a mobile phone for my birthday.<span class="tr" dir="rtl">أعطاني والداي هاتفاً محمولاً في عيد ميلادي.</span>', 'I <u>called</u> my mother from the bus and <u>told</u> her I\'d be late.<span class="tr" dir="rtl">اتصلت بأمي من الحافلة وأخبرتها أنني سأتأخر.</span>', 'He <u>didn\'t like</u> the photo. He <u>said</u> it was too close.<span class="tr" dir="rtl">لم تعجبه الصورة، وقال إنها قريبة جداً.</span>']))}
 
 ${box('2) Past Continuous with <i>when / while</i> <span dir="rtl">الماضي المستمر</span>', rule('التكوين: was / were + فعل ing.<br><b>while</b> تأتي جملتها ماضياً مستمرّاً والأخرى ماضياً بسيطاً.<br><b>when</b> تأتي جملتها ماضياً بسيطاً والأخرى ماضياً مستمرّاً.<br>الحدث الطويل (كان يفعل) = مستمر ، والحدث القصير الذي قطعه = بسيط.') + ex([
-  '<u>While</u> Rashid <u>was reading</u> this article, he <u>found out</u> something.',
-  'Somebody <u>took</u> my wallet <u>while</u> I <u>wasn\'t looking</u>.',
-  '<u>While</u> she <u>was speaking</u> on the phone, somebody <u>knocked</u> on the door.',
-  'Rashid <u>was writing</u> emails <u>when</u> the phone <u>rang</u>.',
-  'What <u>were</u> you <u>doing</u> when I <u>called</u> you?',
-  'How fast <u>were</u> you <u>driving</u> when you <u>hit</u> the tree?',
-  'They <u>were standing</u> at the bus stop when they <u>saw</u> a strange bird.',
+  '<u>While</u> Rashid <u>was reading</u> this article, he <u>found out</u> something.<span class="tr" dir="rtl">بينما كان راشد يقرأ هذه المقالة اكتشف شيئاً.</span>',
+  'Somebody <u>took</u> my wallet <u>while</u> I <u>wasn\'t looking</u>.<span class="tr" dir="rtl">أخذ أحدهم محفظتي بينما لم أكن أنتبه.</span>',
+  '<u>While</u> she <u>was speaking</u> on the phone, somebody <u>knocked</u> on the door.<span class="tr" dir="rtl">بينما كانت تتحدث بالهاتف طرق أحدهم الباب.</span>',
+  'Rashid <u>was writing</u> emails <u>when</u> the phone <u>rang</u>.<span class="tr" dir="rtl">كان راشد يكتب رسائل بريد إلكتروني عندما رنّ الهاتف.</span>',
+  'What <u>were</u> you <u>doing</u> when I <u>called</u> you?<span class="tr" dir="rtl">ماذا كنت تفعل عندما اتصلت بك؟</span>',
+  'How fast <u>were</u> you <u>driving</u> when you <u>hit</u> the tree?<span class="tr" dir="rtl">بأيّ سرعة كنت تقود عندما اصطدمت بالشجرة؟</span>',
+  'They <u>were standing</u> at the bus stop when they <u>saw</u> a strange bird.<span class="tr" dir="rtl">كانوا واقفين في موقف الحافلات عندما رأوا طائراً غريباً.</span>',
 ]) + exq(['(Correct) While I (study), my brother (call) me. → While I <b>was studying</b>, my brother <b>called</b> me.', '(Choose) Somebody (take / took / taken) my wallet. → <b>took</b>']))}
 
 ${box('3) Zero Conditional <span dir="rtl">الشرطية الصفرية</span>', rule('تُستعمل للحقائق والأشياء التي تحدث دائماً.<br><b>If + مضارع بسيط , مضارع بسيط</b> (أو فعل أمر).<br>انتبه لـ s مع he / she / it ، وضع فارزة إذا بدأت الجملة بـ If.') + ex([
-  'If he <u>drinks</u> coffee at night, he <u>doesn\'t sleep</u>.',
-  'Plants <u>die</u> if they <u>don\'t get</u> water.',
-  'If the battery <u>runs</u> down, you <u>can recharge</u> it.',
-  'The machine only <u>works</u> if you <u>plug</u> it in.',
-  'If the phone <u>rings</u>, please <u>don\'t answer</u> it. <span class="ar" dir="rtl">(جواب الشرط فعل أمر)</span>',
-  'We <u>lose</u> a mark if we <u>make</u> a spelling mistake.',
-  'Who <u>do</u> you <u>talk</u> to if you <u>have</u> a problem?',
+  'If he <u>drinks</u> coffee at night, he <u>doesn\'t sleep</u>.<span class="tr" dir="rtl">إذا شرب القهوة ليلاً لا ينام.</span>',
+  'Plants <u>die</u> if they <u>don\'t get</u> water.<span class="tr" dir="rtl">تموت النباتات إذا لم تحصل على الماء.</span>',
+  'If the battery <u>runs</u> down, you <u>can recharge</u> it.<span class="tr" dir="rtl">إذا نفدت البطارية يمكنك إعادة شحنها.</span>',
+  'The machine only <u>works</u> if you <u>plug</u> it in.<span class="tr" dir="rtl">لا تعمل الآلة إلا إذا وصلتها بالكهرباء.</span>',
+  'If the phone <u>rings</u>, please <u>don\'t answer</u> it. <span class="ar" dir="rtl">(جواب الشرط فعل أمر)</span><span class="tr" dir="rtl">إذا رنّ الهاتف فلا تجب عليه من فضلك.</span>',
+  'We <u>lose</u> a mark if we <u>make</u> a spelling mistake.<span class="tr" dir="rtl">نخسر درجة إذا ارتكبنا خطأً إملائياً.</span>',
+  'Who <u>do</u> you <u>talk</u> to if you <u>have</u> a problem?<span class="tr" dir="rtl">مع مَن تتحدث إذا كانت لديك مشكلة؟</span>',
 ]))}
 
 ${box('4) Imperative & Suggestions <span dir="rtl">الأمر والاقتراح</span>', rule('الأمر: المصدر مباشرة ، والنفي: Don\'t + المصدر. للتأدّب نضيف please.<br>الاقتراح: Let\'s + المصدر / Why don\'t we + المصدر / How about + ing / Shall we + المصدر.') + ex([
-  '<u>Have</u> fun at the party tonight. &nbsp;·&nbsp; Please <u>pass</u> me the pepper.',
-  '<u>Don\'t add</u> the eggs until you have mixed it well. &nbsp;·&nbsp; <u>Don\'t tell</u> me what to do.',
-  'Please <u>turn</u> off your phones during the exam. &nbsp;·&nbsp; <u>Don\'t be</u> late or you\'ll miss the train.',
-  'Go to the park. (Make suggestion) → <u>Let\'s go</u> to the park. / <u>Why don\'t we go</u> to the park?',
-  'Touch it. (Negative imperative) → <u>Don\'t touch</u> it!',
+  '<u>Have</u> fun at the party tonight. &nbsp;·&nbsp; Please <u>pass</u> me the pepper.<span class="tr" dir="rtl">استمتع بالحفلة الليلة · ناولني الفلفل من فضلك.</span>',
+  '<u>Don\'t add</u> the eggs until you have mixed it well. &nbsp;·&nbsp; <u>Don\'t tell</u> me what to do.<span class="tr" dir="rtl">لا تضف البيض حتى تخلطه جيداً · لا تخبرني ماذا أفعل.</span>',
+  'Please <u>turn</u> off your phones during the exam. &nbsp;·&nbsp; <u>Don\'t be</u> late or you\'ll miss the train.<span class="tr" dir="rtl">أطفئوا هواتفكم أثناء الامتحان من فضلكم · لا تتأخر وإلا سيفوتك القطار.</span>',
+  'Go to the park. (Make suggestion) → <u>Let\'s go</u> to the park. / <u>Why don\'t we go</u> to the park?<span class="tr" dir="rtl">اذهب إلى الحديقة ← لنذهب إلى الحديقة / لماذا لا نذهب إلى الحديقة؟</span>',
+  'Touch it. (Negative imperative) → <u>Don\'t touch</u> it!<span class="tr" dir="rtl">المسه ← لا تلمسه!</span>',
 ]))}
 
 ${box('5) <i>so … that</i> / <i>such … that</i>', rule('<b>so</b> + صفة أو ظرف (بلا اسم) + that.<br><b>such</b> + a / an + صفة + اسم مفرد + that ، و such + صفة + اسم جمع (بلا a) + that.<br>انتبه: such a lot of + اسم.') + ex([
-  'The test was easy. Everyone got 100%. → The test was <u>so easy that</u> everyone got 100%.',
-  'He woke up late. He missed the first lesson. → He woke up <u>so late that</u> he missed the first lesson.',
-  'It was a windy day. We didn\'t go out in the boat. → It was <u>such a windy day that</u> we decided not to go out in the boat.',
-  'It was an expensive restaurant. → It was <u>such an expensive restaurant that</u> we decided to eat somewhere else.',
-  'They were difficult questions. → They were <u>such difficult questions that</u> we couldn\'t answer them.',
-  'She has <u>such a lot of</u> problems <u>that</u> she doesn\'t know what to do.',
+  'The test was easy. Everyone got 100%. → The test was <u>so easy that</u> everyone got 100%.<span class="tr" dir="rtl">كان الاختبار سهلاً جداً لدرجة أنّ الجميع حصلوا على الدرجة الكاملة.</span>',
+  'He woke up late. He missed the first lesson. → He woke up <u>so late that</u> he missed the first lesson.<span class="tr" dir="rtl">استيقظ متأخراً جداً لدرجة أنه فاتته الحصة الأولى.</span>',
+  'It was a windy day. We didn\'t go out in the boat. → It was <u>such a windy day that</u> we decided not to go out in the boat.<span class="tr" dir="rtl">كان يوماً عاصفاً جداً لدرجة أننا قررنا ألّا نخرج بالقارب.</span>',
+  'It was an expensive restaurant. → It was <u>such an expensive restaurant that</u> we decided to eat somewhere else.<span class="tr" dir="rtl">كان مطعماً غالياً جداً لدرجة أننا قررنا الأكل في مكان آخر.</span>',
+  'They were difficult questions. → They were <u>such difficult questions that</u> we couldn\'t answer them.<span class="tr" dir="rtl">كانت أسئلة صعبة جداً لدرجة أننا لم نستطع الإجابة عنها.</span>',
+  'She has <u>such a lot of</u> problems <u>that</u> she doesn\'t know what to do.<span class="tr" dir="rtl">لديها مشكلات كثيرة جداً لدرجة أنها لا تعرف ماذا تفعل.</span>',
 ]))}
 
 ${box('6) Making Deductions <span dir="rtl">الاستنتاج في الماضي</span>', rule('<b>must / might / can\'t + have + التصريف الثالث (p.p)</b><br><b>must have</b> = متأكّد أنّه حدث (I\'m sure / It\'s clear).<br><b>might have</b> = ربّما حدث (Perhaps / Maybe / I\'m not sure / I think).<br><b>can\'t have</b> = متأكّد أنّه لم يحدث (I\'m sure … not).') + tbl([
   ['Sentence', 'Deduction'],
-  ['I\'m sure she was sad when her grandmother died.', 'She <b>must have been</b> sad …'],
-  ['He hasn\'t called me. Perhaps he lost my number.', 'He <b>might have lost</b> my number.'],
-  ['The car is here. I\'m sure they didn\'t go out.', 'They <b>can\'t have gone</b> out.'],
-  ['The front door is locked. (thief / come)', 'The thief <b>must have come</b> through the window.'],
-  ['You were only there for a week. (see)', 'You <b>can\'t have seen</b> everything.'],
-  ['I\'m not sure, but I (throw) it away.', 'I <b>might have thrown</b> it away.'],
-  ['Maybe they spoke more than one language.', 'They <b>might have spoken</b> …'],
-  ['It\'s clear they ate mostly meat.', 'They <b>must have eaten</b> mostly meat.'],
+  ['I\'m sure she was sad when her grandmother died.', 'She <b>must have been</b> sad …<span class="tr" dir="rtl">لا بدّ أنها كانت حزينة عندما توفّيت جدّتها.</span>'],
+  ['He hasn\'t called me. Perhaps he lost my number.', 'He <b>might have lost</b> my number.<span class="tr" dir="rtl">ربما أضاع رقمي.</span>'],
+  ['The car is here. I\'m sure they didn\'t go out.', 'They <b>can\'t have gone</b> out.<span class="tr" dir="rtl">لا يمكن أن يكونوا قد خرجوا.</span>'],
+  ['The front door is locked. (thief / come)', 'The thief <b>must have come</b> through the window.<span class="tr" dir="rtl">لا بدّ أنّ اللص دخل من النافذة.</span>'],
+  ['You were only there for a week. (see)', 'You <b>can\'t have seen</b> everything.<span class="tr" dir="rtl">لا يمكن أن تكون قد رأيت كلّ شيء.</span>'],
+  ['I\'m not sure, but I (throw) it away.', 'I <b>might have thrown</b> it away.<span class="tr" dir="rtl">ربما رميته.</span>'],
+  ['Maybe they spoke more than one language.', 'They <b>might have spoken</b> …<span class="tr" dir="rtl">ربما كانوا يتحدثون أكثر من لغة.</span>'],
+  ['It\'s clear they ate mostly meat.', 'They <b>must have eaten</b> mostly meat.<span class="tr" dir="rtl">لا بدّ أنهم كانوا يأكلون اللحم في الغالب.</span>'],
 ]) + rule('تصاريف ثالثة مهمّة: be → been ، go → gone ، see → seen ، take → taken ، eat → eaten ، speak → spoken ، lose → lost ، have → had ، know → known ، forget → forgotten ، throw → thrown ، do → done ، fall → fallen ، stay → stayed'))}
 
 ${box('7) On the Phone – Word Order <span dir="rtl">ترتيب الكلمات (لغة الهاتف)</span>', ex([
-  '(back / know / when / you / be / he\'ll / Do) → <u>Do you know when he\'ll be back?</u>',
-  '(calling / I / who\'s / ask / May) → <u>May I ask who\'s calling?</u>',
-  '(he\'s / the moment / out / afraid / at / I\'m) → <u>I\'m afraid he\'s out at the moment.</u>',
-  '(you / hear / nice / to / from) → <u>Nice to hear from you!</u>',
-  '(take / I / message / a / Can) → <u>Can I take a message?</u>',
-  '(to / Tuqa / speak / like / I\'d) → <u>I\'d like to speak to Tuqa, please.</u>',
+  '(back / know / when / you / be / he\'ll / Do) → <u>Do you know when he\'ll be back?</u><span class="tr" dir="rtl">هل تعرف متى سيعود؟</span>',
+  '(calling / I / who\'s / ask / May) → <u>May I ask who\'s calling?</u><span class="tr" dir="rtl">هل لي أن أسأل مَن المتصل؟</span>',
+  '(he\'s / the moment / out / afraid / at / I\'m) → <u>I\'m afraid he\'s out at the moment.</u><span class="tr" dir="rtl">أخشى أنه غير موجود حالياً.</span>',
+  '(you / hear / nice / to / from) → <u>Nice to hear from you!</u><span class="tr" dir="rtl">سررت بسماع صوتك!</span>',
+  '(take / I / message / a / Can) → <u>Can I take a message?</u><span class="tr" dir="rtl">هل أستطيع أن أبلّغه رسالة منك؟</span>',
+  '(to / Tuqa / speak / like / I\'d) → <u>I\'d like to speak to Tuqa, please.</u><span class="tr" dir="rtl">أودّ التحدث إلى تُقى من فضلك.</span>',
 ]))}
 `)}
 
 ${sec('2', 'Vocabulary & Spelling', 'المفردات والإملاء', `
 ${box('Words from the box <span dir="rtl">(أكثر سؤال تكراراً)</span>', tbl([
   ['Word', 'Meaning', 'Example'],
-  ['rough', 'خشن / هائج (البحر)', 'The sea was so <b>rough</b> that we couldn\'t go swimming.'],
-  ['crowded', 'مزدحم', 'The restaurant was so <b>crowded</b> that we couldn\'t get a table.'],
-  ['surf', 'يتصفّح', 'If you <b>surf</b> the internet, you can find all kinds of information.'],
-  ['waste', 'يضيّع', 'Don\'t <b>waste</b> time watching rubbish on TV.'],
-  ['hurt', 'يؤذي', 'Did you <b>hurt</b> yourself when you fell over?'],
-  ['hurry (up)', 'يستعجل', 'If you don\'t <b>hurry</b> up, we\'ll miss the plane.'],
-  ['position', 'وضعيّة', 'Which <b>position</b> should the switch be in: up or down?'],
-  ['plug (in)', 'يوصل بالكهرباء', 'You have to <b>plug</b> in the machine to make it work.'],
-  ['worry', 'يقلق', 'Don\'t <b>worry</b> about me. I\'ll be all right.'],
-  ['fell over', 'سقط', 'Did you hurt yourself when you <b>fell over</b>?'],
+  ['rough', 'خشن / هائج (البحر)', 'The sea was so <b>rough</b> that we couldn\'t go swimming.<span class="tr" dir="rtl">كان البحر هائجاً جداً لدرجة أننا لم نستطع السباحة.</span>'],
+  ['crowded', 'مزدحم', 'The restaurant was so <b>crowded</b> that we couldn\'t get a table.<span class="tr" dir="rtl">كان المطعم مزدحماً جداً لدرجة أننا لم نحصل على طاولة.</span>'],
+  ['surf', 'يتصفّح', 'If you <b>surf</b> the internet, you can find all kinds of information.<span class="tr" dir="rtl">إذا تصفّحت الإنترنت يمكنك أن تجد كلّ أنواع المعلومات.</span>'],
+  ['waste', 'يضيّع', 'Don\'t <b>waste</b> time watching rubbish on TV.<span class="tr" dir="rtl">لا تضيّع وقتك في مشاهدة التفاهات على التلفاز.</span>'],
+  ['hurt', 'يؤذي', 'Did you <b>hurt</b> yourself when you fell over?<span class="tr" dir="rtl">هل آذيت نفسك عندما سقطت؟</span>'],
+  ['hurry (up)', 'يستعجل', 'If you don\'t <b>hurry</b> up, we\'ll miss the plane.<span class="tr" dir="rtl">إذا لم تستعجل ستفوتنا الطائرة.</span>'],
+  ['position', 'وضعيّة', 'Which <b>position</b> should the switch be in: up or down?<span class="tr" dir="rtl">في أيّ وضعية يجب أن يكون المفتاح: للأعلى أم للأسفل؟</span>'],
+  ['plug (in)', 'يوصل بالكهرباء', 'You have to <b>plug</b> in the machine to make it work.<span class="tr" dir="rtl">عليك أن توصل الآلة بالكهرباء لكي تعمل.</span>'],
+  ['worry', 'يقلق', 'Don\'t <b>worry</b> about me. I\'ll be all right.<span class="tr" dir="rtl">لا تقلق عليّ، سأكون بخير.</span>'],
+  ['fell over', 'سقط', 'Did you hurt yourself when you <b>fell over</b>?<span class="tr" dir="rtl">هل آذيت نفسك عندما سقطت؟</span>'],
 ]))}
 <div class="two">
 ${box('Text types <span dir="rtl">أنواع النصوص</span>', tbl([
   ['Word', 'Definition'],
-  ['text message', 'a written communication sent by mobile phone'],
-  ['social media post', 'a short type of content published on a social media platform'],
-  ['email', 'a way of transmitting messages electronically'],
-  ['webpage', 'a document on the internet with its own address'],
-  ['digital poverty', 'not being able to communicate with the online world'],
-  ['digital gap', 'a divide between people who have internet access and people who don\'t'],
+  ['text message', 'a written communication sent by mobile phone<span class="tr" dir="rtl">رسالة نصية تُرسل بالهاتف المحمول</span>'],
+  ['social media post', 'a short type of content published on a social media platform<span class="tr" dir="rtl">محتوى قصير يُنشر على منصة تواصل اجتماعي</span>'],
+  ['email', 'a way of transmitting messages electronically<span class="tr" dir="rtl">طريقة لإرسال الرسائل إلكترونياً</span>'],
+  ['webpage', 'a document on the internet with its own address<span class="tr" dir="rtl">مستند على الإنترنت له عنوانه الخاص</span>'],
+  ['digital poverty', 'not being able to communicate with the online world<span class="tr" dir="rtl">الفقر الرقمي: عدم القدرة على التواصل مع العالم الرقمي</span>'],
+  ['digital gap', 'a divide between people who have internet access and people who don\'t<span class="tr" dir="rtl">الفجوة الرقمية: الفرق بين من يملك الإنترنت ومن لا يملكه</span>'],
 ], 'sm'))}
 ${box('Textbook words (pp. 26–27)', tbl([
   ['Definition', 'Word'],
-  ['newest, most recent', 'latest'],
-  ['successful record', 'hit'],
-  ['very big', 'huge'],
-  ['exchange; give and take', 'share'],
-  ['open to everyone; opposite of private', 'public'],
-  ['information shown in numbers', 'statistics'],
+  ['newest, most recent', 'latest<span class="tr" dir="rtl">الأحدث</span>'],
+  ['successful record', 'hit<span class="tr" dir="rtl">عمل ناجح جداً</span>'],
+  ['very big', 'huge<span class="tr" dir="rtl">ضخم</span>'],
+  ['exchange; give and take', 'share<span class="tr" dir="rtl">يشارك / يتبادل</span>'],
+  ['open to everyone; opposite of private', 'public<span class="tr" dir="rtl">عام (للجميع)</span>'],
+  ['information shown in numbers', 'statistics<span class="tr" dir="rtl">إحصاءات</span>'],
 ], 'sm'))}
 </div>
 <div class="two">
 ${box('Matching words', tbl([
   ['Word', 'Definition'],
-  ['fix', 'another word for repair'],
-  ['wrong', 'the opposite of correct'],
-  ['review', 'an article that gives opinions (books, films …)'],
-  ['download', 'to copy information from the internet onto your computer'],
-  ['survey', 'questions to find out about people\'s opinions'],
-  ['stream', 'to play sound or video directly from the internet'],
-  ['follow', 'to choose to see someone\'s posts on social media'],
-  ['meme', 'a funny image or text shared online quickly'],
-  ['popular', 'that a lot of people like or do'],
+  ['fix', 'another word for repair<span class="tr" dir="rtl">يُصلح</span>'],
+  ['wrong', 'the opposite of correct<span class="tr" dir="rtl">خطأ</span>'],
+  ['review', 'an article that gives opinions (books, films …)<span class="tr" dir="rtl">مراجعة / نقد</span>'],
+  ['download', 'to copy information from the internet onto your computer<span class="tr" dir="rtl">يُنزّل (يحمّل)</span>'],
+  ['survey', 'questions to find out about people\'s opinions<span class="tr" dir="rtl">استبيان</span>'],
+  ['stream', 'to play sound or video directly from the internet<span class="tr" dir="rtl">يبثّ مباشرة</span>'],
+  ['follow', 'to choose to see someone\'s posts on social media<span class="tr" dir="rtl">يتابع</span>'],
+  ['meme', 'a funny image or text shared online quickly<span class="tr" dir="rtl">صورة أو نص طريف (ميم)</span>'],
+  ['popular', 'that a lot of people like or do<span class="tr" dir="rtl">شائع / محبوب</span>'],
 ], 'sm'))}
 ${box('Compound nouns <span dir="rtl">الأسماء المركّبة</span>', tbl([
   ['', ''],
-  ['phone game', 'laptop computer'],
-  ['mobile phone', 'camera phone'],
-  ['text message', 'pocket money'],
-  ['birthday card', 'washing machine'],
-  ['hair dryer', 'post office'],
+  ['phone game<span class="tr" dir="rtl">لعبة هاتف</span>', 'laptop computer<span class="tr" dir="rtl">حاسوب محمول</span>'],
+  ['mobile phone<span class="tr" dir="rtl">هاتف محمول</span>', 'camera phone<span class="tr" dir="rtl">هاتف بكاميرا</span>'],
+  ['text message<span class="tr" dir="rtl">رسالة نصية</span>', 'pocket money<span class="tr" dir="rtl">مصروف الجيب</span>'],
+  ['birthday card<span class="tr" dir="rtl">بطاقة عيد ميلاد</span>', 'washing machine<span class="tr" dir="rtl">غسّالة</span>'],
+  ['hair dryer<span class="tr" dir="rtl">مجفّف شعر</span>', 'post office<span class="tr" dir="rtl">مكتب البريد</span>'],
 ], 'sm') + `<h4>Text speak <span dir="rtl">رسائل الاختصار</span></h4>` + tbl([
   ['Text', 'Normal English'],
   ['R U OK?', 'Are you OK?'],
@@ -169,75 +169,75 @@ ${box('Spelling <span dir="rtl">الإملاء: أكمل حسب النمط</span
 ${sec('3', 'Textbook Passages', 'أسئلة نصوص الكتاب', `
 ${box('The Internet (Lesson 6)', tbl([
   ['Question', 'Answer'],
-  ['Who invented the internet and where?', 'Two computer scientists, Tim Berners-Lee and Robert Cailliau, invented it when they were working in Switzerland.'],
-  ['Who used it at first?', 'At first, it was used by scientists to share information.'],
-  ['What do American teenagers mostly use the internet for?', 'They mostly use it to play games, listen to music and use social media.'],
-  ['What does WWW mean?', 'World Wide Web.'],
-  ['What is the internet?', 'It is a huge international network of computers.'],
-  ['What do you need to go online?', 'A computer and a router (or Wi-Fi).'],
-  ['…… : people who receive money to show products on social media.', 'Influencers.'],
+  ['Who invented the internet and where?<span class="tr" dir="rtl">من اخترع الإنترنت وأين؟</span>', 'Two computer scientists, Tim Berners-Lee and Robert Cailliau, invented it when they were working in Switzerland.<span class="tr" dir="rtl">اخترعه عالما الحاسوب تيم بيرنرز لي وروبرت كايو عندما كانا يعملان في سويسرا.</span>'],
+  ['Who used it at first?<span class="tr" dir="rtl">من استخدمه في البداية؟</span>', 'At first, it was used by scientists to share information.<span class="tr" dir="rtl">في البداية استخدمه العلماء لتبادل المعلومات.</span>'],
+  ['What do American teenagers mostly use the internet for?<span class="tr" dir="rtl">لأيّ شيء يستخدم المراهقون الأمريكيون الإنترنت غالباً؟</span>', 'They mostly use it to play games, listen to music and use social media.<span class="tr" dir="rtl">يستخدمونه غالباً للّعب والاستماع إلى الموسيقى واستخدام مواقع التواصل.</span>'],
+  ['What does WWW mean?<span class="tr" dir="rtl">ماذا تعني WWW؟</span>', 'World Wide Web.<span class="tr" dir="rtl">الشبكة العنكبوتية العالمية.</span>'],
+  ['What is the internet?<span class="tr" dir="rtl">ما الإنترنت؟</span>', 'It is a huge international network of computers.<span class="tr" dir="rtl">شبكة دولية ضخمة من الحواسيب.</span>'],
+  ['What do you need to go online?<span class="tr" dir="rtl">ماذا تحتاج لتتصل بالإنترنت؟</span>', 'A computer and a router (or Wi-Fi).<span class="tr" dir="rtl">حاسوب وجهاز راوتر (أو واي فاي).</span>'],
+  ['…… : people who receive money to show products on social media.<span class="tr" dir="rtl">أشخاص يتقاضون المال لعرض المنتجات على مواقع التواصل.</span>', 'Influencers.<span class="tr" dir="rtl">المؤثّرون.</span>'],
 ]))}
 ${box('The Conversation (p. 28)', tbl([
   ['Question', 'Answer'],
-  ['Why is Ammar ringing Mrs Crosby?', 'Because David is late for the football match. He is trying to find David.'],
-  ['Where have Dave and Rob gone?', 'They\'ve gone fishing.'],
-  ['How late are they?', 'They\'re 15 minutes late.'],
-  ['What is surprising about Dave\'s behaviour?', 'He always has his mobile with him, but he hasn\'t called Ammar.'],
-  ['In your opinion, why are Dave and Rob late?', 'They might have lost track of time while fishing.'],
+  ['Why is Ammar ringing Mrs Crosby?<span class="tr" dir="rtl">لماذا يتصل عمّار بالسيدة كروسبي؟</span>', 'Because David is late for the football match. He is trying to find David.<span class="tr" dir="rtl">لأنّ ديفيد تأخر عن مباراة كرة القدم، وهو يبحث عنه.</span>'],
+  ['Where have Dave and Rob gone?<span class="tr" dir="rtl">إلى أين ذهب ديف وروب؟</span>', 'They\'ve gone fishing.<span class="tr" dir="rtl">ذهبا لصيد السمك.</span>'],
+  ['How late are they?<span class="tr" dir="rtl">كم تأخرا؟</span>', 'They\'re 15 minutes late.<span class="tr" dir="rtl">تأخرا خمس عشرة دقيقة.</span>'],
+  ['What is surprising about Dave\'s behaviour?<span class="tr" dir="rtl">ما المفاجئ في تصرّف ديف؟</span>', 'He always has his mobile with him, but he hasn\'t called Ammar.<span class="tr" dir="rtl">هاتفه معه دائماً، لكنه لم يتصل بعمّار.</span>'],
+  ['In your opinion, why are Dave and Rob late?<span class="tr" dir="rtl">برأيك، لماذا تأخر ديف وروب؟</span>', 'They might have lost track of time while fishing.<span class="tr" dir="rtl">ربما نسيا الوقت أثناء الصيد.</span>'],
 ]))}
 ${box('<span dir="rtl">راجعها من كتابك (ص 26–27) لأنّ جوابها لم يظهر في الأوراق المرسلة</span>', ex([
-  'What are the most popular social media platforms with teens?',
-  'What do teenagers usually use social media for?',
-  'Mention some advantages and disadvantages of the internet.',
+  'What are the most popular social media platforms with teens?<span class="tr" dir="rtl">ما أشهر منصات التواصل بين المراهقين؟</span>',
+  'What do teenagers usually use social media for?<span class="tr" dir="rtl">لأيّ شيء يستخدم المراهقون مواقع التواصل عادةً؟</span>',
+  'Mention some advantages and disadvantages of the internet.<span class="tr" dir="rtl">اذكر بعض فوائد الإنترنت وأضراره.</span>',
 ]), 'warn')}
 `)}
 
 ${sec('4', 'Literature Focus: Little Women', 'الأدب', `
 <div class="two">
 ${box('Section 1', ex([
-  '<b>Order of events:</b> 1) The sisters complain about not having a proper Christmas. 2) Jo suggests buying themselves presents. 3) The sisters say what they would want to buy. 4) The sisters complain about their jobs.',
-  'Why won\'t they have their father "perhaps ever"? <b>Because he might die in the war.</b>',
-  'Why doesn\'t Mother want presents? <b>Because she thinks they shouldn\'t spend money for pleasure at this difficult time.</b>',
-  'How much money does each sister have? <b>One dollar.</b>',
-  'What does Jo suggest? <b>Spending their money buying things for themselves.</b>',
-  'Why can\'t Beth practise her piano? <b>Because her hands are tired from washing dishes.</b>',
-  'Why does Amy think she suffers the most? <b>Because she goes to school with nasty girls.</b>',
+  '<b>Order of events:</b> 1) The sisters complain about not having a proper Christmas. 2) Jo suggests buying themselves presents. 3) The sisters say what they would want to buy. 4) The sisters complain about their jobs.<span class="tr" dir="rtl">ترتيب الأحداث: 1) تشتكي الأخوات من عدم وجود احتفال لائق بعيد الميلاد. 2) تقترح جو أن يشترين هدايا لأنفسهن. 3) تقول كلّ أخت ماذا تريد أن تشتري. 4) تشتكي الأخوات من أعمالهن.</span>',
+  'Why won\'t they have their father "perhaps ever"? <b>Because he might die in the war.</b><span class="tr" dir="rtl">لماذا قد لا يكون أبوهن معهن «ربما أبداً»؟ لأنه قد يموت في الحرب.</span>',
+  'Why doesn\'t Mother want presents? <b>Because she thinks they shouldn\'t spend money for pleasure at this difficult time.</b><span class="tr" dir="rtl">لماذا لا تريد الأم هدايا؟ لأنها ترى ألّا يُصرف المال للمتعة في هذا الوقت الصعب.</span>',
+  'How much money does each sister have? <b>One dollar.</b><span class="tr" dir="rtl">كم تملك كلّ أخت؟ دولاراً واحداً.</span>',
+  'What does Jo suggest? <b>Spending their money buying things for themselves.</b><span class="tr" dir="rtl">ماذا تقترح جو؟ أن ينفقن نقودهن على شراء أشياء لأنفسهن.</span>',
+  'Why can\'t Beth practise her piano? <b>Because her hands are tired from washing dishes.</b><span class="tr" dir="rtl">لماذا لا تستطيع بيث التمرّن على البيانو؟ لأنّ يديها متعبتان من غسل الصحون.</span>',
+  'Why does Amy think she suffers the most? <b>Because she goes to school with nasty girls.</b><span class="tr" dir="rtl">لماذا تظنّ إيمي أنها الأكثر معاناة؟ لأنها تذهب إلى المدرسة مع فتيات لئيمات.</span>',
 ]))}
 ${box('Section 2', ex([
-  'What does Beth want to give Mr Laurence? <b>A pair of slippers.</b>',
-  'Who pays for the material to make the slippers? <b>Mother.</b>',
-  'Who helps Beth deliver her gift? <b>Laurie.</b>',
-  'Why did Beth leave the house on the second day? <b>To help her mother.</b>',
-  'Amy was going to tell Beth about the piano, but Jo didn\'t let her. <b>True.</b>',
-  'Beth\'s sisters had already read Mr Laurence\'s letter by the time she got home. <b>False.</b>',
-  'A word that means "answered": <b>replied</b>.',
+  'What does Beth want to give Mr Laurence? <b>A pair of slippers.</b><span class="tr" dir="rtl">ماذا تريد بيث أن تهدي السيد لورنس؟ زوجاً من الخُفّين (النعال).</span>',
+  'Who pays for the material to make the slippers? <b>Mother.</b><span class="tr" dir="rtl">مَن دفع ثمن قماش الخُفّين؟ الأم.</span>',
+  'Who helps Beth deliver her gift? <b>Laurie.</b><span class="tr" dir="rtl">مَن ساعد بيث في إيصال هديتها؟ لوري.</span>',
+  'Why did Beth leave the house on the second day? <b>To help her mother.</b><span class="tr" dir="rtl">لماذا خرجت بيث من البيت في اليوم الثاني؟ لتساعد أمها.</span>',
+  'Amy was going to tell Beth about the piano, but Jo didn\'t let her. <b>True.</b><span class="tr" dir="rtl">كانت إيمي ستخبر بيث عن البيانو لكنّ جو لم تدعها. صح.</span>',
+  'Beth\'s sisters had already read Mr Laurence\'s letter by the time she got home. <b>False.</b><span class="tr" dir="rtl">كانت أخوات بيث قد قرأن رسالة السيد لورنس قبل وصولها إلى البيت. خطأ.</span>',
+  'A word that means "answered": <b>replied</b>.<span class="tr" dir="rtl">كلمة تعني «أجاب»: replied.</span>',
 ]))}
 </div>
 <div class="two">
 ${box('The sisters', tbl([
   ['Sister', 'Present she wants', 'Who is she?'],
-  ['Jo', 'books', 'keeps an elderly person company'],
-  ['Beth', 'music', 'does the housework'],
-  ['Amy', 'drawing materials', 'a student'],
-  ['Meg', 'pretty things', 'a teacher'],
+  ['Jo', 'books<span class="tr" dir="rtl">كتب</span>', 'keeps an elderly person company<span class="tr" dir="rtl">ترافق سيدة مسنّة</span>'],
+  ['Beth', 'music<span class="tr" dir="rtl">موسيقى</span>', 'does the housework<span class="tr" dir="rtl">تقوم بأعمال البيت</span>'],
+  ['Amy', 'drawing materials<span class="tr" dir="rtl">أدوات رسم</span>', 'a student<span class="tr" dir="rtl">طالبة</span>'],
+  ['Meg', 'pretty things<span class="tr" dir="rtl">أشياء جميلة</span>', 'a teacher<span class="tr" dir="rtl">معلّمة</span>'],
 ], 'sm'))}
 ${box('Words from the text', tbl([
   ['Meaning', 'Word'],
-  ['without saying anything', 'silently'],
-  ['not necessary, for fun', 'for pleasure'],
-  ['said loudly', 'cried'],
-  ['talked about something annoying', 'complained'],
-  ['unhappy', 'upset'],
-  ['opposite of soft', 'rough'],
-  ['mean', 'nasty'],
-  ['joke about', 'make fun of'],
+  ['without saying anything<span class="tr" dir="rtl">بصمت</span>', 'silently'],
+  ['not necessary, for fun<span class="tr" dir="rtl">للمتعة</span>', 'for pleasure'],
+  ['said loudly<span class="tr" dir="rtl">صاحت</span>', 'cried'],
+  ['talked about something annoying<span class="tr" dir="rtl">اشتكى</span>', 'complained'],
+  ['unhappy<span class="tr" dir="rtl">منزعج</span>', 'upset'],
+  ['opposite of soft<span class="tr" dir="rtl">خشن</span>', 'rough'],
+  ['mean<span class="tr" dir="rtl">لئيم</span>', 'nasty'],
+  ['joke about<span class="tr" dir="rtl">يسخر من</span>', 'make fun of'],
 ], 'sm'))}
 </div>
 `)}
 
 ${sec('5', 'Writing', 'الإنشاء', `
-${box('How to use the internet wisely <span dir="rtl">(الموضوع الأكثر تكراراً)</span>', `<p class="essay">The internet is one of the most important inventions in our lives. We can use it to find information, study, read the news and talk to our friends and family. However, we must use it wisely. First, we should not spend too many hours online, because it can hurt our eyes and waste our time. Second, we must not share our personal information or talk to strangers. Third, we should check that the information we read is true before we share it. Finally, we should use the internet for useful things, like learning new skills and languages. If we use it wisely, the internet makes our lives easier and better.</p>`)}
-${box('The Internet <span dir="rtl">(موضوع بديل)</span>', `<p class="essay">The internet is a huge international network of computers. Two computer scientists, Tim Berners-Lee and Robert Cailliau, invented it when they were working in Switzerland. At first, scientists used it to share information. Today, millions of people use it every day. It helps us to find information quickly, to study online and to send emails and messages. However, it has some disadvantages. Spending too much time online can hurt our eyes and waste our time, and some websites are not safe. So we should use the internet carefully and wisely.</p>`)}
+${box('How to use the internet wisely <span dir="rtl">(الموضوع الأكثر تكراراً)</span>', `<p class="essay">The internet is one of the most important inventions in our lives. We can use it to find information, study, read the news and talk to our friends and family. However, we must use it wisely. First, we should not spend too many hours online, because it can hurt our eyes and waste our time. Second, we must not share our personal information or talk to strangers. Third, we should check that the information we read is true before we share it. Finally, we should use the internet for useful things, like learning new skills and languages. If we use it wisely, the internet makes our lives easier and better.</p><p class="etr" dir="rtl"><b>الترجمة:</b> الإنترنت من أهمّ الاختراعات في حياتنا. نستطيع استخدامه للبحث عن المعلومات والدراسة وقراءة الأخبار والتحدّث مع أصدقائنا وعائلتنا. لكن يجب أن نستخدمه بحكمة. أولاً: لا ينبغي أن نقضي ساعات طويلة على الإنترنت، لأنّ ذلك قد يؤذي عيوننا ويضيّع وقتنا. ثانياً: يجب ألّا نشارك معلوماتنا الشخصية أو نتحدّث مع الغرباء. ثالثاً: ينبغي أن نتأكّد من صحّة المعلومات التي نقرؤها قبل أن نشاركها. وأخيراً: ينبغي أن نستخدم الإنترنت في الأشياء المفيدة، مثل تعلّم المهارات واللغات الجديدة. إذا استخدمناه بحكمة فإنّ الإنترنت يجعل حياتنا أسهل وأفضل.</p>`)}
+${box('The Internet <span dir="rtl">(موضوع بديل)</span>', `<p class="essay">The internet is a huge international network of computers. Two computer scientists, Tim Berners-Lee and Robert Cailliau, invented it when they were working in Switzerland. At first, scientists used it to share information. Today, millions of people use it every day. It helps us to find information quickly, to study online and to send emails and messages. However, it has some disadvantages. Spending too much time online can hurt our eyes and waste our time, and some websites are not safe. So we should use the internet carefully and wisely.</p><p class="etr" dir="rtl"><b>الترجمة:</b> الإنترنت شبكة دولية ضخمة من الحواسيب. اخترعه عالما الحاسوب تيم بيرنرز لي وروبرت كايو عندما كانا يعملان في سويسرا. في البداية استخدمه العلماء لتبادل المعلومات، واليوم يستخدمه ملايين الناس كلّ يوم. فهو يساعدنا على إيجاد المعلومات بسرعة، والدراسة عبر الإنترنت، وإرسال البريد الإلكتروني والرسائل. لكن له بعض الأضرار؛ فقضاء وقت طويل على الإنترنت قد يؤذي عيوننا ويضيّع وقتنا، وبعض المواقع غير آمنة. لذلك ينبغي أن نستخدم الإنترنت بحذر وحكمة.</p>`)}
 ${rule('نصائح: اكتب بين 80 و150 كلمة · ابدأ بجملة تعريف ثمّ الفوائد ثمّ الأضرار ثمّ الخاتمة · استعمل First, Second, However, Finally · راجع الإملاء ونقطة آخر الجملة.')}
 `)}
 `;
@@ -304,7 +304,8 @@ ${box('Model 2', `
 <p><b>Q2-B:</b> 1. were watching 2. so 3. must have 4. boils 5. gave 6. can't have</p>
 <p><b>Q3-A:</b> 1. plug 2. position 3. fell over 4. hurt 5. crowded 6. hurry &nbsp;&nbsp; <b>Q3-B:</b> 1-c 2-e 3-b 4-a 5-d</p>
 <p><b>Q4:</b> 1. Because he might die in the war. 2. Because she thinks they shouldn't spend money for pleasure at this difficult time. 3. to help her mother 4. Meg 5. False 6. replied</p>
-<p><b>Q5:</b> See the alternative paragraph "The Internet" in the summary.</p>`)}`;
+<p><b>Q5:</b> See the alternative paragraph "The Internet" in the summary.</p>`)}
+${box('<span dir="rtl">ترجمة قطعتَي القراءة</span>', `<p class="etr" dir="rtl"><b>النموذج الأول (هاتف علي):</b> يوم الخميس الماضي كان علي عائداً إلى البيت من المدرسة عندما رأى هاتفاً محمولاً على الرصيف. التقطه ونظر حوله، لكن لم يكن هناك أحد. لم يرد علي أن يحتفظ بشيء ليس له، فنظر إلى آخر رقم في الهاتف واتصل به. فأجابت امرأة، وكانت أمّ صاحبة الهاتف، وهي طالبة جامعية اسمها نور. كانت نور قد أسقطت هاتفها بينما كانت تركض لتلحق بالحافلة. وفي ذلك المساء جاءت نور وأمّها إلى بيت علي. كانت نور سعيدة جداً لدرجة أنها لم تتوقّف عن شكره، وأعطته علبة حلوى. وأخبره والده أنه فخور به جداً.</p><p class="etr" dir="rtl"><b>النموذج الثاني (زينب في المتحف):</b> في الربيع الماضي ذهب صفّ زينب في رحلة مدرسية إلى المتحف في بغداد. غادرت الحافلة المدرسة في الساعة الثامنة، وغنّى التلاميذ الأناشيد طوال الطريق. وفي المتحف أراهم المعلّم ألواحاً طينية وتماثيل قديمة. وبينما كان المعلّم يشرح أحد الألواح، لاحظت زينب طفلاً صغيراً يبكي وحده قرب الباب، فقد أضاع أمّه في الزحام. أمسكت زينب بيده وأخذته إلى حارس المتحف. وبعد دقائق قليلة وصلت أمّ الطفل؛ كانت قلقة جداً لدرجة أنّ وجهها كان شاحباً، لكنها ابتسمت عندما رأت ابنها، وشكرت زينب بحرارة. وفي اليوم التالي أخبر المعلّم المدرسة كلّها عن لطف زينب.</p>`)}`;
 
 /* ============================ التنسيق ============================ */
 const css = `@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap');
@@ -317,7 +318,7 @@ body{font-family:Cairo;color:#1e293b;padding:0 10mm;font-size:10.5pt;line-height
 .sec>h2 small{margin-left:auto;font-size:13pt;color:var(--a)}
 .bx{border:.4mm solid #cbd5e1;border-left:1.6mm solid var(--c);border-radius:2.5mm;padding:1.6mm 4mm 2mm;margin-top:2.2mm;break-inside:avoid;background:#fff}
 .bx h3{font-size:12pt;font-weight:900;color:var(--c);margin-bottom:.8mm;overflow:hidden}.bx h3 span[dir=rtl]{float:right}.bx h4{font-size:10.5pt;color:var(--c);margin:1.5mm 0 .5mm}
-.sec .bx{break-inside:auto}.tb,.ex li,.rule{break-inside:avoid}.bx h3{break-after:avoid}.bx.map{border-left-color:var(--a)}.bx.map h3{color:var(--a)}.bx.warn{border-left-color:#dc2626;background:#fef2f2}.bx.warn h3{color:#dc2626}
+.sec .bx{break-inside:auto}.tb tr,.ex li,.rule{break-inside:avoid}.bx h3{break-after:avoid}.bx.map{border-left-color:var(--a)}.bx.map h3{color:var(--a)}.bx.warn{border-left-color:#dc2626;background:#fef2f2}.bx.warn h3{color:#dc2626}
 .rule{background:#FFF7ED;border:.3mm solid #FDBA74;border-radius:2mm;padding:1mm 3mm;font-size:10.5pt;font-weight:700;line-height:1.75;margin:.8mm 0;text-align:right}.rule b{color:var(--a)}
 .ex{list-style:none}.ex li{position:relative;padding-left:4.5mm;font-weight:600;margin:.3mm 0}.ex li:before{content:'';position:absolute;left:0;top:2.3mm;width:1.8mm;height:1.8mm;border-radius:50%;background:var(--c)}
 u{text-decoration:none;color:var(--a);font-weight:800}
@@ -325,8 +326,10 @@ u{text-decoration:none;color:var(--a);font-weight:800}
 .tb{width:100%;border-collapse:collapse;margin:.8mm 0;font-size:10pt}.tb th{background:var(--c);color:#fff;font-weight:800;padding:.6mm 2mm;text-align:left}
 .tb td{border-bottom:.25mm solid #e2e8f0;padding:.5mm 2mm;font-weight:600;vertical-align:top}.tb tr:nth-child(even) td{background:#f8fafc}
 .tb.six td:nth-child(odd){color:#475569}.tb.six td:nth-child(even){color:var(--a);font-weight:800}.tb.sm{font-size:9.5pt}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:3mm}.two .bx{margin-top:2.2mm}
+.two{display:block}.two .bx{margin-top:2.2mm}
 .ar{font-weight:700;color:#475569}.note{font-size:9.5pt;font-weight:700;color:#64748b;text-align:right;margin-top:.5mm}
+.tr{display:block;font-size:9pt;font-weight:600;color:#64748b;text-align:right;line-height:1.45;font-style:normal}.tb th .tr{color:#fff}
+.etr{font-size:10pt;font-weight:600;line-height:1.75;text-align:justify;color:#334155;background:#f8fafc;border-radius:2mm;padding:1mm 3mm;margin-top:1mm}.etr b{color:var(--a)}
 .essay{font-size:10.5pt;font-weight:600;line-height:1.75;text-align:justify}
 .pb{break-before:page}
 .eh{display:flex;justify-content:space-between;align-items:center;border:.6mm solid var(--c);border-radius:3mm;padding:2mm 5mm;font-size:10.5pt;line-height:1.5}.eh .mid{text-align:center;font-size:15pt;font-weight:900;color:var(--c);line-height:1.2}
