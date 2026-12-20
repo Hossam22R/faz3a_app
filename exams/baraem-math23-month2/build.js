@@ -160,6 +160,41 @@ const summary = g => {
 <div class="foot">${AR('>امتحان الرياضيّات يوم الخميس 24/12 · راجِعِ الملخّصَ مع كتابك<').slice(1,-1)}</div><div class="by">إعداد: حسام الجنابي – مدير المدرسة</div></body></html>`;
 };
 
+
+/* ======================= ورقة التدريبات ======================= */
+const PX = {
+  2: { ops: [[47, '+', 25], [36, '+', 48], [58, '+', 33], [29, '+', 64], [53, '+', 46], [82, '−', 47], [70, '−', 36], [64, '−', 28], [91, '−', 55], [87, '−', 43]],
+    cmp: [[63, 58], [47, 74], [80, 80], [39, 93]],
+    wp: [['في الحديقةِ 45 وردةً حمراء و28 وردةً صفراء. كم وردةً في الحديقة؟', [45, '+', 28], 'وردةً'],
+         ['معَ عليٍّ 72 ديناراً، اشترى قلماً بـ 35 ديناراً. كم ديناراً بقيَ معه؟', [72, '−', 35], 'ديناراً']] },
+  3: { ops: [[457, '+', 386], [609, '+', 275], [348, '+', 497], [724, '−', 368], [800, '−', 437], [905, '−', 268], [32, '×', 3], [41, '×', 2], [23, '×', 3], [12, '×', 4]],
+    cmp: [[832, 823], [609, 690], [7 * 8, 54], [6 * 7, 42]], cmpTxt: { 2: '7 × 8 ○ 54', 3: '6 × 7 ○ 42' },
+    facts: [[7, 8], [9, 6], [6, 7], [8, 9], [4, 9], [5, 6], [8, 4], [9, 3]],
+    wp: [['في المكتبةِ 5 رفوف، على كلِّ رفٍّ 8 قصص. كم قصّةً في المكتبة؟', [5, '×', 8], 'قصّةً'],
+         ['في المدرسةِ 625 تلميذاً، غابَ منهم 148 تلميذاً. كم تلميذاً حضر؟', [625, '−', 148], 'تلميذاً']] },
+};
+const sign = (a, b) => a > b ? '&gt;' : a < b ? '&lt;' : '=';
+const blank = (a, op, b) => vt([['', a], [op, b], '-', ['', '&nbsp;']]);
+const practice = g => {
+  const d = PX[g]; const R = ([a, o, b]) => OPF[o](a, b);
+  const q1 = `<section class="bx"><h2>س1: أوجد الناتج</h2><div class="grid">${d.ops.map(o => blank(...o)).join('')}</div></section>`;
+  const cmpT = (c, i) => (d.cmpTxt && d.cmpTxt[i]) || `${c[0]} ○ ${c[1]}`;
+  const q2 = `<section class="bx"><h2>س2: ضع الإشارة المناسبة (&gt; ، &lt; ، =)</h2><div class="its">${d.cmp.map((c, i) => `<span><i>${i + 1})</i>${cmpT(c, i)}</span>`).join('')}</div></section>`;
+  const q3 = d.facts ? `<section class="bx"><h2>س3: أكمل من جدول الضرب</h2><div class="its">${d.facts.map(([a, b], i) => `<span><i>${i + 1})</i>${a} × ${b} = ……</span>`).join('')}</div></section>` : '';
+  const q4 = `<section class="bx"><h2>س${d.facts ? 4 : 3}: حلّ المسألتين</h2>${d.wp.map(([t], i) => `<div class="wp"><i class="n">${i + 1})</i> ${t}</div><div class="sp"></div>`).join('')}</section>`;
+  const ans = `<section class="bx"><h2>إجابات التدريبات</h2><div class="wp">
+<b>س1:</b> ${d.ops.map(o => `<span class="nw">${o[0]} ${o[1]} ${o[2]} = ${R(o)}</span>`).join(' ، ')}<br>
+<b>س2:</b> ${d.cmp.map((c, i) => `<span class="nw">${cmpT(c, i).replace('○', sign(...c))}</span>`).join(' ، ')}<br>
+${d.facts ? `<b>س3:</b> ${d.facts.map(([a, b]) => `<span class="nw">${a} × ${b} = ${a * b}</span>`).join(' ، ')}<br>` : ''}
+<b>س${d.facts ? 4 : 3}:</b> ${d.wp.map(([, o, u]) => `<span class="nw">${o[0]} ${o[1]} ${o[2]} = ${R(o)} ${u}</span>`).join(' ، ')}</div></section>`;
+  console.log(`practice ${g}: ${check('تدريب ' + g, ans)} equations`);
+  const doc = body => `<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><style>${css(g)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4mm 3mm;justify-items:center;padding:2mm 0}.grid .vt{font-size:18pt;min-width:27mm}.grid .vt td{line-height:1.5}
+.its>span{min-width:22%}.sp{height:16mm}.n{font-style:normal;color:var(--c);font-weight:900}.nw{white-space:nowrap}.wp b{color:var(--c)}</style></head><body>${AR(body)}<div class="by">إعداد: حسام الجنابي – مدير المدرسة</div></body></html>`;
+  const hd = t => `<div class="top"><div><h1>${t}</h1><small>مادّة امتحان الشهر الثاني · الصفّ ${NAME[g]} الابتدائي</small></div><div class="s">ابتدائيّة براعم كربلاء الأهليّة<br>العام الدراسي 2026 – 2027</div></div>`;
+  return { q: doc(`${hd('تدريبات الرياضيّات')}<div class="nm" style="display:flex;justify-content:space-between;font-size:12.5pt;font-weight:700;margin-top:3mm;padding:0 2mm"><span>اسم التلميذ: ………………………………</span><span>الشعبة: ……</span></div>${q1}${q2}${q3}${q4}`), a: doc(`${hd('إجابات تدريبات الرياضيّات')}${ans}`) };
+};
+
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 794, height: 1123 } });
   for (const g of [2, 3]) {
@@ -169,6 +204,13 @@ const summary = g => {
     const file = `math${g}-summary.pdf`;
     await p.pdf({ path: path.join(OUT, file), format: 'A4', printBackground: true, preferCSSPageSize: true });
     execSync(`mkdir -p png && pdftoppm -r 150 -png ${file} png/math${g}-summary`, { cwd: OUT });
+    const pr = practice(g);
+    for (const [k, html] of [['practice', pr.q], ['practice-ans', pr.a]]) {
+      await p.setContent(html, { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready);
+      console.log(k, g, await p.evaluate(() => document.body.scrollHeight));
+      await p.pdf({ path: path.join(OUT, `math${g}-${k}.pdf`), format: 'A4', printBackground: true, preferCSSPageSize: true });
+      execSync(`pdftoppm -r 150 -png math${g}-${k}.pdf png/math${g}-${k}`, { cwd: OUT });
+    }
   }
   await b.close(); console.log('ok');
 })();
