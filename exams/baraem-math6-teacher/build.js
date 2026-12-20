@@ -4,7 +4,7 @@ const fs = require('fs'); const path = require('path'); const { chromium } = req
 const CSS = fs.readFileSync(path.join(__dirname, '..', 'baraem-islamic6-month2', 'build.js'), 'utf8').split('<style>')[1].split('</style>')[0];
 // كسر: f(بسط، مقام) · عدد كسري: m(عدد، بسط، مقام)
 const f = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
-const m = (w, a, b) => `<span class="mx">${w}${f(a, b)}</span>`;
+const m = (w, a, b) => `<span class="mx" dir="ltr">${w}${f(a, b)}</span>`;
 const x = ' × ', d = ' ÷ ';
 const Q = (n, body) => `<section class="q"><div class="qh"><span class="qn">س${n}</span><div class="qb">${body}</div></div></section>`;
 const P = (l, t, items, cols = 2) => `<div class="pt"><span class="pl">${l})</span><span class="pq">${t}</span></div>${items ? `<div class="it c${cols}">${items.map((e, k) => `<div><b>${'١٢٣'[k]})</b> <span class="ex">${e}</span></div>`).join('')}</div>` : ''}`;
