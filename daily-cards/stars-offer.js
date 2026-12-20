@@ -8,11 +8,12 @@ const S = [
   ['🔤', 'اللغة الإنكليزيّة', '#16A34A', ['محطّاتُ المستويات وواجبُ «كاشف المستوى»', 'بطاقاتُ مراجعةٍ قبلَ امتحانِ الوحدة']],
   ['🕌', 'التربية الإسلاميّة', '#0D9488', ['بطاقاتُ مراجعةٍ للرابع والخامس والسادس']],
   ['🧠', 'تحدّياتُ التفكير', '#7C3AED', ['تحدّي العباقرة · إذاعة البراعم (بصمة صوتيّة)', 'متاهة الكنز والمحقّق في واجبِ السبت']],
+  ['👨‍🏫', 'معلّمٌ خاصّ في المدرسة', '#DC2626', ['معلّمٌ خاصّ لدعمِ التلاميذِ وتقويتِهم في المدرسةِ نفسِها']],
 ];
 const html = `<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>${css}
-.card{height:1350px;gap:14px}
-.q{flex:none}.qh{padding:6px 18px}.qt{font-size:32px}
-.it{font-size:27px;font-weight:800;color:#0f172a;line-height:1.6;display:flex;gap:10px}.it:before{content:'⭐';font-size:22px}
+.card{height:1350px;gap:10px;padding:22px 34px}
+.q{flex:none}.qh{padding:2px 18px}.qt{font-size:30px}.qb{padding:6px 22px 8px;gap:2px}.gt{font-size:52px}
+.it{font-size:27px;font-weight:800;color:#0f172a;line-height:1.5;display:flex;gap:10px}.it:before{content:'⭐';font-size:22px}
 .ft{font-size:27px;margin-top:auto}
 </style></head><body><div class="card" style="--c:#F59E0B">
 <div class="hud"><div class="hm"><div class="gt">نجومُ البراعم</div><div class="lv">ما نقدّمُه لأبنائنا يوميّاً في الكروب ✨</div></div><div class="gr" style="--c:#F59E0B">براعم كربلاء</div></div>
