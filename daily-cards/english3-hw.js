@@ -21,7 +21,7 @@ const cards = [
     ['q', ['قميص أحمر = (red shirt / shirt red)', 'بنطلون أزرق = (trousers blue / blue trousers)', 'قبّعة خضراء = (green cap / cap green)', 'حذاء بنّي = (brown shoes / shoes brown)']],
   ]],
   ["He's wearing · She's wearing", 'يرتدي · ترتدي · اختر الصحيح', [
-    ['q', ['Ali (is / are) wearing a blue shirt.‖علي يرتدي قميصاً أزرق', "Sara: (He's / She's) wearing a pink dress.‖سارة ترتدي فستاناً وردياً", "Ahmed: (He's / She's) wearing black shoes.‖أحمد يرتدي حذاءً أسود", "She's wearing (a / —) yellow skirt.‖نضع a مع المفرد", "He's wearing (a / —) brown trainers.‖لا نضع a مع trainers", 'Put in order: wearing / is / She / a / red / dress‖رتّب الكلمات']],
+    ['q', ['Ali (is / are) wearing a blue shirt.‖علي يرتدي قميصاً أزرق', "Sara: (He's / She's) wearing a pink dress.‖سارة ترتدي فستاناً وردياً", "Ahmed: (He's / She's) wearing black shoes.‖أحمد يرتدي حذاءً أسود", "Zainab: (He's / She's) wearing a yellow skirt.‖زينب ترتدي تنورة صفراء", "Hasan: (He's / She's) wearing brown trainers.‖حسن يرتدي حذاءً رياضياً بنياً", 'Put in order: wearing / is / She / a / red / dress‖رتّب الكلمات']],
   ]],
   ['Look and write', 'اكتب جملة · استخرج الكلمة الغريبة', [
     ['q', ["Hasan · green T-shirt → He's ______‖حسن يرتدي تيشيرت أخضر", "Zainab · white scarf → She's ______‖زينب ترتدي وشاحاً أبيض", "Ali · black trousers → He's ______‖علي يرتدي بنطلوناً أسود", 'Odd one out: shirt – skirt – red – cap‖استخرج الكلمة الغريبة', 'Odd one out: blue – green – shoes – pink‖استخرج الكلمة الغريبة']],
@@ -30,7 +30,7 @@ const cards = [
 const ans = ['Answers ✅', 'الحلول لوليّ الأمر', [
   ['h', 'البطاقة الأولى'], ['a', [['', 'shirt · skirt · trousers · trainers'], ['', 'cap · dress · scarf']]],
   ['h', 'البطاقة الثانية'], ['a', [['', 'blue · green · black · brown · white · pink'], ['', 'red shirt · blue trousers · green cap · brown shoes']]],
-  ['h', 'البطاقة الثالثة'], ['a', [['', "is · She's · He's · a · —"], ['', 'She is wearing a red dress.']]],
+  ['h', 'البطاقة الثالثة'], ['a', [['', "is · She's · He's · She's · He's"], ['', 'She is wearing a red dress.']]],
   ['h', 'البطاقة الرابعة'], ['a', [['', "He's wearing a green T-shirt."], ['', "She's wearing a white scarf."], ['', "He's wearing black trousers."], ['', 'red · shoes']]],
 ]];
 
