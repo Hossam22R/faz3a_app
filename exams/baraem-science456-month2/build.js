@@ -2,13 +2,13 @@
 const { chromium } = require('playwright'); const { execSync } = require('child_process'); const path = require('path');
 const { D } = require('./data'); const OUT = __dirname;
 const AR = s => s.replace(/<style[\s\S]*?<\/style>|>([^<]*)(?=<)/g, (x, t) => t === undefined ? x : '>' + t.replace(/(\d)\.(\d)/g, '$1٫$2').replace(/%/g, '٪').replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]));
-const QN = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر', 'الحادي عشر'];
+const QN = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر', 'الحادي عشر', 'الثاني عشر'];
 const ol = (a, c = '') => `<ol class="${c}">${a.map(x => `<li>${x}</li>`).join('')}</ol>`;
 const tbl = (h, r) => `<table><tr>${h.map(x => `<th>${x}</th>`).join('')}</tr>${r.map(x => `<tr>${x.map((c, i) => `<td${i ? '' : ' class="h"'}>${c}</td>`).join('')}</tr>`).join('')}</table>`;
 const box = (i, t, b) => `<section class="q"><h3><span>السؤال ${QN[i]} </span> ${t}</h3>${b}</section>`;
 const sheetQ = ([t, title, x, y], i) => box(i, title,
   t === 'def' ? ol(x.map(a => a[0]), 'c4') : t === 'fill' ? ol(x.map(a => a[0]), 'c2') :
-  t === 'ch' ? ol(x.map(a => `${a[0]} &nbsp;( ${a[1].join(' ، ')} )`), 'c2') : t === 'tf' ? ol(x.map(a => `(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;) ${a[0]}`), 'c2') :
+  t === 'ch' ? ol(x.map(a => `${a[0]} &nbsp;(&nbsp;${a[1].map(o => o.replace(/ /g, '&nbsp;')).join('&nbsp;، ')}&nbsp;)`), 'c2') : t === 'tf' ? ol(x.map(a => `(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;) ${a[0]}`), 'c2') :
   t === 'why' ? ol(x.map(a => a[0]), 'c2') : t === 'cmp' ? tbl(x, y.map(r => [r[0], '', ''])) : `<div class="fg">${x}<div>${y.map(a => `<p>${a[0]} – ………………………</p>`).join('')}</div></div>`);
 const ansQ = ([t, title, x, y], i) => box(i, title,
   t === 'ch' ? ol(x.map(a => `${a[0]}: <b>${a[1][a[2]]}</b>`), 'c2') : t === 'tf' ? ol(x.map(a => a[1] ? `<b>صح</b> – ${a[0]}` : `<b>خطأ</b> – ${a[0]}، والصحيح: <b>${a[2]}</b>`)) :
@@ -35,16 +35,16 @@ table{width:100%;border-collapse:collapse;margin:1mm 0}th,td{border:.3mm solid #
 const head = (d, t) => `<div class="top"><div><h1>${t}</h1><small>${d.sub}</small></div><div class="s">ابتدائية براعم كربلاء الأهلية<br>العلوم · الصف ${d.name} · الشهر الثاني</div></div>`;
 const html = (b, f) => AR(`<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><style>${css.replace('var(--f)', f + 'pt')}</style></head><body>${b}</body></html>`);
 (async () => {
-  const b = await chromium.launch(); const p = await b.newPage();
-  const pdf = async h => { await p.setContent(h, { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready); const u = await p.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true }); return [u, (u.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length]; };
-  const fit = async (mk, want, file) => { for (let f = 12; f >= 8; f -= .1) { const [u, n] = await pdf(html(mk, f.toFixed(1))); if (n <= want) { require('fs').writeFileSync(path.join(OUT, file), u); return console.log(file, 'pages', n, 'font', f.toFixed(1)); } } throw Error('no fit ' + file); };
-  const W = { 4: [2, 2, 2], '4b': [1, 1, 1], 5: [2, 2, 2], 6: [2, 2, 2] };
-  for (const k of Object.keys(D)) {
-    const d = D[k], [ws, wq, wa] = W[k], n = d.name + (d.part ? ' - التغيرات الفيزيائية والكيميائية' : '');
+  const b = await chromium.launch();
+  const pdf = async (p, h) => { await p.setContent(h, { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready); const u = await p.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true }); return [u, (u.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length]; };
+  const fit = async (mk, want, file) => { const p = await b.newPage(); for (let f = 12; f >= 8; f -= .2) { const [u, n] = await pdf(p, html(mk, f.toFixed(1))); if (n <= want) { require('fs').writeFileSync(path.join(OUT, file), u); return console.log(file, 'pages', n, 'font', f.toFixed(1)); } } throw Error('no fit ' + file); };
+  const W = { 4: [2, 2, 2], 5: [2, 2, 2], 6: [2, 2, 2] };
+  await Promise.all(Object.keys(D).map(async k => {
+    const d = D[k], [ws, wq, wa] = W[k], n = d.name;
     await fit(head(d, 'ملخص مكثف مع الأسئلة') + `<div class="sum">${d.S.map(([t, h]) => `<div class="c"><h2>${t}</h2>${h}</div>`).join('')}</div>`, ws, `.s${k}.pdf`);
     await fit(`<div class="qs"><div class="bar">أسئلة الملخص</div>${d.Q.map(sheetQ).join('')}<div class="gl">بالتوفيق يا أبطال</div></div>`, wq, `.q${k}.pdf`);
     await fit(head(d, 'إجابات أسئلة الملخص') + d.Q.map(ansQ).join(''), wa, `إجابات ملخص العلوم - ${n}.pdf`);
     execSync(`pdfunite .s${k}.pdf .q${k}.pdf "ملخص العلوم - ${n}.pdf" && rm .s${k}.pdf .q${k}.pdf`, { cwd: OUT });
-  }
+  }));
   await b.close();
 })();
